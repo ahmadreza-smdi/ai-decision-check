@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: software
+title: "Can the AI tell two orders apart? An offline checker for conflicting decisions"
+version: "1.0.0"
+repository-code: "https://github.com/ahmadreza-smdi/ai-decision-check"
+date-released: 2026-12-18
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+message: "Please cite the checker and the eight-case instruction study together. The examples illustrate an evaluation limit. No AI model was scored."
+url: "https://a-samadi.com/studies/ai-instruction-test/"
+keywords:
+  - AI evaluation
+  - business AI
+  - decision support
+  - conflicting labels

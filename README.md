@@ -1,0 +1,59 @@
+# Can the AI tell two orders apart?
+
+[Ahmadreza Samadi](https://a-samadi.com/about.html) · Business AI evaluation · [فارسی](README.fa.md) · [العربية](README.ar.md)
+
+**Before comparing AI suppliers, check whether the information you give them can support the score you require.** This offline checker finds cases where identical inputs require different decisions. It shows the highest number of final decisions any fixed rule could match on those cases.
+
+A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
+
+## Try it in a minute
+
+[Download the checker and examples](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) · Prepared with AI assistance. The examples are fictional.
+
+1. Extract the ZIP and open **[check.en.html](check.en.html)** in a browser. The file works on its own. The Persian and Arabic editions are [check.fa.html](check.fa.html) and [check.ar.html](check.ar.html).
+2. Start with **Add a handoff note**. At a 90% target you need 8 correct decisions out of 8. The note leaves a ceiling of 7. Open the last group under **Where do the answers disagree?** Both versions of quote Q82 have a blank field.
+3. Choose **Restore message 4**. In one history the coordinator approved French for Q82. In the other, that approval was for Q83. Replacing the blank with the actual message in those two inputs removes the remaining conflict.
+4. Now choose **Add only an ID**. The ceiling also reaches 8, even though the print shop still lacks a colour instruction. An ID lets a table memorize these examples. It tells us nothing about the next order.
+
+| Input given to the assistant | Cases in conflict | Most final decisions a fixed rule could match |
+|---|---:|---:|
+| Last three messages | 6 | 5 of 8 |
+| Last three plus handoff | 2 | 7 of 8 |
+| Handoff with two blanks replaced by the original message | 0 | 8 of 8 |
+| All eight messages | 0 | 8 of 8 |
+| Last three plus a unique case ID | 0 | 8 of 8 |
+
+These are eight fictional histories translated into three languages. **No AI system was scored.** The two edits are demonstrations constructed after reviewing the cases. A request for clarification can be the safest reply when evidence is missing, even though it loses a point for failing to predict the final decision.
+
+## Check your own evaluation
+
+Choose **Test your own cases**. Enter one JSON array per line, or load a UTF-8 file. Each row contains a unique case ID, a single required decision, the complete original input and optionally a revised input. The checker excludes the ID from the comparison unless you explicitly include it inside the input itself.
+
+```jsonl
+["order-a","BLUE","Which cover?","Coordinator approved BLUE. Which cover?"]
+["order-b","RED","Which cover?","Coordinator approved RED. Which cover?"]
+```
+
+Use the same fields on every row. Preserve instructions, prior messages, tool outputs and any other information actually available at decision time. Use anonymized or fictional data and check whether anonymizing accidentally merged two inputs. Do not include the answer key unless the system really had it.
+
+The checker runs on your device. It makes no network requests, stores no cases in browser storage and exports only aggregate counts. The author, study and guide links open public pages if followed. Clear your entries when finished.
+
+### What to ask the supplier
+
+- Which exact messages and records reached the assistant when it made the decision?
+- Can we review a conflicting pair and identify the missing instruction or correct a mistaken label?
+- Will the evaluation reward asking for help when a required approval is absent?
+- Does the proposed change work on previously unseen orders with fresh IDs?
+
+## Reproduce the result
+
+Python 3.9 or later uses the standard library only. Run these commands from the extracted folder.
+
+```sh
+python3 check.py examples/recent-note.en.jsonl --target 90
+python3 check.py examples/note-repair.en.jsonl --target 90
+python3 check.py examples/recent-id.en.jsonl --target 90
+python3 -B -m unittest -v
+```
+
+[Method, source hashes and limitations](METHODS.md) · [Original eight cases](https://a-samadi.com/studies/ai-instruction-test/) · [Business AI buyer’s guide](https://a-samadi.com/studies/business-ai/) · [Citation](CITATION.cff)
