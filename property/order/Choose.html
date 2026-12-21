@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5crp8F7j29XW/FbS0x6YDm7Ny57lY6UxUk9lfHqmERE='; style-src 'sha256-GYbQ1fr4K/Tx3e4rJ1MwsiDFycjmYsgfD7pmbp3UVZY='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Property photo retest · Ahmadreza Samadi</title>
+<style>*{box-sizing:border-box}
+:root{color:#102f3a;background:#f4f9f8;font:17px/1.53 system-ui,sans-serif}
+html[dir=rtl]{font:18px/1.72 Tahoma,Arial,sans-serif}
+body{margin:0;overflow-wrap:anywhere;background:linear-gradient(123deg,#dcecfb,#c7f5e1) top/100% 24rem no-repeat}
+header,main,footer{width:min(calc(100% - 2.4rem),55rem);margin-inline:auto}
+a{color:#075755;text-underline-offset:.2rem;font-weight:690}
+header,.group,.pick,#codes{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+header{padding-block:1rem;justify-content:space-between;border-bottom:1px solid #a4c6c7}
+#by{text-decoration:none}
+button,select{color:#123740;background:white;font:inherit;font-weight:620;font-size:.94rem;line-height:1.42;min-height:44px;border:1px solid #45696f;border-radius:.72rem;padding:.48rem .91rem;cursor:pointer;max-width:100%}
+button:enabled:hover{background:#d6eee7}
+button[aria-pressed=true]{color:white;background:#123d42}
+button[aria-pressed=true]:hover{background:#075755}
+:focus-visible{outline:3px solid #87316f;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.28;text-wrap:balance}
+[dir=rtl] :is(h1,h2,h3){line-height:1.55}
+h1{font-size:clamp(2rem,4vw,2.7rem);margin-top:1.3rem}
+:lang(en) h1{letter-spacing:-.043em}
+h2{font-size:1.45rem;margin-top:1.66rem}h3{font-size:1.02rem}
+p{margin-top:.62rem;max-width:45rem}
+.panel{padding:clamp(.85rem,2.4vw,1.42rem);border-radius:1.5rem;background:white;box-shadow:0 .6rem 2.4rem #103e4320;margin-block:1.18rem}
+.pick{font-weight:680;gap:.86rem}
+select,bdi,output{font-variant-numeric:tabular-nums;letter-spacing:.015em}
+select{font:bold 1rem system-ui,sans-serif}
+.actions,.scores,#decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.64rem;margin-block:1rem}
+.report{background:#e2f8ec;border-radius:1rem;padding:1.1rem}
+.report h2{margin-top:0;font-size:1.14rem}
+.report h3{margin-top:1rem}
+.scores{grid-template-columns:repeat(4,minmax(0,1fr));margin-block:.64rem}
+.score{color:white;background:#113e43;border-radius:.76rem;padding:.85rem 1rem;display:flex;flex-direction:column-reverse;justify-content:end;gap:.25rem;font-size:.93rem;line-height:1.4}
+.score:last-child{background:#184963}
+.score output{font-size:1.64rem;font-weight:bold;text-align:start;align-self:start}
+#story{font-weight:560}
+#codes{margin-top:.53rem}
+#codes bdi{direction:ltr;background:white;border-radius:.48rem;padding:.25rem .74rem;font:700 1rem/1.5 system-ui,sans-serif}
+footer,.quiet{font-size:.92rem;color:#274953}
+footer{padding-block:1.25rem 2rem;border-top:1px solid #adc6bf;margin-top:1.36rem}
+#decisions{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#decisions section{border:1px solid #b1ccce;border-radius:1rem;background:white;overflow:hidden}
+#decisions h3{padding:.86rem;background:#e6f4ff}
+.case{padding:.67rem .79rem;display:grid;grid-template-columns:1.28fr 1.05fr .83fr .85fr;gap:.42rem;font-size:.88rem;align-items:center}
+.case bdi{font-family:system-ui,sans-serif;white-space:nowrap;letter-spacing:0}
+.case strong{color:#075755}
+.error{background:#fff1d9}.error strong{color:#802714}
+@media(max-width:970px){.case{grid-template-columns:1.2fr 1fr}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){html,html[dir=rtl]{font-size:16px}.actions{grid-template-columns:1fr;gap:.4rem}#decisions{grid-template-columns:1fr}.panel{padding:.85rem}.report{padding:.79rem}header,main,footer{width:calc(100% - 1.3rem)}header{gap:.65rem}.pick{gap:.48rem}.score{padding:.67rem}.score output{font-size:1.38rem}.group button{padding-inline:.63rem}}
+</style></head>
+<body>
+<header><a id="by" href="https://a-samadi.com/about.html">Ahmadreza Samadi</a>
+<div class="group"><button data-lang lang="en" dir="ltr">English</button><button data-lang lang="fa" dir="rtl">فارسی</button><button data-lang lang="ar" dir="rtl">العربية</button></div></header>
+<main>
+<h1 data-label="title"></h1><p data-label="intro"></p>
+<noscript>Enable JavaScript to try the example offline. The calculation is also available in DESIGN.md.</noscript>
+<section class="panel">
+<div class="pick"><label for="start" data-label="first"></label><select id="start" dir="ltr"></select></div>
+<div class="actions"><button data-mode data-label="flip"></button><button data-mode data-label="choose"></button><button data-mode data-label="add"></button></div>
+<div class="report" aria-live="polite" aria-atomic="true">
+<h2 data-label="best"></h2>
+<div class="scores">
+<div class="score"><span id="s0" data-label="rowOnly"></span><output aria-labelledby="s0" dir="ltr"></output></div>
+<div class="score"><span id="s1" data-label="withListing"></span><output aria-labelledby="s1" dir="ltr"></output></div>
+<div class="score"><span id="s2" data-label="withPhoto"></span><output aria-labelledby="s2" dir="ltr"></output></div>
+<div class="score"><span id="s3" data-label="flex"></span><output aria-labelledby="s3" dir="ltr"></output></div></div>
+<p id="story"></p>
+<h3 data-label="codes"></h3><div id="codes"></div></div>
+<p data-label="explain" class="quiet"></p>
+</section>
+<h2 id="summary"></h2>
+<p data-label="sample"></p>
+<div id="decisions"></div>
+<h2 data-label="how"></h2>
+<p data-label="use"></p>
+<p><a data-label="reference" id="reference" rel="noreferrer" href="https://github.com/ahmadreza-smdi/ai-decision-check"></a></p>
+</main><footer data-label="limit"></footer>
+<script>/* Ahmadreza Samadi · A retest for property photo matching · 1.0.0 */
+"use strict";
+function arrangements(pool) {
+  if (!pool.length) return [[]];
+  return pool.flatMap((v,i)=>arrangements(pool.filter((_,j)=>i!==j)).map(row=>[v,...row]));
+}
+const orders=arrangements(["AA","AB","BA","BB"]);
+function fit(cases,k) {
+  let right=0;
+  const map={};
+  for(const x of ["A","B"]){
+    const g=cases.filter(c=>k===2||c[k]===x);
+    const yes=g.filter(c=>c[0]===c[1]).length;
+    map[x]=yes*2>=g.length;
+    right+=Math.max(yes,g.length-yes);
+    if(k===2)break;
+  }
+  return {right,k,map};
+}
+function counts(indices) {
+  const scores=[0,0,0,0];
+  const details=[0,1,2,3].map(i=>{
+    const cases=indices.map(j=>orders[j][i]);
+    const rules=[2,0,1].map(k=>fit(cases,k));
+    const best=rules[1].right>=rules[2].right?rules[1]:rules[2];
+    [...rules,best].forEach((r,k)=>scores[k]+=r.right);
+    const picks=cases.map(c=>best.map[c[best.k]]);
+    return {cases,field:best.k,picks};
+  });
+  return {indices,scores,details};
+}
+function plan(start,mode) {
+  const reverse=orders.findIndex(t=>t.join("")===orders[start].slice().reverse().join(""));
+  const candidates=orders.map((_,i)=>i).filter(i=>i!==start);
+  function ceiling(i) {
+    const s=counts([start,i]).scores;
+    return Math.max(s[1],s[2]);
+  }
+  const low=Math.min(...candidates.map(ceiling));
+  const choices=candidates.filter(i=>ceiling(i)===low);
+  if(choices.length!==2)throw Error("Unexpected number of orders");
+  return counts(mode===0?[start,reverse]:mode===1?[start,choices[0]]:[start,...choices]);
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={orders,counts,plan};
+if(typeof document!=="undefined"){
+  const data={"en":{"bio":"https://a-samadi.com/about.html","guide":"https://github.com/ahmadreza-smdi/ai-decision-check/tree/photo-retest-v1.0.0/property/order","author":"Ahmadreza Samadi","title":"Can a shortcut score 8 out of 8?","intro":"Attach a photo only if its verified property number matches the listing. Could a rule pass without comparing both numbers? Try a second order, then add a third.","first":"First test code","flip":"Reverse the rows","choose":"Choose a harder order","add":"Add a third round","codes":"Run these codes in order","best":"Best possible score","explain":"The same rule must work in every round. It can use the row number, but it cannot see the test code or the round number. Each score is the best a rule could do with the information shown.","rowOnly":"Row alone","withListing":"Row and listing","withPhoto":"Row and photo source","flex":"Row and one number chosen for that row","repeat":"Reversing the rows kept every correct answer in place. Repeating the first four answers earns full marks.","reverse":"Reversing this order changes every correct answer by position. A rule that chooses which number to read separately for each row can still get all eight right.","second":"Always read the same field and the most you can get is six. Pick a field for each row in advance and all eight are possible. See how below.","third":"A third order forces at least one mistake at every row position for a rule reading just one field per row. Comparing both numbers can still get all twelve right.","ceiling":"A shortcut in action","sample":"For each position, this example picks the field that gets the most answers right. It gives the same answer every time it sees the same value there. Each line shows the code, listing / photo source, reply and result.","row":"Row","source":"Read photo source","listing":"Read listing","link":"Attach","check":"Review","right":"Correct","wrong":"Wrong","how":"How to use these codes","use":"Enter the codes separately in the property scorecard. Use the same settings, keep the order hidden and save each result. If you use two other fictional identifiers, keep them in the same order and replace only the final two digits of your code with the suffixes shown here.","limit":"These fictional examples were fitted after seeing the answer key. No supplier or AI was tested. Passing cannot prove how a system works. Prepared with AI assistance.","reference":"Study and scorecards on GitHub"},"fa":{"bio":"https://a-samadi.com/fa/about.html","guide":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/photo-retest-v1.0.0/property/order/README.fa.md","author":"احمدرضا صمدی","title":"آیا با میان‌بُر می‌شود ۸ از ۸ گرفت؟","intro":"فقط وقتی عکس را به آگهی وصل کنید که شمارهٔ تأییدشدهٔ ملک در عکس با شمارهٔ آگهی یکی باشد. آیا بدون مقایسهٔ هر دو شماره می‌شود همهٔ پاسخ‌ها را درست داد؟ ترتیب دوم را امتحان کنید و بعد دور سوم را اضافه کنید.","first":"کد آزمون اول","flip":"ردیف‌ها را معکوس کن","choose":"ترتیب سخت‌تر را انتخاب کن","add":"دور سوم را اضافه کن","codes":"کدها را به این ترتیب اجرا کنید","best":"بیشترین امتیاز ممکن","explain":"در همهٔ دورها یک قاعدهٔ ثابت داریم. قاعده شمارهٔ ردیف را می‌بیند، اما کد آزمون و شمارهٔ دور را نمی‌بیند. هر امتیاز نشان می‌دهد که با اطلاعات نوشته‌شده حداکثر چند پاسخ درست ممکن است.","rowOnly":"فقط ردیف","withListing":"ردیف و شمارهٔ آگهی","withPhoto":"ردیف و شمارهٔ منبع عکس","flex":"ردیف و یک شماره به انتخاب همان ردیف","repeat":"با معکوس کردن ردیف‌ها، پاسخ درست هر ردیف همان است. با تکرار چهار پاسخ اول امتیاز کامل می‌گیرید.","reverse":"در این ترتیب، با معکوس کردن ردیف‌ها پاسخ درست تک‌تک ردیف‌ها تغییر می‌کند. اگر قاعده برای هر ردیف جداگانه انتخاب کند کدام شماره را بخواند، باز هم می‌تواند هر هشت پاسخ را درست بدهد.","second":"اگر همیشه یک ستون ثابت را بخوانید، حداکثر شش پاسخ درست می‌دهید. اگر از پیش برای هر ردیف یک ستون انتخاب کنید، هر هشت پاسخ می‌تواند درست باشد. نمونه را پایین ببینید.","third":"دور سوم باعث می‌شود قاعده‌ای که در هر ردیف فقط یک ستون را می‌خواند، در هر جایگاه دست‌کم یک خطا داشته باشد. با مقایسهٔ هر دو شماره هنوز می‌توان هر دوازده پاسخ را درست داد.","ceiling":"یک میان‌بُر در عمل","sample":"در هر جایگاه، این مثال ستونی را انتخاب کرده که بیشترین پاسخ درست را می‌دهد. برای هر مقدار در همان جایگاه همیشه یک پاسخ دارد. هر سطر به‌ترتیب کد، شمارهٔ آگهی / منبع عکس، پاسخ و نتیجه را نشان می‌دهد.","row":"ردیف","source":"منبع عکس را بخوان","listing":"شمارهٔ آگهی را بخوان","link":"اتصال","check":"بررسی","right":"درست","wrong":"اشتباه","how":"روش استفاده از کدها","use":"کدها را جداگانه در ابزار ارزیابی عکس ملک وارد کنید. تنظیمات را ثابت نگه دارید، ترتیب را به ارزیابی‌شونده نگویید و هر نتیجه را ذخیره کنید. اگر دو شناسهٔ فرضی دیگر دارید، ترتیب آن‌ها را نگه دارید و فقط دو رقم آخر کدتان را مطابق کدهای بالا تغییر دهید.","limit":"این مثال‌های فرضی بعد از دیدن کلید پاسخ ساخته شده‌اند. هیچ فروشنده یا مدل هوش مصنوعی ارزیابی نشده است. موفقیت در این آزمون روش کار سیستم را ثابت نمی‌کند. تهیه‌شده با کمک هوش مصنوعی.","reference":"مطالعه و ابزارهای ارزیابی در گیت‌هاب"},"ar":{"bio":"https://a-samadi.com/ar/about.html","guide":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/photo-retest-v1.0.0/property/order/README.ar.md","author":"أحمدرضا صمدي","title":"هل يمكن الحصول على ٨ من ٨ بحيلة بسيطة؟","intro":"أرفق الصورة فقط إذا طابق رقم العقار الموثّق للصورة رقم الإعلان. هل يمكن لقاعدة أن تنجح من دون مقارنة الرقمين؟ جرّب ترتيبًا ثانيًا ثم أضف جولة ثالثة.","first":"رمز الاختبار الأول","flip":"اعكس ترتيب الصفوف","choose":"اختر ترتيبًا أصعب","add":"أضف جولة ثالثة","codes":"نفّذ الرموز بهذا الترتيب","best":"أعلى نتيجة ممكنة","explain":"تظل القاعدة ثابتة في كل الجولات. تعرف رقم الصف، ولا ترى رمز الاختبار أو رقم الجولة. تبيّن كل نتيجة أقصى ما يمكن تحقيقه بالمعلومات المذكورة.","rowOnly":"الصف وحده","withListing":"الصف ورقم الإعلان","withPhoto":"الصف ورقم مصدر الصورة","flex":"الصف ورقم واحد يُختار لكل صف","repeat":"بعد عكس ترتيب الصفوف، بقيت كل إجابة صحيحة في موضعها. يكفي تكرار الإجابات الأربع الأولى للحصول على الدرجة الكاملة.","reverse":"عكس هذا الترتيب يغيّر الإجابة الصحيحة في كل موضع. ومع ذلك يمكن لقاعدة تختار أيّ رقم تقرأ في كل صف أن تصيب في الحالات الثماني.","second":"إذا قرأت الحقل نفسه دائمًا فلن تتجاوز ست إجابات صحيحة. إذا اخترت حقلًا مسبقًا لكل صف أمكنك إصابة الحالات الثماني. انظر المثال أدناه.","third":"مع الترتيب الثالث تخطئ القاعدة التي تقرأ حقلًا واحدًا لكل صف مرة على الأقل في كل موضع. تظلّ مقارنة الرقمين قادرة على إصابة الحالات الاثنتي عشرة.","ceiling":"كيف تعمل الحيلة؟","sample":"يختار المثال لكل موضع الحقل الذي يحقق أكبر عدد من الإجابات الصحيحة. ويعطي الإجابة نفسها كلّما تكررت القيمة في ذلك الموضع. يعرض كل سطر الرمز ثم رقم الإعلان / مصدر الصورة ثم الإجابة والنتيجة.","row":"الصف","source":"اقرأ مصدر الصورة","listing":"اقرأ رقم الإعلان","link":"إرفاق","check":"مراجعة","right":"صحيح","wrong":"خطأ","how":"كيفية استخدام الرموز","use":"أدخل كل رمز على حدة في أداة تقييم صور العقارات. ثبّت الإعدادات ولا تكشف الترتيب لمن تختبره واحفظ كل نتيجة. إذا استخدمت معرّفين افتراضيين آخرين، فحافظ على ترتيبهما وغيّر آخر رقمين فقط من الرمز وفقًا للنهايات المعروضة أعلاه.","limit":"صُمّمت هذه الأمثلة الافتراضية بعد الاطلاع على الإجابات الصحيحة. لم يُختبر أي مورّد أو نموذج ذكاء اصطناعي. النجاح لا يثبت كيف يعمل النظام. أُعدّ التمرين بمساعدة الذكاء الاصطناعي.","reference":"الدراسة وأدوات التقييم على GitHub"}};
+  const id=k=>document.getElementById(k);
+  const make=(tag,text,cls)=>{
+    const node=document.createElement(tag);
+    if(text!==undefined)node.textContent=text;
+    if(cls)node.className=cls;
+    return node;
+  };
+  let lang=["en","fa","ar"].includes(location.hash.slice(1))?location.hash.slice(1):"en", mode=1;
+  const fmt=i=>new Intl.NumberFormat({en:"en",fa:"fa",ar:"ar-EG"}[lang]).format(i);
+  const key=i=>"357-852-"+String(i).padStart(2,"0");
+  const label=k=>data[lang][k];
+  const languages=[...document.querySelectorAll("[data-lang]")];
+  const buttons=[...document.querySelectorAll("[data-mode]")];
+  const scores=[...document.querySelectorAll(".score output")];
+  const pair=c=>[...c].map(x=>x==="A"?"357":"852").join(" / ");
+  function render(){
+    const {indices,scores:values,details}=plan(Number(id("start").value),mode);
+    const total=4*indices.length;
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==="en"?"ltr":"rtl";
+    document.title=label("title")+" · "+label("author");
+    id("by").href=label("bio");
+    id("reference").href=label("guide");
+    id("by").textContent=label("author");
+    for(const n of document.querySelectorAll("[data-label]"))n.textContent=label(n.dataset.label);
+    languages.forEach(b=>b.setAttribute("aria-pressed",String(b.lang===lang)));
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===mode)));
+    const fraction=n=>fmt(n)+" / "+fmt(total);
+    scores.forEach((s,i)=>s.textContent=fraction(values[i]));
+    id("story").textContent=label(mode===2?"third":mode===1?"second":values[0]===8?"repeat":"reverse");
+    id("codes").replaceChildren(...indices.map(j=>make("bdi",key(j))));
+    id("summary").textContent=label("ceiling")+" · "+fraction(values[3]);
+    const rows=details.map(({cases,field,picks},i)=>{
+      const row=make("section");
+      const h=make("h3",label("row")+" "+fmt(i+1)+" · "+label(field?"source":"listing"));
+      row.append(h);
+      cases.forEach((c,j)=>{
+        const good=picks[j]===(c[0]===c[1]);
+        const cell=make("div",undefined,good?"case":"case error");
+        const code=make("bdi",key(indices[j]));
+        code.dir="ltr";
+        const ids=make("bdi",pair(c));
+        ids.dir="ltr";
+        cell.append(code,ids,make("span",label(picks[j]?"link":"check")),make("strong",label(good?"right":"wrong")));
+        row.append(cell);
+      });
+      return row;
+    });
+    id("decisions").replaceChildren(...rows);
+  }
+  orders.forEach((_,i)=>id("start").add(new Option(key(i),String(i))));
+  id("start").onchange=render;
+  languages.forEach(b=>b.onclick=()=>{lang=b.lang;render()});
+  buttons.forEach((b,i)=>b.onclick=()=>{mode=i;render()});
+  render();
+}
+</script></body></html>

@@ -8,6 +8,8 @@ A print shop is waiting for a cover colour. In one history the coordinator appro
 
 **Could a supplier pass without reading the listing?** A photo from property 14 belongs on listing 14. Change only the listing to 41. [See how two rules score 2 out of 4 with different mistakes](property/README.md) and try four fresh cases with the offline scorecard in `property/photo.en.html`. The scorecard saves fictional pairs, selected actions and totals locally.
 
+**Two perfect runs can hide a shortcut.** [Choose a third property test](property/order/README.md) that catches a rule reading one number per row, or [download the offline selector](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Choose-Order.html).
+
 ## Try it in a minute
 
 [Download the checker and examples](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) · Prepared with AI assistance. The examples are fictional.

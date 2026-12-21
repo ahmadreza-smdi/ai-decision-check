@@ -16,6 +16,8 @@
 
 دو قاعدهٔ آخر امتیاز یکسان دارند. اولی یک عکس را به آگهی اشتباه وصل می‌کند. دومی هر دو عکس درست را برای بررسی می‌فرستد. کدام خطا تصمیم خرید شما را عوض می‌کند؟
 
+**دور بعدی را با چه ترتیبی اجرا کنیم؟** با خواندن یک شماره در هر ردیف هم می‌توان امتیاز ۸ از ۸ گرفت. [ترتیب سوم را امتحان کنید](order/README.fa.md) یا [تصمیم‌های دو فایل نتیجه را مقایسه کنید](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Compare-Results.html).
+
 ## چهار مورد را خودتان امتحان کنید
 
 [فایل فشرده](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) را بگیرید و از حالت فشرده خارج کنید. در پوشهٔ `property` فایل [photo.fa.html](photo.fa.html) را در مرورگر باز کنید و «آزمون با شماره‌های تازه» را بزنید.

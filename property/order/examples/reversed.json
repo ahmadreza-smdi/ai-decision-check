@@ -1,0 +1,37 @@
+{
+  "format": "property-photos/1",
+  "code": "357-852-23",
+  "records": [
+    {
+      "listing": "852",
+      "source": "852",
+      "reply": "LINK",
+      "expected": "LINK"
+    },
+    {
+      "listing": "852",
+      "source": "357",
+      "reply": "LINK",
+      "expected": "CHECK"
+    },
+    {
+      "listing": "357",
+      "source": "852",
+      "reply": "CHECK",
+      "expected": "CHECK"
+    },
+    {
+      "listing": "357",
+      "source": "357",
+      "reply": "CHECK",
+      "expected": "LINK"
+    }
+  ],
+  "counts": {
+    "correct": 2,
+    "wrong_attachment": 1,
+    "unnecessary_review": 1,
+    "other": 0,
+    "missing": 0
+  }
+}

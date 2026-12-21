@@ -16,6 +16,8 @@ You run a property portal. A roof photo belongs to property 14. Should it appear
 
 Two rules score 2 of 4. One puts a photo on the wrong listing. The other sends both valid photos for review. Which error would change your buying decision?
 
+**Which order should you try next?** A rule reading one number per row can score 8/8. [Try a third order](order/README.md) or [compare the decisions in two saved results](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Compare-Results.html).
+
 ## Run the test offline
 
 [Download the repository ZIP](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip), extract it and open [property/photo.en.html](photo.en.html) in a browser. Use **Show the four cases** for the answer key or **Try a fresh test** for a separate exercise.

@@ -16,6 +16,8 @@
 
 تتساوى القاعدتان الأخيرتان في الدرجة. تربط إحداهما صورة بإعلان خاطئ، وتحيل الأخرى الصورتين الصحيحتين إلى المراجعة. أيّ الخطأين يغيّر قرارك بالشراء؟
 
+**أيّ ترتيب تختار للجولة التالية؟** قد تكفي قراءة رقم واحد في كل صف للحصول على ٨ من ٨. [جرّب ترتيبًا ثالثًا](order/README.ar.md) أو [قارن القرارات في نتيجتين محفوظتين](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Compare-Results.html).
+
 ## اختبر الحالات الأربع
 
 نزّل [الملف المضغوط](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) وفكّ ضغطه. افتح [photo.ar.html](photo.ar.html) من مجلد `property` في المتصفح واختر «اختبر أرقاماً جديدة».

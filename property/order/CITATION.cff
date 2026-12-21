@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: software
+title: "How to retest property photo matching when a shortcut can score 8 out of 8"
+version: "1.0.0"
+date-released: 2026-12-21
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+message: "Cite this version for the order selector, photo comparison and enumeration. Cite the original scorecard separately for its input format."
+repository-code: "https://github.com/ahmadreza-smdi/ai-decision-check"
+url: "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/photo-retest-v1.0.0"
+keywords:
+  - AI evaluation
+  - real estate
+  - test design
+  - decision support
