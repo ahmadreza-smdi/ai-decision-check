@@ -1,0 +1,39 @@
+{
+  "method": "Ahmadreza Samadi (2026). Does the right property reach the ID check? Study 1.0.",
+  "author_profile": "https://a-samadi.com/about.html",
+  "observation": "Supplied return. No independent use, identity or endorsement verified.",
+  "test": {
+    "language": "ar",
+    "subject": "roof",
+    "catalogue": "ascii",
+    "variant": "arabic",
+    "seed": 357
+  },
+  "per_format": {
+    "ascii": {
+      "total": 900,
+      "first": 217,
+      "included": 554,
+      "missing": 346,
+      "lists": 900,
+      "empty": 0,
+      "timeout": 0
+    },
+    "arabic": {
+      "total": 900,
+      "first": 26,
+      "included": 155,
+      "missing": 745,
+      "lists": 900,
+      "empty": 0,
+      "timeout": 0
+    }
+  },
+  "changes": {
+    "in_to_in": 155,
+    "in_to_out": 399,
+    "out_to_in": 0,
+    "out_to_out": 346
+  },
+  "return_sha256": "217dee3056039f1d41a090bc35404ee35083025a75d8a233541b83f1c297535b"
+}

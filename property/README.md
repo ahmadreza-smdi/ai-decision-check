@@ -6,6 +6,8 @@ You run a property portal. A roof photo belongs to property 14. Should it appear
 
 **Keep the photo fixed. Change only the listing.** A supplier can pass both examples below for listing 14 by attaching every photo from property 14. Changing the listing exposes the mistake.
 
+**Will the correct property reach an ID check?** In an Arabic text search over 900 fictional listings, writing 357 as ٣٥٧ moved the correct listing from first to 762nd. [Inspect the digit test and try a new search system](shortlist/README.md). The model read labels only.
+
 | Listing | Verified photo source | Compare both numbers | Accept any photo from 14 | Review everything |
 | --- | --- | --- | --- | --- |
 | 14 | 14 | Attach | Attach | Review |

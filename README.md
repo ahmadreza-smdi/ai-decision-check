@@ -10,6 +10,8 @@ A print shop is waiting for a cover colour. In one history the coordinator appro
 
 **Two perfect runs can hide a shortcut.** [Choose a third property test](property/order/README.md) that catches a rule reading one number per row, or [download the offline selector](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Choose-Order.html).
 
+**Will the correct property reach an ID check?** In an Arabic text search over 900 fictional listings, writing 357 as ٣٥٧ moved the correct listing from first to 762nd. [Inspect the digit test and try a new search system](property/shortlist/README.md). The model read labels only.
+
 ## Try it in a minute
 
 [Download the checker and examples](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) · Prepared with AI assistance. The examples are fictional.

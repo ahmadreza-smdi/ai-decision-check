@@ -10,6 +10,8 @@
 
 **قد تخفي جولتان بالدرجة الكاملة حيلة بسيطة.** [اختر جولة ثالثة لاختبار صور العقارات](property/order/README.ar.md) تكشف خطأ قاعدة تقرأ رقمًا واحدًا في كل صف. [نزّل أداة الاختيار](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Choose-Order.html)
 
+**هل يصل الإعلان الصحيح إلى مرحلة التحقق من الرقم؟** في بحث بالعربية بين ٩٠٠ إعلان افتراضي، تراجعت مرتبة الإعلان الصحيح من الأولى إلى ٧٦٢ عندما كتبنا 357 بالصيغة ٣٥٧. [راجع اختبار الأرقام وجرّب نظام بحث آخر](property/shortlist/README.ar.md). قرأ النموذج النصوص فقط.
+
 ## تجربة قصيرة
 
 [تنزيل الأداة والأمثلة](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) · أُعدّت هذه المواد بمساعدة الذكاء الاصطناعي. الأمثلة افتراضية.

@@ -1,0 +1,33 @@
+{
+  "python": "3.13.18",
+  "machine": "arm64",
+  "numpy": "2.5.5",
+  "tokenizers": "0.23.3",
+  "onnxruntime": "1.31.1",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "labels": {
+    "en": {
+      "count": 8100,
+      "reverse_verified": true,
+      "longest": 11,
+      "text_sha256": "0a9cc2e6c5b5cbd121c371d0b34c53f15a68d377d0725d710b3f929b6b1019c9",
+      "data_sha256": "3a553bf356fe29766640eb34fdeda3e47c88f1c5e7672a97b1df6585b073805d"
+    },
+    "fa": {
+      "count": 8100,
+      "reverse_verified": true,
+      "longest": 12,
+      "text_sha256": "2aa58064a7f60dafa99fcef1ab6ccfa819b09b369ec5322b6c8f27e68555cad2",
+      "data_sha256": "51bb6754cd59d18387eea65cad06c06d334af3fa69d5035f4cc0a6734b03e1e7"
+    },
+    "ar": {
+      "count": 8100,
+      "reverse_verified": true,
+      "longest": 11,
+      "text_sha256": "071cc74c9a29461109296f02ce3c502f786b881dc0332636342d4cff403c332c",
+      "data_sha256": "256a2aad9a4199f61081b12dd031895c98daa669c1db5aba6196ea36dbd41919"
+    }
+  }
+}

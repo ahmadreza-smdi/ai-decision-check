@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Does the right property reach the ID check?"
+type: software
+message: "Cite the study title, author, version, text language, digit sets and list size. Identify your own observations separately."
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+version: "1.0"
+keywords:
+  - information retrieval
+  - multilingual search
+  - business AI evaluation
+  - property data
+  - record linkage
+url: "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/property-search-v1.0.0"
+repository-code: "https://github.com/ahmadreza-smdi/ai-decision-check"
