@@ -1,0 +1,192 @@
+[
+  {
+    "id": "Samadi2026DecisionCheck",
+    "type": "software",
+    "title": "Can the AI tell two orders apart? An offline checker for conflicting decisions",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0.0",
+    "URL": "https://a-samadi.com/studies/ai-instruction-test/",
+    "note": "Eight fictional histories. The ceiling applies to a fixed rule with the stated inputs. No model was scored."
+  },
+  {
+    "id": "Samadi2026PhotoScorecard",
+    "type": "webpage",
+    "title": "Can a supplier pass without reading the listing?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/c3fd8a7500bf087400b66fa1118642526ce7547d/property",
+    "note": "Four fictional photo decisions. The rules see a verified source identifier."
+  },
+  {
+    "id": "Samadi2026PhotoRetest",
+    "type": "software",
+    "title": "How to retest property photo matching when a shortcut can score 8 out of 8",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/photo-retest-v1.0.0",
+    "note": "Constructed photo orders and a specific family of rules that read one field at each position."
+  },
+  {
+    "id": "samadi2026photoreferences",
+    "type": "report",
+    "title": "One property photo delivery, two results",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/blob/photo-files-v1.0.0/property/files/README.md",
+    "note": "Four fictional file assignments for listings 304 and 403. The reference determines which files match."
+  },
+  {
+    "id": "samadi2026listingfiles",
+    "type": "report",
+    "title": "A batch can have the right files in the wrong places",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/blob/photo-files-v1.0.0/property/files/STUDY.md",
+    "note": "Simulated exchanges of saved previews from one website. No property photos or model outputs were collected."
+  },
+  {
+    "id": "Samadi2026PropertyID",
+    "type": "software",
+    "title": "Does the right property reach the ID check?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/property-search-v1.0.0",
+    "note": "Fictional listing 357. Report the language, digit sets and list size. One model read text labels."
+  },
+  {
+    "id": "samadi2026twelvedecisions",
+    "type": "report",
+    "title": "Twelve decisions. An AI vendor evaluation scorecard",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/vendor-scorecard-v1.0.0/vendors",
+    "note": "Constructed trials. Identify trial-first and either trial-loading or trial-listing. No supplier took the test."
+  },
+  {
+    "id": "SamadiRepeatPurchase2026",
+    "type": "software",
+    "title": "Does customer spending improve repeat purchase prediction?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "version": "1.0.0",
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/repeat-purchase-v1.0.0",
+    "note": "Historical analysis of UCI Online Retail. Cite Daqing Chen (2015) for the data. The test did not measure the effect of contacting a customer."
+  },
+  {
+    "id": "Chen2015OnlineRetail",
+    "type": "dataset",
+    "title": "Online Retail",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Daqing"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "publisher": "UCI Machine Learning Repository",
+    "DOI": "10.24432/C5BW33",
+    "URL": "https://doi.org/10.24432/C5BW33",
+    "note": "Original dataset used by the repeat purchase analysis."
+  }
+]

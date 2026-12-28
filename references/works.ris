@@ -1,0 +1,81 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Can the AI tell two orders apart? An offline checker for conflicting decisions
+PY  - 2026
+ET  - 1.0.0
+UR  - https://a-samadi.com/studies/ai-instruction-test/
+N1  - Eight fictional histories. The ceiling applies to a fixed rule with the stated inputs. No model was scored.
+ER  -
+
+TY  - ELEC
+AU  - Samadi, Ahmadreza
+TI  - Can a supplier pass without reading the listing?
+PY  - 2026
+ET  - 1.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/c3fd8a7500bf087400b66fa1118642526ce7547d/property
+N1  - Four fictional photo decisions. The rules see a verified source identifier.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - How to retest property photo matching when a shortcut can score 8 out of 8
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/photo-retest-v1.0.0
+N1  - Constructed photo orders and a specific family of rules that read one field at each position.
+ER  -
+
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - One property photo delivery, two results
+PY  - 2026
+ET  - 1.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/blob/photo-files-v1.0.0/property/files/README.md
+N1  - Four fictional file assignments for listings 304 and 403. The reference determines which files match.
+ER  -
+
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - A batch can have the right files in the wrong places
+PY  - 2026
+ET  - 1.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/blob/photo-files-v1.0.0/property/files/STUDY.md
+N1  - Simulated exchanges of saved previews from one website. No property photos or model outputs were collected.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Does the right property reach the ID check?
+PY  - 2026
+ET  - 1.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/property-search-v1.0.0
+N1  - Fictional listing 357. Report the language, digit sets and list size. One model read text labels.
+ER  -
+
+TY  - RPRT
+AU  - Samadi, Ahmadreza
+TI  - Twelve decisions. An AI vendor evaluation scorecard
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/vendor-scorecard-v1.0.0/vendors
+N1  - Constructed trials. Identify trial-first and either trial-loading or trial-listing. No supplier took the test.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Does customer spending improve repeat purchase prediction?
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/repeat-purchase-v1.0.0
+N1  - Historical analysis of UCI Online Retail. Cite Daqing Chen (2015) for the data. The test did not measure the effect of contacting a customer.
+ER  -
+
+TY  - DATA
+AU  - Chen, Daqing
+TI  - Online Retail
+PY  - 2015
+PB  - UCI Machine Learning Repository
+DO  - 10.24432/C5BW33
+UR  - https://doi.org/10.24432/C5BW33
+N1  - Original dataset used by the repeat purchase analysis.
+ER  -

@@ -4,23 +4,15 @@
 
 **Before comparing AI suppliers, check whether the information you give them can support the score you require.** This offline checker finds cases where identical inputs require different decisions. It shows the highest number of final decisions any fixed rule could match on those cases.
 
-**What if both systems make the same mistake?** In my [AI vendor evaluation scorecard](vendors/README.md), two fictional trials each score 9/12. Review four disagreements and you still miss a shared error. [Try the offline comparison](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Decisions.html) or [get the cases without answers](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Files-1.0.zip).
-
-Two extra checks give you 28 ways to choose from eight agreements. Only seven pairs include the shared mistake. [Compare checking two approvals with checking one decision of each kind](https://a-samadi.com/studies/ai-vendor-scorecard/#results).
-
-**Does spending predict a repeat purchase?** In [this RFM analysis of UCI Online Retail](retail/README.md), a model picked 345 cases with a later purchase in 400 places. Sorting by purchase days and recency picked 343 or 344. Compare three list sizes before buying a model.
+**[Try the checker](#checker) · [Find a result and cite its source](#sources)**
 
 A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
 
-**Could a supplier pass without reading the listing?** A photo from property 14 belongs on listing 14. Change only the listing to 41. [See how two rules score 2 out of 4 with different mistakes](property/README.md) and try four fresh cases with the offline scorecard in `property/photo.en.html`. The scorecard saves fictional pairs, selected actions and totals locally. [See how a photo delivery can pass with two files misplaced](property/files/README.md).
-
-**Two perfect runs can hide a shortcut.** [Choose a third property test](property/order/README.md) that catches a rule reading one number per row, or [download the offline selector](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Choose-Order.html).
-
-**Will the correct property reach an ID check?** In an Arabic text search over 900 fictional listings, writing 357 as ٣٥٧ moved the correct listing from first to 762nd. [Inspect the digit test and try a new search system](property/shortlist/README.md). The model read labels only.
+<a name="checker"></a>
 
 ## Try it in a minute
 
-[Download the checker and examples](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) · Prepared with AI assistance. The examples are fictional.
+[Download the checker and examples](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) · Prepared with AI assistance. The print orders are fictional.
 
 1. Extract the ZIP and open **[check.en.html](check.en.html)** in a browser. The file works on its own. The Persian and Arabic editions are [check.fa.html](check.fa.html) and [check.ar.html](check.ar.html).
 2. Start with **Add a handoff note**. At a 90% target you need 8 correct decisions out of 8. The note leaves a ceiling of 7. Open the last group under **Where do the answers disagree?** Both versions of quote Q82 have a blank field.
@@ -36,6 +28,43 @@ A print shop is waiting for a cover colour. In one history the coordinator appro
 | Last three plus a unique case ID | 0 | 8 of 8 |
 
 These are eight fictional histories translated into three languages. **No AI system was scored.** The two edits are demonstrations constructed after reviewing the cases. A request for clarification can be the safest reply when evidence is missing, even though it loses a point for failing to predict the final decision.
+
+<a name="sources"></a>
+
+## Which source goes with this number?
+
+GitHub’s citation button covers the original checker. The other results have separate sources.
+
+| Find the evidence | What was counted? |
+|---|---|
+| [5/8 becomes 7/8](references/README.md#handoff) | Final decisions a fixed rule could match |
+| [9/12 twice](references/README.md#vendors) | Decisions in two fictional supplier trials |
+| [345 of 400](references/README.md#retail) | Model selections followed by another purchase |
+| [2/4 decisions](references/README.md#listing) | Photo decisions using one number |
+| [2/4 files](references/README.md#delivery) | Delivered files matching an approved list |
+| [96 of 2,024](references/README.md#retest) | Three-round sets that limit a shortcut to 8/12 |
+| [59,826 of 64,620](references/README.md#previews) | Simulated swaps that changed page previews |
+| [1st to 762nd or 506th](references/README.md#digits) | Rank of listing 357 in Arabic or Persian text search |
+
+[All eight works and the retail dataset](references/README.md) · [Source files and exact revisions](references/evidence.csv)
+
+## Which business decision are you testing?
+
+### Compare suppliers and models
+
+**What if both systems make the same mistake?** In my [AI vendor evaluation scorecard](vendors/README.md), two fictional trials each score 9/12. Review four disagreements and you still miss a shared error. [Try the offline comparison](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Decisions.html) or [get the cases without answers](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Files-1.0.zip).
+
+Two extra checks give you 28 ways to choose from eight agreements. Only seven pairs include the shared mistake. [Compare checking two approvals with checking one decision of each kind](https://a-samadi.com/studies/ai-vendor-scorecard/#results).
+
+**Does spending predict a repeat purchase?** In [this RFM analysis of UCI Online Retail](retail/README.md), a model picked 345 cases with a later purchase in 400 places. Sorting by purchase days and recency picked 343 or 344. Compare three list sizes before buying a model.
+
+### Check property photos and search
+
+**Could a supplier pass without reading the listing?** A photo from property 14 belongs on listing 14. Change only the listing to 41. [See how two rules score 2 out of 4 with different mistakes](property/README.md) and try four fresh cases with the offline scorecard in `property/photo.en.html`. The scorecard saves fictional pairs, selected actions and totals locally. [See how a photo delivery can pass with two files misplaced](property/files/README.md).
+
+**Two perfect runs can hide a shortcut.** [Choose a third property test](property/order/README.md) that catches a rule reading one number per row, or [download the offline selector](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Choose-Order.html).
+
+**Will the correct property reach an ID check?** In an Arabic text search over 900 fictional listings, writing 357 as ٣٥٧ moved the correct listing from first to 762nd. [Inspect the digit test and try a new search system](property/shortlist/README.md). The model read labels only.
 
 ## Check your own evaluation
 
@@ -68,4 +97,4 @@ python3 check.py examples/recent-id.en.jsonl --target 90
 python3 -B -m unittest -v
 ```
 
-[Method, source hashes and limitations](METHODS.md) · [Original eight cases](https://a-samadi.com/studies/ai-instruction-test/) · [Business AI buyer’s guide](https://a-samadi.com/studies/business-ai/) · [Citation](CITATION.cff)
+[Method, source hashes and limitations](METHODS.md) · [Original eight cases](https://a-samadi.com/studies/ai-instruction-test/) · [Business AI buyer’s guide](https://a-samadi.com/studies/business-ai/) · [Citation for the eight-history checker](CITATION.cff)
