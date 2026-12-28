@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+message: "Cite this analysis and Daqing Chen's UCI Online Retail dataset separately."
+title: "Does customer spending improve repeat purchase prediction?"
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+version: 1.0.0
+date-released: '2026-12-29'
+url: "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/repeat-purchase-v1.0.0"
+repository-code: "https://github.com/ahmadreza-smdi/ai-decision-check"
+abstract: "A historical repeat purchase prediction test of two logistic models and two simple rules at three shortlist sizes."
