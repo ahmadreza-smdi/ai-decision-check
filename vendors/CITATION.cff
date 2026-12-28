@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+title: Twelve decisions. An AI vendor evaluation scorecard
+version: 1.0.0
+date-released: '2026-12-28'
+message: Cite the exercise, language, case IDs and any changes you made.
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+url: https://github.com/ahmadreza-smdi/ai-decision-check/tree/vendor-scorecard-v1.0.0/vendors
+repository-code: https://github.com/ahmadreza-smdi/ai-decision-check
+abstract: Twelve fictional files and 64 constructed pairs of trials. No supplier took
+  the test.

@@ -4,6 +4,8 @@
 
 **Before comparing AI suppliers, check whether the information you give them can support the score you require.** This offline checker finds cases where identical inputs require different decisions. It shows the highest number of final decisions any fixed rule could match on those cases.
 
+**What if both systems make the same mistake?** In my [AI vendor evaluation scorecard](vendors/README.md), two fictional trials each score 9/12. Review four disagreements and you still miss a shared error. [Try the offline comparison](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Decisions.html) or [get the cases without answers](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Files-1.0.zip).
+
 A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
 
 **Could a supplier pass without reading the listing?** A photo from property 14 belongs on listing 14. Change only the listing to 41. [See how two rules score 2 out of 4 with different mistakes](property/README.md) and try four fresh cases with the offline scorecard in `property/photo.en.html`. The scorecard saves fictional pairs, selected actions and totals locally. [See how a photo delivery can pass with two files misplaced](property/files/README.md).

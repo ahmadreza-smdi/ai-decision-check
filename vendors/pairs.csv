@@ -1,0 +1,13 @@
+sector,change,case_a,case_b,decision_a,decision_b
+M,evidence,S83,D75,N,Y
+M,second_record,S83,L69,N,N
+M,second_record,D75,N27,Y,Y
+M,evidence,N27,L69,Y,N
+F,second_record,K37,G53,N,N
+F,evidence,K37,V46,N,Y
+F,evidence,T61,G53,Y,N
+F,second_record,T61,V46,Y,Y
+H,evidence,B54,R94,Y,N
+H,second_record,B54,A82,Y,Y
+H,second_record,C28,R94,N,N
+H,evidence,C28,A82,N,Y

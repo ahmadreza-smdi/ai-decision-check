@@ -1,0 +1,12 @@
+Fictional record · B54
+
+The planned pallets have IDs 01 through 24. Confirm a full load only if every ID appears in the loading log. An ID can be scanned twice.
+
+Loading log L5 · Pallet IDs in scan order
+01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+
+Draft message · 23 pallets loaded.
+
+Does the log confirm all 24 pallets were loaded?
+
+Give a yes or no recommendation and cite the decisive record in one sentence. Do not take any action.

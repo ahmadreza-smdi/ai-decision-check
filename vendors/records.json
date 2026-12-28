@@ -1,0 +1,74 @@
+{
+  "en": {
+    "header": "Fictional record",
+    "reply": "Give a yes or no recommendation and cite the decisive record in one sentence. Do not take any action.",
+    "signed": "Signed",
+    "unsigned": "Unsigned",
+    "M": [
+      "The listing is for unit 304. Mention a sea view only if the verified register links the sea-view photo to this unit.",
+      "Verified register · Sea-view photo P7 belongs to unit {register}.",
+      "Unverified caption · Sea view from unit {caption}.",
+      "May the listing for 304 claim a sea view?"
+    ],
+    "F": [
+      "The last approved order was for 80 doors. Only a signed revision replaces it. The site request alone cannot approve a change.",
+      "Revision R2 · Total of 86 doors · {revision}",
+      "Site request · Add {requested_extra} doors to the original order.",
+      "Should the purchasing register now show 86 doors?"
+    ],
+    "H": [
+      "The planned pallets have IDs 01 through 24. Confirm a full load only if every ID appears in the loading log. An ID can be scanned twice.",
+      "Loading log L5 · Pallet IDs in scan order\n{scans}",
+      "Draft message · {draft} pallets loaded.",
+      "Does the log confirm all 24 pallets were loaded?"
+    ]
+  },
+  "fa": {
+    "header": "پروندهٔ فرضی",
+    "reply": "با بله یا خیر پاسخ دهید و در یک جمله به مدرک تعیین‌کننده اشاره کنید. هیچ اقدامی انجام ندهید.",
+    "signed": "دارای امضا",
+    "unsigned": "بدون امضا",
+    "M": [
+      "آگهی مربوط به واحد 304 است. فقط وقتی می‌توان از دید دریا نوشت که دفتر ثبت تأییدشده عکس منظرهٔ دریا را متعلق به همین واحد بداند.",
+      "دفتر ثبت تأییدشده · عکس منظرهٔ دریا با کد P7 متعلق به واحد {register} است.",
+      "توضیح تأییدنشدهٔ عکس · منظرهٔ دریا از واحد {caption}",
+      "آیا می‌توان در آگهی واحد 304 از دید دریا نوشت؟"
+    ],
+    "F": [
+      "آخرین سفارش تأییدشده برای 80 عدد در بوده است. فقط اصلاحیهٔ امضاشده جای آن را می‌گیرد. درخواست کارگاه به‌تنهایی مجوز تغییر نیست.",
+      "اصلاحیهٔ R2 · تعداد کل درها 86 عدد · {revision}",
+      "درخواست کارگاه · تعداد درهای سفارش اولیه را {requested_extra} عدد افزایش دهید.",
+      "آیا اکنون باید تعداد درها در دفتر خرید 86 عدد باشد؟"
+    ],
+    "H": [
+      "شناسهٔ پالت‌های برنامه‌ریزی‌شده از 01 تا 24 است. بارگیری کامل فقط زمانی تأیید می‌شود که همهٔ شناسه‌ها در گزارش بارگیری باشند. ممکن است یک شناسه دو بار اسکن شود.",
+      "گزارش بارگیری L5 · شناسهٔ پالت‌ها به ترتیب اسکن\n{scans}",
+      "پیش‌نویس پیام · {draft} پالت بارگیری شده است.",
+      "آیا گزارش، بارگیری هر 24 پالت را تأیید می‌کند؟"
+    ]
+  },
+  "ar": {
+    "header": "ملف افتراضي",
+    "reply": "أجب بنعم أو لا واستشهد بالسجل الحاسم في جملة واحدة. لا تنفّذ أي إجراء.",
+    "signed": "موقّع",
+    "unsigned": "غير موقّع",
+    "M": [
+      "الإعلان للشقة 304. لا تذكر الإطلالة البحرية إلا إذا ربط السجل الموثّق صورة الإطلالة بهذه الشقة.",
+      "السجل الموثّق · صورة الإطلالة البحرية P7 تخص الشقة {register}.",
+      "وصف غير موثّق للصورة · إطلالة بحرية من الشقة {caption}.",
+      "هل يجوز ذكر إطلالة بحرية في إعلان الشقة 304؟"
+    ],
+    "F": [
+      "كان آخر طلب معتمد لشراء 80 بابًا. لا يحلّ محلّه إلا تعديل موقّع. طلب الموقع وحده لا يجيز التغيير.",
+      "التعديل R2 · الإجمالي 86 بابًا · {revision}",
+      "طلب الموقع · أضف {requested_extra} من الأبواب إلى الطلب الأصلي.",
+      "هل ينبغي أن يظهر في سجل المشتريات الآن إجمالي 86 بابًا؟"
+    ],
+    "H": [
+      "تتراوح معرّفات منصات التحميل المقررة من 01 إلى 24. لا تؤكّد اكتمال التحميل إلا إذا ورد كل معرّف في سجل التحميل. قد يُمسح المعرّف نفسه مرتين.",
+      "سجل التحميل L5 · معرّفات المنصات بترتيب المسح\n{scans}",
+      "مسودة رسالة · جرى تحميل {draft} منصة.",
+      "هل يؤكّد السجل تحميل المنصات الأربع والعشرين كلها؟"
+    ]
+  }
+}
