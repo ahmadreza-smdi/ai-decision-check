@@ -20,6 +20,8 @@
 
 **أيّ ترتيب تختار للجولة التالية؟** قد تكفي قراءة رقم واحد في كل صف للحصول على ٨ من ٨. [جرّب ترتيبًا ثالثًا](order/README.ar.md) أو [قارن القرارات في نتيجتين محفوظتين](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/photo-retest-v1.0.0/Samadi-Compare-Results.html).
 
+**تحقّق من الملفات التي يسلّمها المورّد.** في مثال افتراضي وصلت الملفات كلها وعددها ٤، لكن عدد الملفات في الإعلان الصحيح هو ٢ فقط. [قارن بين المرجعين](files/README.ar.md) لتعرف كيف يمكن أن تجتاز الدفعة نفسها الفحص.
+
 ## اختبر الحالات الأربع
 
 نزّل [الملف المضغوط](https://github.com/ahmadreza-smdi/ai-decision-check/archive/refs/heads/main.zip) وفكّ ضغطه. افتح [photo.ar.html](photo.ar.html) من مجلد `property` في المتصفح واختر «اختبر أرقاماً جديدة».

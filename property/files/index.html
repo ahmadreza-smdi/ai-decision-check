@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pghxk+tKEnbZCYptNQ4OK+KhWdngd3NHU7RnYjZvOw0='; style-src 'sha256-X6dwdwNZT9OZO/L3GtVH8Ub1WPcY3Sg8JT7xcfBINEQ='; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did each listing get the right files? · Ahmadreza Samadi</title><meta name="author" content="Ahmadreza Samadi">
+<style>*{box-sizing:border-box}
+:root{color:#103637;background:#f4faf9;font:100%/1.53 "Helvetica Neue",Arial,sans-serif;--deep:#075c53;--sub:#395858;--line:#c8dfdb;--mint:#daf6ed;--blue:#e1f1ff}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(112deg,#ddf8eb,#e0f0ff) no-repeat;background-size:100% 27rem}
+main{width:min(94%,68rem);margin:auto;padding:1.55rem 0 2rem}
+header,footer,.row,.toolbar,.mark{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+.mark{font-weight:bold;font-size:1.1rem}
+.mark::before{content:"";width:1rem;height:1rem;border:.32rem solid var(--deep);border-radius:1rem 1rem 1rem .15rem;transform:rotate(-30deg)}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.07;letter-spacing:-.046em;margin:.45rem 0 1rem;max-width:23ch;text-wrap:balance}
+h2{font-size:1.45rem;font-weight:650;letter-spacing:-.02em;line-height:1.25}
+html[dir=rtl]{font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+[dir=rtl] :is(h1,h2,h3,h4){line-height:1.5;letter-spacing:normal}
+[dir=rtl] h1{max-width:34ch}
+.topic{font-size:.91rem;color:var(--deep);font-weight:bold;margin-top:1.8rem}
+.lead{max-width:72ch;font-size:1.08rem}
+small,footer,.secondary{color:var(--sub);font-size:.94rem}
+small{display:block;margin-top:.7rem}
+section{padding:clamp(1rem,2.4vw,1.65rem);border-radius:23px;background:white;border:1px solid var(--line);margin:1rem 0;box-shadow:0 6px 24px #0e4b4607;min-width:0}
+section p,.toolbar,.fields,.panel,.row{margin-top:.8rem}
+.options{margin-top:1.6rem}
+button,input,select{font:inherit;max-width:100%}
+button,select,summary{cursor:pointer}
+button,select,input::file-selector-button{border:1px solid #6b918e;border-radius:.72rem;background:white;color:#133e3c;min-height:44px;font-weight:600;line-height:1.25;padding:.6rem .88rem}
+input::file-selector-button{font-size:.9rem;cursor:pointer;margin-inline-end:.65rem}
+button[aria-pressed=true],button.primary{color:white;background:var(--deep);border-color:var(--deep)}
+button:hover:not(:disabled),select:hover{box-shadow:0 0 0 2px var(--deep)}
+button:disabled,select:disabled{background:#e5efee;color:#52686a;border-color:#bbcfce;cursor:default}
+:focus-visible{outline:3px solid #8542a3;outline-offset:3px}
+summary{font-weight:600;color:var(--deep);padding-block:.6rem;line-height:1.5}
+summary::marker{color:var(--deep)}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.panel div,.numbers div{padding:.8rem 1rem;border-radius:15px;background:#eff7f7}
+.panel div:last-child{background:linear-gradient(110deg,var(--mint),var(--blue))}
+.panel span,.numbers span{display:block;color:var(--sub);font-size:.94rem}
+.panel b{display:block;font-size:1.2rem;padding-top:.12rem}
+.ok{color:#07574b}.attention{color:#963d19}
+.numbers{margin:.8rem 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.numbers div{border:1px solid var(--line);background:white}
+.numbers b{font-size:1.84rem;font-variant-numeric:tabular-nums;line-height:1.2}
+#type{background:var(--mint);color:#144f47;font-weight:600;padding:.33rem .85rem;border-radius:1.6rem}
+#result>.row{margin-top:0}
+#details{margin-top:1.35rem}
+#rows,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+#rows{margin:1rem 0}
+article,.fields label{border:1px solid var(--line);padding:.9rem 1.05rem;border-radius:14px;min-width:0;overflow-wrap:anywhere}
+article h4{font-size:1.03rem}
+article .figure{color:#783616;margin-top:.3rem}
+article p{margin-top:.35rem}
+article details{font-size:.91rem}
+code{font: .85rem/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;display:block;padding:.7rem;background:#edf6f6;border-radius:10px;margin-top:.55rem}
+.fields label{background:#f4fafb;font-weight:bold}
+input[type=file]{font-size:.94rem;display:block;margin-top:.65rem;width:100%;font-weight:400}
+#feedback:empty{margin:0}
+#feedback,#sameRoot,#unavailable{font-weight:600;color:#85360f}
+footer{padding-top:.6rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){.panel{grid-template-columns:1fr;gap:.4rem}.panel div{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.panel b{font-size:1rem}.numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}#rows,.fields{grid-template-columns:1fr}.toolbar{gap:.52rem}.toolbar button{font-size:.94rem}main{max-width:39rem}section{border-radius:1rem}}
+@media(max-width:400px){.panel div,.numbers div{padding:.6rem}.panel div{flex-wrap:wrap}.fields label{padding:.75rem}.topic{margin-top:1.2rem}h2{font-size:1.32rem}}
+@media print{body{background:white}main{width:100%;padding:0}header label,.options,#own,#save,.toolbar{display:none}section{box-shadow:none}article,.panel,.numbers{break-inside:avoid}h1{font-size:1.7rem}}
+</style></head>
+<body><main>
+<header><div class="mark"><span data-t="author">Ahmadreza Samadi</span></div><label><span data-t="lang">Language</span> <select id="lang"><option lang="en" value="en">English</option><option lang="fa" value="fa">فارسی</option><option lang="ar" value="ar">العربية</option></select></label></header>
+<p class="topic"><span data-t="topic">Business AI · Property photos</span></p><h1><span data-t="heading">Did each listing get the right files?</span></h1>
+<p class="lead"><span data-t="intro">Two listings share a lobby photo. Their other files change places. The total still looks right. Compare the copies inside each listing folder with a trusted set.</span></p>
+<small><span data-t="private">Offline · This page sends no files or results anywhere.</span></small>
+<noscript><p>JavaScript is required. The kit includes a separate Python checker.</p></noscript>
+<section class="options"><h2><span data-t="try">Explore fictional examples</span></h2><p class="secondary"><span data-t="demoHelp">Simple text files stand in for photos. The checker compares file contents. It does not interpret images.</span></p><div class="toolbar"><button type="button" class="" id="preset-swap"><span data-t="swap">Two files swapped</span></button><button type="button" class="" id="preset-rename"><span data-t="rename">New filenames</span></button><button type="button" class="" id="preset-copy"><span data-t="copy">Extra lobby copy</span></button><button type="button" class="" id="preset-edit"><span data-t="edit">Edited file</span></button><button type="button" class="" id="preset-missing"><span data-t="missing">Missing folder</span></button></div></section>
+<section id="own">
+<details><summary><span data-t="run">Compare your folders</span></summary><p><span data-t="guide">Use two separate local copies. Put one folder per listing immediately inside each. Keep files directly inside the ID folders. Every regular file counts, including sidecars. Use only material you are allowed to check.</span></p>
+<code dir="ltr">Reference/304/kitchen.jpg
+Reference/304/lobby.jpg
+Reference/403/balcony.jpg
+Reference/403/lobby.jpg</code>
+<p><span data-t="structure">Use short ID codes, up to 64 characters. Start with a Latin letter or digit. Later characters can include hyphens and underscores. Western, Arabic and Persian digits are distinct. IDs are case sensitive.</span></p><p class="secondary"><span data-t="caution">Choose only prepared folders. Your browser may use the word “upload” when granting local access. Empty folders and files hidden by the browser cannot be checked. Keep large files, links and unrelated documents out. For more control use the Python version in the kit.</span></p>
+<p id="unavailable" hidden><span data-t="unsupported">Folder selection or local file hashing is unavailable. Use the Python kit or try the examples.</span></p>
+<div class="fields">
+<label><span data-t="trusted">Trusted folder</span><input type="file" id="left" multiple webkitdirectory disabled></label>
+<label><span data-t="delivered">Delivered folder</span><input type="file" id="right" multiple webkitdirectory disabled></label>
+</div>
+<div class="toolbar"><button type="button" class="primary" id="run"><span data-t="check">Compare locally</span></button><button type="button" class="" id="clear"><span data-t="reset">Clear selection and results</span></button></div>
+<p role="status" id="feedback" aria-atomic="true"></p></details></section>
+<div class="sr" id="summary" role="status" aria-atomic="true"></div>
+<section id="result" hidden><div class="row"><h2 id="verdict" tabindex="-1"></h2><span id="type"></span></div>
+<p id="sameRoot" hidden><span data-t="sameRoot">The two selected folders have the same name. Check that you chose two different copies.</span></p><p id="ignored" hidden></p>
+<div class="panel"><div><span data-t="counts">File count per ID</span><b id="counts_equal"></b></div><div><span data-t="bag">All files combined</span><b id="contents_equal"></b></div><div><span data-t="assignment">Files under each ID</span><b id="assignments_equal"></b></div></div>
+<div class="numbers"><div><span data-t="retained">Expected copies found</span><b id="retained"></b></div><div><span data-t="missed">Missing copies</span><b id="missing"></b></div><div><span data-t="surplus">Unexpected copies</span><b id="unexpected"></b></div><div><span data-t="ids">IDs to review</span><b id="changed_ids"></b></div></div>
+<p id="advice"></p>
+<div id="details"><h3><span data-t="list">Where the counts differ</span></h3><div id="rows"></div><button type="button" class="" id="more"><span data-t="more">Show more differences</span></button></div>
+<div id="save"><p class="secondary"><span data-t="warning">The private report includes file names, fingerprints and IDs. Keep it local.</span></p><div class="toolbar"><button type="button" class="" id="export"><span data-t="export">Save private JSON</span></button></div></div></section>
+<section><h2><span data-t="method">What the check proves</span></h2>
+<p><span data-t="scope">The tool compares SHA-256 fingerprints of the complete file bytes and counts copies under each exact ID. It cannot verify the register, ownership, permissions, visual similarity or what the picture shows. No AI model runs. Use a fixed snapshot.</span></p><p><span data-t="limit">A missing copy and an unexpected copy may describe one replacement. Never add the two counts to estimate separate mistakes. An edited, resized or re-encoded image can have a different fingerprint.</span></p>
+<details><summary><span data-t="experiment">A test on 360 saved web pages</span></summary><p><span data-t="study">Ahmadreza Samadi tested all 64,620 exchanges of two preview files in a saved website copy. Folder counts and the combined files never changed. Comparing by page ID found all 59,826 exchanges that changed the bytes. The other 4,794 pairs already used identical files. These were simulated swaps on one site.</span></p></details>
+</section>
+<footer><span>Ahmadreza Samadi · 2026-12-28</span><span data-t="draft">AI-assisted example · No independent review</span></footer>
+</main><script>"use strict";
+function requireValue(test,code) {
+  if (!test) throw new Error(code);
+}
+function checkName(id,file) {
+  requireValue(typeof id==="string" && /^[A-Za-z0-9\u0660-\u0669\u06f0-\u06f9][A-Za-z0-9_\u0660-\u0669\u06f0-\u06f9-]{0,63}$/u.test(id),"badID");
+  requireValue(typeof file==="string" && file.length>0 && !file.startsWith(".") &&
+    !/[\x00-\x1f\x7f/\\\u202a-\u202e\u2066-\u2069]/u.test(file),"badTree");
+}
+function inventory(rows) {
+  requireValue(rows.length>0,"empty");
+  const files=new Map(), ids=new Map(), byDigest=new Map(), known=new Map(), paths=new Set();
+  for(const [id,name,hash] of rows) {
+    checkName(id,name);
+    requireValue(/^[0-9a-f]{64}$/.test(hash),"readError");
+    const path=id+"/"+name, pair=id+"/"+hash;
+    requireValue(!paths.has(path),"duplicate");
+    paths.add(path);
+    if(!files.has(pair)) files.set(pair,[]);
+    files.get(pair).push(name);
+    ids.set(id,(ids.get(id)||0)+1);
+    byDigest.set(hash,(byDigest.get(hash)||0)+1);
+    if(!known.has(hash)) known.set(hash,new Set());
+    known.get(hash).add(id);
+  }
+  return {files,ids,byDigest,known};
+}
+function compare(left,right) {
+  const x=inventory(left), y=inventory(right);
+  function equal(a,b) {return a.size===b.size && [...a].every(([k,n])=>b.get(k)===n);}
+  const diffs=[],changed=new Set();
+  let retained=0;
+  const keys=[...new Set([...x.files.keys(),...y.files.keys()])].sort((a,b)=>{
+    const [ia,da]=a.split("/"), [ib,db]=b.split("/");
+    return ia===ib?(da<db?-1:da>db?1:0):(ia<ib?-1:1);
+  });
+  for(const key of keys) {
+    const [id,digest]=key.split("/");
+    const source=(x.files.get(key)||[]).slice().sort();
+    const delivery=(y.files.get(key)||[]).slice().sort();
+    const expected=source.length,actual=delivery.length;
+    retained+=Math.min(expected,actual);
+    if(expected===actual) continue;
+    const known_ids=Array.from(x.known.get(digest)||[]).sort();
+    const issue=actual<expected?"missing":expected?"extra":known_ids.length?"other_id":"unseen";
+    diffs.push({id,issue,digest,expected,actual,known_ids,source,delivery});
+    changed.add(id);
+  }
+  return {trusted:left.length,delivered:right.length,counts_equal:equal(x.ids,y.ids),
+    contents_equal:equal(x.byDigest,y.byDigest),assignments_equal:!diffs.length,retained,
+    missing:left.length-retained,unexpected:right.length-retained,changed_ids:changed.size,issues:diffs};
+}
+async function scan(list,progress) {
+  let ignored=0,n=0;
+  const rows=[],prepared=[],names=new Set(),roots=new Set();
+  for(const f of list) {
+    const parts=f.webkitRelativePath.split("/");
+    requireValue(parts[0] && parts[0]!=="." && parts[0]!==".." && parts.at(-1)===f.name,"badTree");
+    roots.add(parts[0]);
+    if(f.name===".DS_Store" && [2,3].includes(parts.length)){ignored++;continue;}
+    requireValue(parts.length===3,"badTree");
+    const id=parts[1];
+    checkName(id,f.name);
+    requireValue(Number.isSafeInteger(f.size) && f.size>0,"zero");
+    requireValue(!names.has(f.webkitRelativePath),"duplicate");
+    names.add(f.webkitRelativePath);
+    prepared.push([id,f]);
+  }
+  requireValue(prepared.length>0 && roots.size===1,"empty");
+  for(const [id,f] of prepared) {
+    progress(++n);
+    const raw=await f.arrayBuffer();
+    requireValue(raw.byteLength===f.size,"readError");
+    const sum=await crypto.subtle.digest("SHA-256",raw);
+    const h=Array.from(new Uint8Array(sum),v=>v.toString(16).padStart(2,"0")).join("");
+    rows.push([id,f.name,h]);
+  }
+  return {rows,ignored,root:[...roots][0]};
+}
+async function checkFolders(left,right,onStep) {
+  let count=0;
+  const update=()=>onStep(++count);
+  requireValue(globalThis.crypto?.subtle,"noCrypto");
+  const a=await scan(left,update);
+  const b=await scan(right,update);
+  return {...compare(a.rows,b.rows),ignored_ds_store:a.ignored+b.ignored,sameRootLabel:a.root===b.root};
+}
+
+const translations={"en":{"author":"Ahmadreza Samadi","lang":"Language","topic":"Business AI · Property photos","heading":"Did each listing get the right files?","intro":"Two listings share a lobby photo. Their other files change places. The total still looks right. Compare the copies inside each listing folder with a trusted set.","private":"Offline · This page sends no files or results anywhere.","try":"Explore fictional examples","demoHelp":"Simple text files stand in for photos. The checker compares file contents. It does not interpret images.","swap":"Two files swapped","rename":"New filenames","copy":"Extra lobby copy","edit":"Edited file","missing":"Missing folder","swapNote":"304 received 403’s file, and 403 received 304’s. The lobby copies still match. Check the original assignments before changing anything.","renameNote":"All four filenames changed. Every file still belongs to the expected folder. The same lobby file is allowed twice, once in each folder.","copyNote":"403 received the lobby twice. Its balcony file is missing. Both folders still contain two files.","editNote":"The kitchen file kept its name, but its contents changed. Check whether a legitimate edit produced this version.","missingNote":"No files arrived for 403. The lobby file in 304 cannot cover a missing copy in 403.","run":"Compare your folders","guide":"Use two separate local copies. Put one folder per listing immediately inside each. Keep files directly inside the ID folders. Every regular file counts, including sidecars. Use only material you are allowed to check.","structure":"Use short ID codes, up to 64 characters. Start with a Latin letter or digit. Later characters can include hyphens and underscores. Western, Arabic and Persian digits are distinct. IDs are case sensitive.","caution":"Choose only prepared folders. Your browser may use the word “upload” when granting local access. Empty folders and files hidden by the browser cannot be checked. Keep large files, links and unrelated documents out. For more control use the Python version in the kit.","trusted":"Trusted folder","delivered":"Delivered folder","check":"Compare locally","reset":"Clear selection and results","selection":"Files selected","report":"Your comparison","wait":"Checking file","notReady":"Choose both folders and run the comparison.","unsupported":"Folder selection or local file hashing is unavailable. Use the Python kit or try the examples.","counts":"File count per ID","bag":"All files combined","assignment":"Files under each ID","same":"Match","different":"Difference","exact":"The files match the reference by ID.","review":"Review the differences by ID.","retained":"Expected copies found","missed":"Missing copies","surplus":"Unexpected copies","ids":"IDs to review","list":"Where the counts differ","id":"Listing","gap":"Expected copy missing","extra":"More copies than expected","other_id":"Known under another ID","unseen":"No exact copy in the reference","source":"Reference","delivery":"Delivery","known":"Reference IDs for this file","detail":"Compare file names and fingerprint","allClear":"Names can change. Matching files still need a reliable source and a human check of the actual property.","limit":"A missing copy and an unexpected copy may describe one replacement. Never add the two counts to estimate separate mistakes. An edited, resized or re-encoded image can have a different fingerprint.","sameRoot":"The two selected folders have the same name. Check that you chose two different copies.","ignored":"Ignored .DS_Store files","warning":"The private report includes file names, fingerprints and IDs. Keep it local.","export":"Save private JSON","more":"Show more differences","method":"What the check proves","scope":"The tool compares SHA-256 fingerprints of the complete file bytes and counts copies under each exact ID. It cannot verify the register, ownership, permissions, visual similarity or what the picture shows. No AI model runs. Use a fixed snapshot.","experiment":"A test on 360 saved web pages","study":"Ahmadreza Samadi tested all 64,620 exchanges of two preview files in a saved website copy. Folder counts and the combined files never changed. Comparing by page ID found all 59,826 exchanges that changed the bytes. The other 4,794 pairs already used identical files. These were simulated swaps on one site.","draft":"AI-assisted example · No independent review","badID":"Use only valid IDs in the folder names. See the format above.","badTree":"Use visible files directly inside each ID folder. Check for extra levels, hidden files or unusual names.","empty":"Select a nonempty folder containing the ID folders on each side.","duplicate":"A path was listed more than once. Start again with one folder on each side.","zero":"An empty file was found. Check both folders before comparing.","readError":"The file comparison could not finish. Check file access and use unchanged copies."},"fa":{"author":"احمدرضا صمدی","lang":"زبان","topic":"هوش مصنوعی در کسب‌وکار · عکس‌های ملک","heading":"آیا هر آگهی فایل‌های درست را گرفت؟","intro":"دو آگهی یک عکس مشترک از لابی دارند. دو فایل دیگر جابه‌جا شده‌اند، اما تعداد کل هنوز درست است. فایل‌های پوشهٔ هر آگهی را با نسخه‌های مرجع مقایسه کنید.","private":"آفلاین · این صفحه فایل یا نتیجه‌ای به جایی نمی‌فرستد.","try":"نمونه‌های فرضی را بررسی کنید","demoHelp":"در نمونه‌ها فایل‌های متنی ساده جای عکس را گرفته‌اند. ابزار محتوای فایل‌ها را مقایسه می‌کند و آنچه در عکس دیده می‌شود را تشخیص نمی‌دهد.","swap":"جابه‌جایی دو فایل","rename":"تغییر نام فایل‌ها","copy":"کپی اضافی لابی","edit":"فایل ویرایش‌شده","missing":"پوشهٔ جاافتاده","swapNote":"آگهی ۳۰۴ فایل ۴۰۳ را گرفته و برعکس. کپی‌های لابی هنوز درست‌اند. قبل از هر تغییری، تخصیص فایل‌ها در مرجع را بررسی کنید.","renameNote":"نام هر چهار فایل تغییر کرده اما هر فایل هنوز در پوشهٔ مورد انتظار است. فایل لابی دو بار مجاز است، یک بار در هر پوشه.","copyNote":"در پوشهٔ ۴۰۳ دو نسخه از فایل لابی هست و فایل بالکن نیست. هر پوشه هنوز دو فایل دارد.","editNote":"نام فایل آشپزخانه ثابت مانده اما محتوا تغییر کرده است. بررسی کنید آیا این نسخه حاصل یک ویرایش مجاز است.","missingNote":"برای ۴۰۳ فایلی نرسید. فایل لابی در ۳۰۴ جای نسخهٔ لازم برای ۴۰۳ را نمی‌گیرد.","run":"پوشه‌های خود را مقایسه کنید","guide":"دو نسخهٔ محلی جداگانه بسازید. در هر کدام برای هر آگهی یک پوشه داشته باشید و فایل‌ها را مستقیم در پوشهٔ شناسه بگذارید. همهٔ فایل‌های عادی، از جمله فایل‌های جانبی، شمرده می‌شوند. فقط فایل‌هایی را که اجازهٔ بررسی دارید انتخاب کنید.","structure":"شناسه را با حرف لاتین یا عدد شروع کنید. حداکثر ۶۴ نویسه، شامل حروف لاتین، ارقام، خط تیره و زیرخط مجاز است. ارقام فارسی، عربی و لاتین با هم تفاوت دارند. بزرگی و کوچکی حروف مهم است.","caution":"فقط پوشه‌های آماده را انتخاب کنید. مرورگر ممکن است برای دسترسی محلی واژهٔ «بارگذاری» را نمایش دهد. پوشه‌های خالی و فایل‌هایی که مرورگر نشان نمی‌دهد بررسی نمی‌شوند. فایل‌های بزرگ، پیوندها و اسناد نامرتبط را کنار بگذارید. برای کنترل بیشتر از نسخهٔ پایتون در بسته استفاده کنید.","trusted":"پوشهٔ مرجع","delivered":"پوشهٔ تحویل‌گرفته","check":"مقایسه روی دستگاه","reset":"پاک کردن انتخاب و نتیجه","selection":"فایل‌های انتخاب‌شده","report":"نتیجهٔ مقایسهٔ شما","wait":"در حال بررسی فایل","notReady":"هر دو پوشه را انتخاب و مقایسه را اجرا کنید.","unsupported":"انتخاب پوشه یا محاسبهٔ اثر انگشت فایل در دسترس نیست. از بستهٔ پایتون یا نمونه‌ها استفاده کنید.","counts":"تعداد فایل برای هر شناسه","bag":"کل فایل‌ها بدون توجه به پوشه","assignment":"فایل‌ها در پوشهٔ هر شناسه","same":"یکسان","different":"متفاوت","exact":"فایل‌ها به تفکیک شناسه با مرجع یکسان‌اند.","review":"تفاوت‌ها را به تفکیک شناسه بررسی کنید.","retained":"نسخه‌های پیدا شده","missed":"نسخه‌های کم‌شده","surplus":"نسخه‌های پیش‌بینی‌نشده","ids":"شناسه‌های نیازمند بررسی","list":"شمارش‌ها کجا فرق دارند؟","id":"آگهی","gap":"نسخهٔ مورد انتظار موجود نیست","extra":"نسخه‌های بیشتر از انتظار","other_id":"در مرجع برای شناسه‌ای دیگر ثبت شده","unseen":"نسخهٔ یکسان در مرجع نیست","source":"مرجع","delivery":"تحویل","known":"شناسه‌های این فایل در مرجع","detail":"نام‌ها و اثر انگشت فایل","allClear":"نام‌ها ممکن است تغییر کنند. حتی اگر فایل‌ها یکسان باشند، اعتبار مرجع و هویت ملک باید جداگانه بررسی شوند.","limit":"کمبود یک نسخه و وجود یک نسخهٔ پیش‌بینی‌نشده ممکن است ناشی از یک جایگزینی باشد. این دو عدد را برای شمارش اشتباه‌ها جمع نکنید. ویرایش، تغییر اندازه یا ذخیرهٔ دوبارهٔ تصویر می‌تواند اثر انگشت را عوض کند.","sameRoot":"نام دو پوشه یکسان است. مطمئن شوید دو نسخهٔ متفاوت را انتخاب کرده‌اید.","ignored":"فایل‌های نادیده‌گرفته‌شدهٔ ‎.DS_Store","warning":"گزارش خصوصی حاوی نام فایل‌ها، اثر انگشت و شناسه‌هاست. آن را روی دستگاه خود نگه دارید.","export":"ذخیرهٔ گزارش خصوصی JSON","more":"نمایش تفاوت‌های بیشتر","method":"این بررسی چه چیزی را نشان می‌دهد؟","scope":"این ابزار با اثر انگشت SHA-256 کل محتوای فایل‌ها، نسخه‌ها را برای هر شناسهٔ دقیق می‌شمارد. صحت مرجع، مالکیت، مجوز، شباهت بصری و محتوای عکس را تشخیص نمی‌دهد. هیچ مدل هوش مصنوعی اجرا نمی‌شود. هنگام بررسی فایل‌ها را تغییر ندهید.","experiment":"آزمایشی روی ۳۶۰ صفحهٔ وب ذخیره‌شده","study":"احمدرضا صمدی هر ۶۴٬۶۲۰ حالت جابه‌جایی دو فایل پیش‌نمایش را در یک نسخهٔ ذخیره‌شده از وب‌سایت آزمود. تعداد فایل‌ها در هر پوشه و مجموعهٔ فایل‌ها ثابت ماند. مقایسه بر اساس شناسهٔ صفحه هر ۵۹٬۸۲۶ جابه‌جایی با محتوای متفاوت را نشان داد. در ۴٬۷۹۴ جفت دیگر، فایل‌ها از قبل یکسان بودند. جابه‌جایی‌ها روی یک سایت شبیه‌سازی شدند.","draft":"این نمونه با کمک هوش مصنوعی · بدون بازبینی مستقل","badID":"نام پوشه‌ها باید مطابق الگوی شناسهٔ بالا باشد.","badTree":"فایل‌ها را مستقیم در پوشهٔ شناسه بگذارید. پوشه‌های تودرتو، فایل‌های مخفی و نام‌های غیرعادی را بررسی کنید.","empty":"برای هر طرف پوشه‌ای غیرخالی انتخاب کنید که پوشه‌های شناسه را در بر گیرد.","duplicate":"یک مسیر تکرار شده است. هر طرف فقط یک پوشه انتخاب کنید.","zero":"فایل خالی پیدا شد. پیش از مقایسه هر دو پوشه را بررسی کنید.","readError":"مقایسه کامل نشد. دسترسی را بررسی و از نسخه‌های ثابت استفاده کنید."},"ar":{"author":"أحمدرضا صمدي","lang":"اللغة","topic":"الذكاء الاصطناعي في الأعمال · صور العقارات","heading":"هل وصلت الملفات الصحيحة إلى كل إعلان؟","intro":"يشترك إعلانان في صورة للبهو. يتبادل الملفان الآخران مكانيهما ويبقى المجموع صحيحًا. قارن ملفات كل إعلان بنسخ مرجعية موثوقة.","private":"دون اتصال · لا ترسل هذه الصفحة أي ملفات أو نتائج إلى أي جهة.","try":"جرّب أمثلة افتراضية","demoHelp":"تحلّ ملفات نصية بسيطة محل الصور في الأمثلة. تقارن الأداة محتوى الملفات ولا تفسّر ما يظهر في الصورة.","swap":"تبادل ملفين","rename":"تغيير الأسماء","copy":"نسخة إضافية للبهو","edit":"ملف معدّل","missing":"مجلد مفقود","swapNote":"تلقّى الإعلان ٣٠٤ ملف الإعلان ٤٠٣ والعكس. لا تزال نسختا البهو مطابقتين. تحقّق من الربط في المرجع قبل إجراء أي تغيير.","renameNote":"تغيّرت أسماء الملفات الأربعة وبقي كل ملف في مجلده المتوقع. يُسمح بنسختين من ملف البهو، واحدة في كل مجلد.","copyNote":"تلقّى الإعلان ٤٠٣ نسختين من ملف البهو وغاب ملف الشرفة. ما زال كل مجلد يضم ملفين.","editNote":"احتفظ ملف المطبخ باسمه لكن محتواه تغيّر. تحقّق مما إذا كان تعديل معتمد قد أنتج هذه النسخة.","missingNote":"لم تصل أي ملفات للإعلان ٤٠٣. وجود ملف البهو في ٣٠٤ لا يعوّض النسخة المطلوبة في ٤٠٣.","run":"قارن مجلداتك","guide":"استخدم نسختين محليتين منفصلتين. ضع في كل منهما مجلدًا لكل إعلان واحفظ الملفات مباشرة داخله. تُحسب كل الملفات العادية بما فيها الملفات المرافقة. استخدم مواد يحق لك فحصها فقط.","structure":"استخدم رمزًا من ٦٤ محرفًا كحد أقصى يبدأ بحرف لاتيني أو رقم. يمكن إضافة الشرطات والشرطات السفلية. تختلف الأرقام الغربية والعربية والفارسية، وتؤخذ حالة الأحرف في الحسبان.","caution":"اختر المجلدات المعدّة فقط. قد يستخدم المتصفح كلمة «تحميل» عند منح الإذن المحلي. لا يمكن فحص المجلدات الفارغة أو الملفات التي يحجبها المتصفح. استبعد الملفات الكبيرة والروابط والمستندات غير المرتبطة. لمزيد من التحكم استخدم نسخة بايثون في الحزمة.","trusted":"المجلد المرجعي","delivered":"مجلد التسليم","check":"قارن على جهازك","reset":"مسح الاختيارات والنتائج","selection":"الملفات المحددة","report":"نتيجة المقارنة","wait":"جارٍ فحص الملف","notReady":"اختر المجلدين ثم ابدأ المقارنة.","unsupported":"يتعذّر اختيار مجلد أو حساب بصمة محلية. استخدم حزمة بايثون أو جرّب الأمثلة.","counts":"عدد الملفات لكل رمز","bag":"كل الملفات مجتمعة","assignment":"الملفات تحت كل رمز","same":"مطابق","different":"مختلف","exact":"تطابق الملفات المرجع حسب الرمز.","review":"راجع الفروق حسب الرمز.","retained":"النسخ المتوقعة الموجودة","missed":"النسخ المفقودة","surplus":"النسخ غير المتوقعة","ids":"رموز للمراجعة","list":"أين تختلف الأعداد؟","id":"الإعلان","gap":"نسخة متوقعة مفقودة","extra":"نسخ زائدة","other_id":"موجود في المرجع تحت رمز آخر","unseen":"لا توجد نسخة مطابقة في المرجع","source":"المرجع","delivery":"التسليم","known":"رموز الملف في المرجع","detail":"الأسماء وبصمة الملف","allClear":"قد تتغيّر الأسماء. حتى مع تطابق الملفات يجب التحقق من موثوقية المرجع ومن العقار نفسه.","limit":"قد يفسّر استبدال واحد غياب نسخة وظهور نسخة غير متوقعة. لا تجمع العددين لتقدير عدد الأخطاء. قد تتغير البصمة عند تعديل الصورة أو تغيير حجمها أو إعادة ترميزها.","sameRoot":"يحمل المجلدان الاسم نفسه. تأكّد من اختيار نسختين مختلفتين.","ignored":"ملفات ‎.DS_Store المستبعدة","warning":"يشمل التقرير الخاص أسماء الملفات وبصماتها والرموز. احتفظ به على جهازك.","export":"حفظ تقرير JSON خاص","more":"عرض مزيد من الفروق","method":"ماذا يثبت الفحص؟","scope":"تستخدم الأداة بصمات SHA-256 لكامل محتوى الملفات وتعدّ النسخ تحت كل رمز كما كُتب. لا تتحقق من صحة السجل أو الملكية أو الأذونات أو التشابه البصري أو مضمون الصورة. لا يعمل أي نموذج ذكاء اصطناعي. استخدم نسخة ثابتة.","experiment":"اختبار على ٣٦٠ صفحة ويب محفوظة","study":"اختبر أحمدرضا صمدي كل حالات تبادل ملفي معاينة في نسخة محفوظة لموقع واحد، وعددها ٦٤٬٦٢٠. بقيت الأعداد في المجلدات ومجموعة الملفات ثابتة. كشف الفحص حسب رمز الصفحة كل حالة تغيّرت فيها البيانات، وعددها ٥٩٬٨٢٦. استعملت الأزواج الأخرى البالغ عددها ٤٬٧٩٤ ملفات متطابقة أصلًا. عمليات التبادل محاكاة.","draft":"مثال أُعدّ بمساعدة الذكاء الاصطناعي · دون مراجعة مستقلة","badID":"التزم بصيغة الرموز المبيّنة أعلاه لأسماء المجلدات.","badTree":"ضع الملفات مباشرة داخل مجلد كل رمز. راجع المجلدات المتداخلة والملفات المخفية والأسماء غير المعتادة.","empty":"اختر من كل جهة مجلدًا غير فارغ يحتوي على مجلدات الرموز.","duplicate":"ظهر مسار أكثر من مرة. اختر مجلدًا واحدًا في كل جانب.","zero":"يوجد ملف فارغ. راجع المجلدين قبل المقارنة.","readError":"تعذّر إكمال المقارنة. راجع الإذن واستعمل نسخًا ثابتة."}};
+const examples={"trusted":[["304","kitchen.txt","6be9bbd8a2ed57087b166a9a894a14d1da61d5492bf4676459d335fca83f08b3"],["304","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"],["403","balcony.txt","40d11e5a4f9f18de0820b7869728c2607321124e2510b637a2523877b88e068f"],["403","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"]],"swap":[["304","kitchen.txt","40d11e5a4f9f18de0820b7869728c2607321124e2510b637a2523877b88e068f"],["304","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"],["403","balcony.txt","6be9bbd8a2ed57087b166a9a894a14d1da61d5492bf4676459d335fca83f08b3"],["403","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"]],"rename":[["304","01.txt","6be9bbd8a2ed57087b166a9a894a14d1da61d5492bf4676459d335fca83f08b3"],["304","02.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"],["403","lobby.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"],["403","terrace.txt","40d11e5a4f9f18de0820b7869728c2607321124e2510b637a2523877b88e068f"]],"copy":[["304","kitchen.txt","6be9bbd8a2ed57087b166a9a894a14d1da61d5492bf4676459d335fca83f08b3"],["304","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"],["403","balcony.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"],["403","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"]],"edit":[["304","kitchen.txt","aa7d33f1d9a758a194b7638c7980a28b86ac0a9ca57b6ba823d96fecf014ee70"],["304","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"],["403","balcony.txt","40d11e5a4f9f18de0820b7869728c2607321124e2510b637a2523877b88e068f"],["403","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"]],"missing":[["304","kitchen.txt","6be9bbd8a2ed57087b166a9a894a14d1da61d5492bf4676459d335fca83f08b3"],["304","entrance.txt","01cfff24f58189795375f9a6a572c372f7f393fc8943faac8d80fbdb54806228"]]};
+const el=id=>document.getElementById(id);
+const tr=k=>translations[language][k];
+const put=(key,text)=>{el(key).textContent=text;};
+const fmt=n=>n.toLocaleString(language==="ar"?"ar-EG":language==="fa"?"fa-IR":"en-US");
+const presets=["swap","rename","copy","edit","missing"];
+let language="en",scenario=null,outcome=null,alertKey="",maxRows=30,running=false,generation=0;
+const supported=("webkitdirectory" in el("left"))&&Boolean(globalThis.crypto?.subtle);
+function node(tag,text,cls) {
+  const part=document.createElement(tag);
+  if(text!==undefined)part.textContent=text;
+  if(cls)part.className=cls;
+  return part;
+}
+function showItems() {
+  const box=el("rows");box.replaceChildren();
+  if(!outcome)return;
+  for(const item of outcome.issues.slice(0,maxRows)){
+    const card=node("article");
+    const id=node("bdi",item.id);id.dir="ltr";
+    const title=node("h4");title.append(node("span",tr("id")+" "),id,node("span"," · "+tr(item.issue==="missing"?"gap":item.issue)));
+    card.append(title);
+    card.append(node("div",tr("source")+" "+fmt(item.expected)+"  ·  "+tr("delivery")+" "+fmt(item.actual),"figure"));
+    if(item.known_ids.length){
+      const ids=node("p");const text=node("bdi",item.known_ids.join(" · "));text.dir="ltr";
+      ids.append(node("span",tr("known")+"  "),text);card.append(ids);
+    }
+    const panel=node("details");
+    panel.append(node("summary",tr("detail")));
+    for(const key of ["source","delivery"]) {
+      if(!item[key].length)continue;
+      panel.append(node("strong",tr(key)));
+      for(const name of item[key]){const n=node("div",name);n.dir="auto";panel.append(n);}
+    }
+    const code=node("code","SHA-256 "+item.digest);code.dir="ltr";panel.append(code);
+    card.append(panel);box.append(card);
+  }
+  el("more").hidden=maxRows>=outcome.issues.length;
+}
+function render(){
+  const rtl=language!=="en";
+  document.documentElement.lang=language;
+  document.documentElement.dir=rtl?"rtl":"ltr";
+  document.title=tr("heading")+" · "+tr("author");
+  el("lang").value=language;
+  document.querySelectorAll("[data-t]").forEach(n=>{n.textContent=tr(n.dataset.t);});
+  for(const k of presets)el("preset-"+k).setAttribute("aria-pressed",String(k===scenario));
+  el("unavailable").hidden=supported;
+  el("run").disabled=running||!supported||!(el("left").files.length&&el("right").files.length);
+  el("lang").disabled=running;
+  for(const k of ["left","right"])el(k).disabled=running||!supported;
+  put("feedback",alertKey?tr(alertKey):"");
+  el("result").hidden=!outcome;
+  if(!outcome){el("rows").replaceChildren();put("summary","");return;}
+  put("type",scenario?tr(scenario):tr("report"));
+  put("verdict",tr(outcome.assignments_equal?"exact":"review"));
+  put("summary",tr(outcome.assignments_equal?"exact":"review")+" "+tr("ids")+" "+fmt(outcome.changed_ids));
+  for(const k of ["counts_equal","contents_equal","assignments_equal"]){
+    put(k,tr(outcome[k]?"same":"different"));
+    el(k).className=outcome[k]?"ok":"attention";
+  }
+  put("advice",tr(scenario?scenario+"Note":outcome.assignments_equal?"allClear":"limit"));
+  for(const k of ["retained","missing","unexpected","changed_ids"])put(k,fmt(outcome[k]));
+  el("sameRoot").hidden=!outcome.sameRootLabel;
+  el("ignored").hidden=!outcome.ignored_ds_store;
+  put("ignored",tr("ignored")+" · "+fmt(outcome.ignored_ds_store||0));
+  el("details").hidden=outcome.issues.length===0;
+  el("save").hidden=!!scenario;
+  showItems();
+}
+function clearInputs() {el("left").value="";el("right").value="";}
+function restart() {
+  generation++;scenario=null;outcome=null;alertKey="";maxRows=30;running=false;
+}
+function demo(key) {
+  restart();clearInputs();scenario=key;
+  outcome=compare(examples.trusted,examples[key]);render();
+}
+async function run(){
+  if(running||!supported)return;
+  restart();const my=generation;
+  const left=Array.from(el("left").files),right=Array.from(el("right").files);
+  running=true;render();
+  try{
+    const data=await checkFolders(left,right,n=>{
+      requireValue(my===generation,"cancel");
+      put("feedback",tr("wait")+" "+fmt(n));
+    });
+    if(my!==generation)return;
+    outcome=data;
+  }catch(err){
+    if(my!==generation)return;
+    alertKey=["zero","empty","badTree","badID","duplicate"].includes(err.message)?err.message:"readError";
+  }finally{
+    if(my===generation){
+      running=false;render();
+      if(outcome)el("verdict").focus();
+    }
+  }
+}
+el("run").onclick=run;
+el("clear").onclick=()=>{restart();clearInputs();render();};
+for(const k of presets)el("preset-"+k).onclick=()=>demo(k);
+for(const k of ["left","right"])el(k).onchange=()=>{restart();alertKey="notReady";render();};
+el("lang").onchange=()=>{language=el("lang").value;render();};
+el("more").onclick=()=>{maxRows+=30;showItems();};
+el("export").onclick=()=>{
+  if(!outcome||scenario)return;
+  const report={...outcome};delete report.sameRootLabel;
+  const link=node("a");
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"}));
+  link.href=url;link.download="private-file-check.json";document.body.append(link);
+  link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+demo("swap");
+</script></body></html>

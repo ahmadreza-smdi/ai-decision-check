@@ -1,0 +1,7 @@
+reference,delivery,copies,received,retained,missing,unexpected,affected_ids,assignments_equal,reference_sha256
+trusted,swap,4,4,2,2,2,304 403,False,5d906056097cea37ad0bc9ded6655de89983b5aaa561e7376362a748bce1a2fb
+trusted,rename,4,4,4,0,0,,True,5d906056097cea37ad0bc9ded6655de89983b5aaa561e7376362a748bce1a2fb
+trusted,copy,4,4,3,1,1,403,False,5d906056097cea37ad0bc9ded6655de89983b5aaa561e7376362a748bce1a2fb
+trusted,edit,4,4,3,1,1,304,False,5d906056097cea37ad0bc9ded6655de89983b5aaa561e7376362a748bce1a2fb
+trusted,missing,4,2,2,2,0,403,False,5d906056097cea37ad0bc9ded6655de89983b5aaa561e7376362a748bce1a2fb
+swap,swap,4,4,4,0,0,,True,540f293588c32ad2e2db7ce471e65bb6afa095632373e4a115bfc886bc54dc65
