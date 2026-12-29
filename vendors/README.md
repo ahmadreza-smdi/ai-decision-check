@@ -21,6 +21,8 @@ Open the downloaded HTML file in a browser. Switch from **Loading** to **Propert
 
 **Ask for a sample of agreements.** Pick an approval and a rejection. Get the underlying record for each before deciding what you would allow the system to do. A score and a review count alone cannot show whether the remaining error led to an unsupported action or blocked a justified one.
 
+Which grade should you request first if a supplier omits two orders? [Compare the four possible reports](../pilot/README.md)
+
 ## Reproduce the comparison
 
 The first trial gets [three files](trial-first.csv) wrong. Compare it with the [loading trial](trial-loading.csv) and then the [listing trial](trial-listing.csv). The rule sends any disagreement or unclear answer to a person. Review means a file enters a queue. The exercise makes no assumption that a reviewer will correct it.

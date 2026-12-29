@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: software
+title: "Which missing AI pilot result should I ask for first?"
+message: "Please cite this checker by version. The shipping trial is fictional."
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+version: "1.0.0"
+date-released: 2026-12-29
+repository-code: "https://github.com/ahmadreza-smdi/ai-decision-check"
+url: "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/pilot-evidence-v1.0.0"
+keywords:
+  - AI pilot
+  - AI vendor evaluation
+  - missing results
+  - acceptance testing

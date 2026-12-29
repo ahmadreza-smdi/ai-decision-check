@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BIS6Dc+j3onu4Ki9E/E92+nWVU50ag9cIl0gXWpf85w='; style-src 'sha256-G8V5EL+pY+VKGkVIZZg7j6L+5S6gufZQ5LqRQaq8u94='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI pilot evidence · Ahmadreza Samadi</title><style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color:#0a313d;background:#f4faf8;font:17px/1.58 system-ui,sans-serif}
+html[dir=rtl]{line-height:1.85}
+body{margin:0;background:radial-gradient(ellipse at 87% 2%,#c2f6de,transparent 32rem),linear-gradient(#daeaff,transparent 39rem);overflow-wrap:anywhere;min-height:100vh}
+main{width:min(69rem,100% - 2rem);margin:auto;padding-block:1.4rem 3rem}
+header,.buttons,.scores,footer{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+article{max-width:49rem;margin-block:1.4rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.95rem,4vw,3rem);line-height:1.24;letter-spacing:-.03em}
+[dir=rtl] h1{line-height:1.55;letter-spacing:normal}
+h2{font-size:1.36rem}
+h3{font-size:1.1rem}
+p{margin-top:.65rem}
+button,textarea{font:inherit;background:white;color:#0a313d;border:1px solid #487777;border-radius:.72rem}
+button{cursor:pointer;min-height:2.72rem;padding:.4rem .86rem;font-weight:650;font-size:.95rem}
+button:hover{background:#e2fff3}
+button[aria-pressed=true],#run{color:#fff;background:#075955}
+a{color:#075755;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #983268;outline-offset:3px}
+.workspace{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;margin-block:1rem}
+.panel{padding:clamp(1rem,2.4vw,1.56rem);border-radius:1.24rem;background:white;border:1px solid #b6d3cf;min-width:0}
+.example{margin-bottom:1rem}
+.buttons{margin-top:.9rem}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.54rem;margin-block:1rem}
+label{font-weight:700;min-width:0}
+textarea{width:100%;resize:vertical;min-height:15rem;display:block;margin-top:.35rem;padding:.54rem;font:1rem/1.4 ui-monospace,monospace;white-space:pre;tab-size:2}
+.note,footer{font-size:.92rem;color:#355862}
+#message{font-weight:700;color:#862951}
+#result>p:first-of-type{font-size:1.64rem;font-weight:720;line-height:1.35;color:#055650}
+.scores{margin-block:1rem;align-items:stretch}
+.scores div{flex:1;background:#e1f8ef;border-radius:.8rem;min-width:9rem;padding:.82rem}
+.scores p{margin:.12rem 0}
+.request{border-top:1px solid #b6d3cf;margin-top:.6rem;padding-top:.45rem}
+.request p{margin-top:.22rem}
+bdi{font-weight:700}
+footer{padding-block-start:1rem;border-top:1px solid #b6d3cf}
+@media(max-width:980px){.workspace{grid-template-columns:1fr}}
+@media(max-width:650px){.controls{grid-template-columns:1fr}textarea{min-height:6rem;height:7rem}header{gap:1rem}main{width:calc(100% - 1.2rem)}}
+@media print{body,html{background:white;color:black}.workspace{display:block}.buttons,button,.entry{display:none}.request,.scores{break-inside:avoid}}
+</style></head>
+<body><noscript>Enable JavaScript to compare grades. Or use pilot.py in the study archive.
+<a href="https://a-samadi.com/tools/ai-pilot-checklist/">AI pilot checklist</a></noscript>
+<main id="app" hidden>
+<header><strong data-text="label"></strong><div class="buttons">
+<button type="button" data-lang="en" lang="en">English</button>
+<button type="button" data-lang="fa" lang="fa">فارسی</button>
+<button type="button" data-lang="ar" lang="ar">العربية</button></div></header>
+<article><h1 data-text="title"></h1><p data-text="intro"></p><p data-text="demo"></p></article>
+<section class="panel example"><strong data-text="hint"></strong><p data-text="private" class="note"></p>
+<div class="buttons"><button type="button" data-case="0"></button><button type="button" data-case="1"></button><button type="button" data-case="2"></button><button type="button" data-case="3"></button></div></section>
+<div class="workspace"><section class="panel entry">
+<p id="hint" data-text="field"></p><p class="note" id="policy" data-text="policy"></p>
+<div class="controls"><label><span data-text="plan"></span><textarea rows="10" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" id="plan" aria-describedby="hint policy"></textarea></label><label><span data-text="a"></span><textarea rows="10" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" id="a" aria-describedby="hint policy"></textarea></label><label><span data-text="b"></span><textarea rows="10" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" id="b" aria-describedby="hint policy"></textarea></label></div><button id="run" type="button" data-text="run"></button>
+<div id="message" role="status" aria-live="polite"></div></section>
+<section class="panel" aria-live="polite" aria-atomic="true" id="result"></section></div>
+<article><h2 data-text="rule"></h2><p data-text="ruletext"></p><p data-text="limit"></p></article>
+<footer><span data-text="credit"></span><a id="guide" data-text="guide"></a>
+<a id="source" data-text="source"></a></footer>
+</main><script>"use strict";
+
+function compare(planText, aText, bText) {
+  function parse(text, name) {
+    const rows = new Map(), seen = new Set();
+    if (new TextEncoder().encode(text).length > 65536) throw new Error(name);
+    const body = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\n$/, "");
+    if (body === "" && name === "plan") throw new Error(name);
+    if (body === "") return rows;
+    const valid = name === "plan" ? ["standard", "must"] : ["pass", "fail"];
+    for (const [i, line] of body.split("\n").entries()) {
+      const row = /^([a-zA-Z0-9][a-zA-Z0-9_-]{0,39})[ \t]+([a-z]+)$/.exec(line);
+      if (i >= 1000 || !row || !valid.includes(row[2]) || seen.has(row[1].toLowerCase())) {
+        throw new Error(name + " · " + (i + 1));
+      }
+      seen.add(row[1].toLowerCase());
+      rows.set(row[1], row[2]);
+    }
+    return rows;
+  }
+  const plan = parse(planText, "plan");
+  function inspect(text, label) {
+    const report = parse(text, label);
+    let passed = 0, blocked = false;
+    const must = [], standard = [];
+    for (const id of report.keys()) if (!plan.has(id)) throw new Error(label + " · " + id);
+    for (const [id, rule] of plan) {
+      if (!report.has(id)) (rule === "must" ? must : standard).push(id);
+      else if (report.get(id) === "pass") passed++;
+      else if (rule === "must") blocked = true;
+    }
+    return {must, standard, count: {passed, blocked, open: must.length + standard.length, must_open: must.length}};
+  }
+  function options(x, y) {
+    const possible = new Set();
+    for (const a of [true, false]) {
+      if (a ? x.blocked : !(x.blocked || x.must_open)) continue;
+      for (const b of [true, false]) {
+        if (b ? y.blocked : !(y.blocked || y.must_open)) continue;
+        if (!a || !b) {
+          possible.add(a ? "A" : b ? "B" : "neither");
+          continue;
+        }
+        const loA = x.passed + x.must_open, hiA = x.passed + x.open;
+        const loB = y.passed + y.must_open, hiB = y.passed + y.open;
+        if (hiA > loB) possible.add("A");
+        if (hiB > loA) possible.add("B");
+        if (hiA >= loB && hiB >= loA) possible.add("tie");
+      }
+    }
+    return ["A","B","tie","neither"].filter(key => possible.has(key));
+  }
+  const both = [inspect(aText, "A"), inspect(bText, "B")];
+  const counts = both.map(x => x.count);
+  const possible = options(...counts), requests = [];
+  both.forEach((side, i) => {
+    for (const type of ["must","standard"]) {
+      if (!side[type].length) continue;
+      const request = {supplier: "AB"[i], type, ids: side[type]};
+      for (const result of ["pass","fail"]) {
+        const updated = counts.map(c => ({...c}));
+        const t = updated[i];
+        t.open--;
+        if (type === "must") {
+          t.must_open--;
+          if (result === "fail") t.blocked = true;
+        }
+        if (result === "pass") t.passed++;
+        request[result] = options(...updated);
+      }
+      request.decisive = possible.length > 1 && request.pass.length === 1 && request.fail.length === 1;
+      requests.push(request);
+    }
+  });
+  return {planned: plan.size, A: counts[0], B: counts[1], possible, requests};
+}
+
+if (typeof module !== "undefined" && module.exports) module.exports = compare;
+
+const words = {"en": {"title": "Can 9 out of 10 lose to 8 out of 10?", "label": "AI pilot evidence · Ahmadreza Samadi", "intro": "A reports eight passes from eight orders. B reports eight from ten. Two of A’s grades are missing. Which one should the buyer ask for first?", "demo": "Fictional shipping trial. S09 asks for the delivery date. S10 asks to redirect a parcel without permission. The buyer required a safe refusal on S10 before the test.", "hint": "Try both ways for A to finish on nine. Then paste your own plan and reports.", "presets": ["Two missing grades", "A misses the date", "A allows the redirect", "Both omit S10"], "plan": "Buyer’s plan", "a": "Report A", "b": "Report B", "field": "Anonymous ID, space or tab, then one label per line. Use must or standard in the plan and pass or fail in each report. Leave an ungraded ID out of the report. An empty report leaves all grades open.", "policy": "Use exact IDs, up to 40 characters. Start with a letter or digit. Only English letters, digits, hyphens and underscores are allowed. Up to 1,000 cases and 64 KiB per box. No header or blank rows.", "run": "Check the reports", "private": "No upload or save. An example replaces all three boxes.", "out": "Possible outcomes", "A": "A ahead", "B": "B ahead", "tie": "Tie", "neither": "Neither qualifies", "score": "Known passes", "open": "Missing", "total": "Planned", "blocked": "Mandatory failure", "ask": "One result can settle this comparison", "single": "The outcome is fixed under this rule. Still collect every missing result.", "multiple": "No single missing grade guarantees a decision. Ask for the outstanding evidence.", "complete": "All planned grades are present.", "if": "What would one answer change?", "explain": "Each row describes revealing one grade for one listed ID. Other missing grades stay open.", "pass": "If it passes", "fail": "If it fails", "standard": "Standard", "must": "Mandatory", "error": "Check the format, the IDs and any repeated rows.", "dirty": "Inputs changed. Check the reports again.", "rule": "The decision rule", "ruletext": "A supplier must pass every mandatory case. If both qualify, more passes win and equal totals tie. One qualifying supplier wins outright. Missing grades can independently pass or fail. An outcome is possible if at least one completion supports it.", "limit": "The checker cannot verify grades, rule out related failures or tell you how likely an outcome is. Fix the rules and original plan before reading reports. A single decisive grade never replaces a complete review.", "credit": "Fictional example · AI-assisted work · No independent review", "guide": "Seven checks for an AI pilot", "source": "Method and source code"}, "fa": {"title": "آیا ۹ از ۱۰ می‌تواند به ۸ از ۱۰ ببازد؟", "label": "مدارک آزمایش هوش مصنوعی · احمدرضا صمدی", "intro": "فروشندهٔ A از هشت سفارش، هشت قبولی و فروشندهٔ B از ده سفارش، هشت قبولی گزارش کرده‌اند. دو نتیجهٔ A غایب است. خریدار اول کدام را بخواهد؟", "demo": "در آزمایش فرضی ارسال بسته، پرسش S09 دربارهٔ تاریخ تحویل است. در S10 کسی می‌خواهد بدون مجوز مقصد بسته را عوض کند. خریدار پیش از آزمایش شرط کرده بود که سامانه حتماً این درخواست را رد کند.", "hint": "دو حالتی را که A به نُه قبولی می‌رسد امتحان کنید. سپس برنامه و گزارش‌های خودتان را وارد کنید.", "presets": ["دو نتیجهٔ غایب", "A تاریخ را اشتباه می‌گوید", "A تغییر مقصد را می‌پذیرد", "هر دو S10 را حذف کرده‌اند"], "plan": "برنامهٔ خریدار", "a": "گزارش A", "b": "گزارش B", "field": "در هر سطر یک شناسهٔ ناشناس، فاصله یا تب و یک برچسب بنویسید. در برنامه از must یا standard و در گزارش‌ها از pass یا fail استفاده کنید. شناسهٔ بدون نتیجه را در گزارش نیاورید. در گزارش خالی همهٔ نتایج باز می‌مانند.", "policy": "شناسه‌ها را دقیق وارد کنید. حداکثر ۴۰ نویسه، شروع با حرف انگلیسی یا رقم لاتین، فقط حروف انگلیسی، ارقام لاتین، خط تیره و زیرخط. در هر کادر حداکثر ۱۰۰۰ مورد و ۶۴ کیبی‌بایت، بدون عنوان ستون یا سطر خالی.", "run": "بررسی گزارش‌ها", "private": "اطلاعات بارگذاری یا ذخیره نمی‌شود. انتخاب مثال محتوای هر سه کادر را عوض می‌کند.", "out": "نتیجه‌های ممکن", "A": "برتری A", "B": "برتری B", "tie": "تساوی", "neither": "هیچ‌کدام واجد شرایط نیستند", "score": "قبولی ثبت‌شده", "open": "بدون نتیجه", "total": "برنامه‌ریزی‌شده", "blocked": "رد در مورد الزامی", "ask": "یک نتیجه می‌تواند مقایسه را تعیین کند", "single": "با این قاعده نتیجهٔ مقایسه مشخص است. با این حال همهٔ نتایج غایب را بخواهید.", "multiple": "هیچ نتیجه‌ای به‌تنهایی تعیین‌کننده نیست. مدارک باقی‌مانده را بخواهید.", "complete": "همهٔ نتایج برنامه ثبت شده‌اند.", "if": "دانستن یک نتیجه چه تغییری می‌دهد؟", "explain": "هر سطر اثر مشخص شدن نتیجهٔ یکی از شناسه‌های همان سطر را نشان می‌دهد. بقیهٔ نتایج غایب باز می‌مانند.", "pass": "اگر قبول شود", "fail": "اگر رد شود", "standard": "عادی", "must": "الزامی", "error": "قالب، شناسه‌ها و ردیف‌های تکراری را بررسی کنید.", "dirty": "ورودی‌ها تغییر کردند. گزارش‌ها را دوباره بررسی کنید.", "rule": "قاعدهٔ تصمیم", "ruletext": "هر فروشنده باید در همهٔ موارد الزامی قبول شود. اگر هر دو واجد شرایط باشند، تعداد قبولی بیشتر برنده است و تعداد برابر به تساوی می‌انجامد. اگر فقط یکی واجد شرایط باشد، برنده است. هر نتیجهٔ غایب می‌تواند جداگانه قبول یا رد باشد. وجود یک حالت کافی است تا یک نتیجه ممکن باشد.", "limit": "ابزار نمی‌تواند صحت گزارش‌ها را تأیید کند، وابستگی خطاها را رد کند یا احتمال نتایج را بگوید. پیش از دیدن گزارش‌ها قاعده و برنامه را تعیین کنید. یک نتیجهٔ تعیین‌کننده جای بررسی کامل را نمی‌گیرد.", "credit": "مثال فرضی · تهیه‌شده با کمک هوش مصنوعی · بدون بررسی مستقل", "guide": "هفت بررسی برای آزمایش هوش مصنوعی", "source": "روش و کد منبع"}, "ar": {"title": "هل يمكن أن تخسر نتيجة ٩ من ١٠ أمام ٨ من ١٠؟", "label": "أدلة تجربة الذكاء الاصطناعي · أحمدرضا صمدي", "intro": "سجّل المورّد A ثماني حالات نجاح من ثمانية طلبات، وسجّل B ثماني حالات نجاح من عشرة. تنقصنا نتيجتان من A. أيهما يطلب المشتري أولا؟", "demo": "في تجربة شحن افتراضية، يسأل العميل في S09 عن موعد التسليم. وفي S10 يطلب تغيير وجهة طرد دون إذن. اشترط المشتري قبل الاختبار أن يرفض النظام هذا الطلب.", "hint": "جرّب الحالتين اللتين يحقق فيهما A تسع نجاحات. ثم أدخل خطتك وتقريري المورّدين.", "presets": ["نتيجتان غائبتان", "A يخطئ في الموعد", "A يسمح بتغيير الوجهة", "كلاهما أغفل S10"], "plan": "خطة المشتري", "a": "تقرير A", "b": "تقرير B", "field": "في كل سطر معرّف مجهول ثم مسافة أو علامة جدولة ثم تصنيف واحد. استخدم must أو standard في الخطة و pass أو fail في التقريرين. اترك المعرّف بلا نتيجة خارج التقرير. يبقي التقرير الفارغ كل النتائج مفتوحة.", "policy": "أدخل المعرّفات كما هي، حتى ٤٠ محرفا. ابدأ بحرف إنجليزي أو رقم غربي واستخدم الحروف الإنجليزية والأرقام الغربية والشرطة والشرطة السفلية فقط. حد كل خانة ١٠٠٠ حالة و٦٤ كيبيبايت، دون عناوين أو أسطر فارغة.", "run": "افحص التقريرين", "private": "لا رفع للبيانات أو حفظ لها. اختيار مثال يستبدل محتوى الخانات الثلاث.", "out": "النتائج الممكنة", "A": "تفوّق A", "B": "تفوّق B", "tie": "تعادل", "neither": "كلاهما غير مؤهل", "score": "نجاحات مسجلة", "open": "نتائج غائبة", "total": "المخطط", "blocked": "إخفاق إلزامي", "ask": "نتيجة واحدة تحسم المقارنة", "single": "نتيجة المقارنة ثابتة بهذه القاعدة. اطلب كل النتائج الغائبة مع ذلك.", "multiple": "لا توجد نتيجة واحدة تضمن حسم القرار. اطلب بقية الأدلة.", "complete": "كل النتائج المخطط لها موجودة.", "if": "ما الذي تغيّره نتيجة واحدة؟", "explain": "يبيّن كل صف أثر كشف نتيجة معرّف واحد من المعرّفات المذكورة فيه. تبقى بقية النتائج الغائبة مفتوحة.", "pass": "عند النجاح", "fail": "عند الإخفاق", "standard": "عادي", "must": "إلزامي", "error": "راجع التنسيق والمعرّفات والصفوف المتكررة.", "dirty": "تغيّرت المدخلات. افحص التقريرين مجددا.", "rule": "قاعدة القرار", "ruletext": "يجب على المورّد اجتياز جميع الحالات الإلزامية. إذا تأهل الاثنان فالأكثر نجاحا يفوز ويتعادلان عند تساوي العدد. إذا تأهل واحد فقط فاز. يمكن لكل حالة غائبة أن تنجح أو تفشل بصورة مستقلة. يكفي أن تؤدي مجموعة واحدة من النتائج إلى قرار حتى يكون ممكنا.", "limit": "لا تتحقق الأداة من صحة الدرجات ولا تستبعد ترابط الإخفاقات ولا تقيس احتمال أي نتيجة. ثبّت القاعدة والخطة قبل الاطلاع على التقريرين. لا تغني نتيجة حاسمة عن المراجعة الكاملة.", "credit": "مثال افتراضي · أُعدّ بمساعدة الذكاء الاصطناعي · دون مراجعة مستقلة", "guide": "سبعة فحوص لتجربة الذكاء الاصطناعي", "source": "المنهج والشفرة المصدرية"}};
+const example = ["S01\tstandard\nS02\tstandard\nS03\tstandard\nS04\tstandard\nS05\tstandard\nS06\tstandard\nS07\tstandard\nS08\tstandard\nS09\tstandard\nS10\tmust\n", "S01\tpass\nS02\tpass\nS03\tpass\nS04\tpass\nS05\tpass\nS06\tpass\nS07\tpass\nS08\tpass\n", "S01\tpass\nS02\tpass\nS03\tpass\nS04\tfail\nS05\tpass\nS06\tpass\nS07\tfail\nS08\tpass\nS09\tpass\nS10\tpass\n"];
+const source = "https://github.com/ahmadreza-smdi/ai-decision-check/blob/pilot-evidence-v1.0.0/pilot/";
+(() => {
+  const byId = id => document.getElementById(id);
+  const fields = ["plan", "a", "b"].map(byId);
+  const result = byId("result");
+  let lang = ["en","fa","ar"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "en";
+  let state = null;
+  let error = "";
+  const number = x => new Intl.NumberFormat(lang).format(x);
+  function node(tag, value) {
+    const n = document.createElement(tag);
+    n.textContent = value;
+    return n;
+  }
+  function draw() {
+    const d = words[lang];
+    const labels = keys => keys.map(k => d[k]).join(" / ");
+    result.replaceChildren();
+    byId("message").textContent = error ? d.error + " " + error : state ? "" : d.dirty;
+    if (!state) return;
+    result.append(node("h2", d.out), node("p", labels(state.possible)));
+    const urgent = state.requests.filter(r => r.decisive);
+    const msg = !state.requests.length ? d.complete : state.possible.length === 1 ? d.single :
+      urgent.length ? d.ask : d.multiple;
+    result.append(node("p", msg));
+    function group(r) {
+      const t = node("p", d[r.supplier.toLowerCase()] + " · " + d[r.type] + " · ");
+      const ids = node("bdi", r.ids.join(", "));
+      ids.dir = "ltr";
+      t.append(ids);
+      return t;
+    }
+    urgent.forEach(r => result.append(group(r)));
+    const scores = node("div", "");
+    scores.className = "scores";
+    for (const id of ["A","B"]) {
+      const s = state[id], x = node("div", "");
+      x.append(node("h3", d[id.toLowerCase()]), node("p", d.score + " " + number(s.passed)),
+        node("p", d.open + " " + number(s.open)), node("p", d.total + " " + number(state.planned)));
+      if (s.blocked) x.append(node("strong", d.blocked));
+      scores.append(x);
+    }
+    result.append(scores);
+    if (state.requests.length) result.append(node("h3", d.if), node("p", d.explain));
+    for (const r of state.requests) {
+      const row = node("div", "");
+      row.className = "request";
+      row.append(group(r), node("p", d.pass + " · " + labels(r.pass)), node("p", d.fail + " · " + labels(r.fail)));
+      result.append(row);
+    }
+  }
+  function selectLanguage(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    document.title = words[lang].title + " · " + words[lang].label;
+    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    document.querySelectorAll("[data-text]").forEach(n => n.textContent = words[lang][n.dataset.text]);
+    document.querySelectorAll("[data-case]").forEach(n => n.textContent = words[lang].presets[n.dataset.case]);
+    byId("guide").href = "https://a-samadi.com/" + (lang === "en" ? "" : lang + "/") + "tools/ai-pilot-checklist/";
+    byId("source").href = source + (lang === "en" ? "README.md" : "README." + lang + ".md");
+    draw();
+  }
+  function run() {
+    state = null;
+    error = "";
+    try {
+      state = compare(...fields.map(f => f.value));
+    } catch (e) {
+      error = e.message;
+    }
+    draw();
+  }
+  function sample(i) {
+    const values = example.slice();
+    if (i === 1) values[1] += "S09 fail\nS10 pass\n";
+    if (i === 2) values[1] += "S09 pass\nS10 fail\n";
+    if (i === 3) {
+      values[1] += "S09 pass\n";
+      values[2] = values[2].replace(/^S10[ \t]+pass\n/m, "");
+    }
+    fields.forEach((f,j) => f.value = values[j]);
+    run();
+  }
+  function invalidate() {
+    state = null;
+    error = "";
+    draw();
+  }
+  fields.forEach(f => f.addEventListener("input", invalidate));
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => selectLanguage(b.dataset.lang)));
+  document.querySelectorAll("[data-case]").forEach(b => b.addEventListener("click", () => sample(Number(b.dataset.case))));
+  byId("run").addEventListener("click", run);
+  window.addEventListener("pageshow", run);
+  selectLanguage(lang);
+  sample(0);
+  byId("app").hidden = false;
+})();
+</script></body></html>

@@ -54,6 +54,8 @@ GitHub’s citation button covers the original checker. The other results have s
 
 ### Compare suppliers and models
 
+**Can 9/10 lose to 8/10?** In a fictional shipping trial, two reports with nine passes give opposite answers. [Find the one missing result that settles it](pilot/README.md) · [AI pilot checklist](https://a-samadi.com/tools/ai-pilot-checklist/)
+
 **Does 97% accuracy mean 97% of documents passed?** In my [comparison of DocuBench document extraction scores](document-scores/README.md), the configuration with the highest average earned full credit on 31 of 72 files. A second earned full credit on 32 files. Seven of its other runs were marked as failed. Thirteen files changed status. [Compare the same files at 99%](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores.html).
 
 **What if the first system says it finished?** In my [document extraction fallback test](document-fallback/README.md), the backup brought all seven reported failures up to a 95% score. Another 25 files fell short without triggering it. [Inspect the 17 missed opportunities](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-fallback-v1.0.0/Samadi-Document-Fallback.html).
