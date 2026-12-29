@@ -4,7 +4,7 @@
 
 **Before comparing AI suppliers, check whether the information you give them can support the score you require.** This offline checker finds cases where identical inputs require different decisions. It shows the highest number of final decisions any fixed rule could match on those cases.
 
-**[Try the checker](#checker) · [Find a result and cite its source](#sources)**
+**[Try the checker](#checker) · [Find a result and cite its source](#sources) · [Estimate the review queue](review-range/README.md)**
 
 A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
 
@@ -73,6 +73,8 @@ Two extra checks give you 28 ways to choose from eight agreements. Only seven pa
 **Can a shift run late with 11 minutes to spare overall?** In the Claude 3.7 Sonnet simulation, allow one minute per request and [set the review calculator to 182 minutes per shift](https://a-samadi.com/tools/ai-review-capacity/#capacity). The four shifts need 717 of 728 minutes. If each has its own deadline, the second still needs 3 extra minutes to handle 185 requests.
 
 **[Can an AI agent pass a task after a tool error?](tool-errors/README.md)** In 236 simulated retail runs, at least one request to change an order got an error reply. A team looking only at failed runs would skip 131 of those 236. [Inspect two passing runs in the offline reader](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/tool-errors-v1.0.0/Samadi-Tool-Errors.html).
+
+**[How many runs need review at a 10.2% tool error rate?](review-range/README.md)** In the same retail simulation, a buyer with 240 review slots cannot tell from that rounded rate and the call counts whether the team has enough time. The exact error count narrows the range to 66–280 runs. The observed 236 fit. [Compare the two rates](https://a-samadi.com/tools/ai-tool-error-rate/) or [check the range in SQL](review-range/review_range.sql).
 
 ### Check property photos and search
 
