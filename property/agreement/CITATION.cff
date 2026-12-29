@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+title: When four AI searches agree on the wrong property listing
+version: 1.0.0
+date-released: '2026-12-30'
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+  website: https://a-samadi.com/about.html
+message: Please cite the study version, language, label set, batch size and both denominators.
+url: https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/listing-agreement-v1.0.0
+repository-code: https://github.com/ahmadreza-smdi/ai-decision-check
+abstract: A one-to-one batch check for property record linkage with one text model
+  and 900 fictional listings per language. Includes English, Persian and Arabic examples.
+keywords:
+- business AI evaluation
+- real estate
+- record linkage
+- human review
+- multilingual search
