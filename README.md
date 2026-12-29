@@ -64,6 +64,8 @@ GitHub’s citation button covers the original checker. The other results have s
 
 Two extra checks give you 28 ways to choose from eight agreements. Only seven pairs include the shared mistake. [Compare checking two approvals with checking one decision of each kind](https://a-samadi.com/studies/ai-vendor-scorecard/#results).
 
+**What if the twelve results came from just three tasks?** In a separate fictional support test, nine passes can hide three wrong fees on the same task. [Compare all three patterns in the AI vendor scorecard](https://a-samadi.com/studies/ai-vendor-scorecard/#repeated-runs).
+
 **Does spending predict a repeat purchase?** In [this RFM analysis of UCI Online Retail](retail/README.md), a model picked 345 cases with a later purchase in 400 places. Sorting by purchase days and recency picked 343 or 344. Compare three list sizes before buying a model.
 
 ### Check property photos and search
