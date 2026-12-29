@@ -84,6 +84,8 @@ Two extra checks give you 28 ways to choose from eight agreements. Only seven pa
 
 **Will the correct property reach an ID check?** In an Arabic text search over 900 fictional listings, writing 357 as ٣٥٧ moved the correct listing from first to 762nd. [Inspect the digit test and try a new search system](property/shortlist/README.md). The model read labels only.
 
+**Who waits longer with fewer results?** In 900 simulated Persian property searches, checking up to six suggestions instead of ten saved 27 minutes and 10 seconds overall. Yet 87 searches took longer. [Check the assumptions and every case](property/lookup/README.md) · [Persian and English brief](property/lookup/Samadi-Property-Search.pdf)
+
 ## Check your own evaluation
 
 Choose **Test your own cases**. Enter one JSON array per line, or load a UTF-8 file. Each row contains a unique case ID, a single required decision, the complete original input and optionally a revised input. The checker excludes the ID from the comparison unless you explicitly include it inside the input itself.
