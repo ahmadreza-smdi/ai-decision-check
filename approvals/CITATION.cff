@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: dataset
+title: "How many human reviews would an AI order workflow need? A replay of 1,824 simulated retail runs"
+version: "1.0.0"
+date-released: 2026-12-29
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+message: "Cite this analysis for the hypothetical review counts. Cite the benchmark authors for the original simulations."
+url: "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/approval-workload-v1.0.0"

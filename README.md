@@ -68,6 +68,8 @@ Two extra checks give you 28 ways to choose from eight agreements. Only seven pa
 
 **Does spending predict a repeat purchase?** In [this RFM analysis of UCI Online Retail](retail/README.md), a model picked 345 cases with a later purchase in 400 places. Sorting by purchase days and recency picked 343 or 344. Compare three list sizes before buying a model.
 
+**[How much human review does an AI agent create?](approvals/README.md)** In a replay of the τ²-bench retail simulation, 403 conversations contained 696 requests to change an order. A report showing only successful runs would omit 197 requests. [Estimate human review time offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/approval-workload-v1.0.0/Samadi-Approval-Workload.html).
+
 ### Check property photos and search
 
 **Could a supplier pass without reading the listing?** A photo from property 14 belongs on listing 14. Change only the listing to 41. [See how two rules score 2 out of 4 with different mistakes](property/README.md) and try four fresh cases with the offline scorecard in `property/photo.en.html`. The scorecard saves fictional pairs, selected actions and totals locally. [See how a photo delivery can pass with two files misplaced](property/files/README.md).
