@@ -6,6 +6,8 @@
 
 [تنزيل أداة المقارنة المحلية](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores.html) · [الكود والجداول والاختبارات](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores-1.0.zip) · [طريقة الحساب](METHOD.md) · [الدرجات الأصلية](https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/summary.csv)
 
+[كم مستندًا حصل على ٩٥٪ على الأقل؟](https://a-samadi.com/ar/studies/ai-document-accuracy/) تختلف النتيجة باختلاف الحد. في [اختبار منفصل](../document-fallback/README.ar.md) أضاف التبديل عند الإبلاغ عن الفشل وحده سبع حالات نجاح عند حد ٩٥٪ ولم يضف أي حالة عند اشتراط الدرجة الكاملة.
+
 ## كيف يخفي فرق مستند واحد اختلافًا في ١٣ مستندًا؟
 
 حصل النظامان معًا على الدرجة الكاملة في ٢٥ مستندًا. وفي ستة مستندات حصل عليها DocuPipe high وحده، وفي سبعة حصل عليها Gemini وحده. ولم يحصل أيّ منهما عليها في المستندات الـ٣٤ الباقية.

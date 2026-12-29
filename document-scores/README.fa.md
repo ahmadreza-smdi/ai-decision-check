@@ -6,6 +6,8 @@
 
 [دریافت ابزار آفلاین](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores.html) · [کد، جدول‌ها و آزمون‌ها](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores-1.0.zip) · [روش محاسبه](METHOD.md) · [امتیازهای اصلی](https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/summary.csv)
 
+[چند سند دست‌کم ۹۵٪ گرفتند؟](https://a-samadi.com/fa/studies/ai-document-accuracy/) پاسخ به حداقل امتیاز بستگی دارد. در [آزمونی جداگانه](../document-fallback/README.fa.md)، جایگزینی فقط هنگام اعلام شکست، در آستانهٔ ۹۵٪ هفت قبولی افزود. در آستانهٔ امتیاز کامل هیچ قبولی اضافه نکرد.
+
 ## اختلاف یک سند از کجا آمد؟
 
 هر دو سامانه در ۲۵ سند امتیاز کامل گرفتند. در شش سند فقط DocuPipe high و در هفت سند فقط Gemini 3.5 Flash به این حد رسید. در ۳۴ سند دیگر هیچ‌کدام امتیاز کامل نگرفتند.

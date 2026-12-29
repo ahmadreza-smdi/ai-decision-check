@@ -6,6 +6,8 @@
 
 [Download the offline comparison](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores.html) · [Source, tables and tests](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores-1.0.zip) · [Method](METHOD.md) · [Original scores](https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/summary.csv)
 
+[How many files passed at 95%?](https://a-samadi.com/studies/ai-document-accuracy/) The answer changes with the minimum. In a [separate replay](../document-fallback/README.md), switching only on a reported failure gained seven passes at 95% and none at full credit.
+
 ## Which files made the difference?
 
 Imagine a supplier shows you a single accuracy figure. Ask for the score on each file and for the rule that makes it pass. Then ask which files would change sides if you switched suppliers.

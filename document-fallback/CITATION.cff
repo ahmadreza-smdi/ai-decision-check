@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: software
+message: Cite Samadi's comparison and the source data by Uri Merhav and Nitai Dean (DocuBench v0.2.0) separately.
+title: When a document AI fallback misses an extraction error
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+version: 1.0.0
+date-released: '2026-12-29'
+url: https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/document-fallback-v1.0.0
+repository-code: https://github.com/ahmadreza-smdi/ai-decision-check

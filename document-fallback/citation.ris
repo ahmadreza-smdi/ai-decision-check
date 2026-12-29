@@ -1,0 +1,9 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - When a document AI fallback misses an extraction error
+PY  - 2026
+DA  - 2026/12/29
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/document-fallback-v1.0.0
+N1  - Secondary analysis of DocuBench v0.2.0 by Uri Merhav and Nitai Dean. Cite the source data separately.
+ER  -
