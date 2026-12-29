@@ -1,0 +1,5 @@
+agent,trial,case,pass,events
+Shop,1,C01,1,1:2:1.return:1:1|3:4:1.return:2:0
+Shop,1,C02,0,1:2:1.exchange:1:0|3:4:1.return:2:1
+Shop,1,C03,1,
+Shop,1,C04,1,1:2:1.address:1:0
