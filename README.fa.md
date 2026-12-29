@@ -34,6 +34,7 @@
 |---|---|
 | [از ۵ به ۷ مورد از ۸ مورد](references/README.fa.md#handoff) | تصمیم‌های نهایی قابل تشخیص با یک قاعدهٔ ثابت |
 | [دو بار ۹ از ۱۲](references/README.fa.md#vendors) | تصمیم‌ها در دو آزمون فرضی تأمین‌کنندگان |
+| [۳۱ سند از ۷۲ سند](document-scores/README.fa.md) | امتیاز کامل با میانگین دقت ۹۷٫۰۲ درصد |
 | [۳۴۵ از ۴۰۰](references/README.fa.md#retail) | موارد منتخب مدل که پس از آن خرید دیگری ثبت شد |
 | [۲ تصمیم از ۴ تصمیم](references/README.fa.md#listing) | تصمیم دربارهٔ عکس بر اساس یک شماره |
 | [۲ فایل از ۴ فایل](references/README.fa.md#delivery) | فایل‌های تحویلی منطبق با فهرست تأییدشده |
@@ -41,11 +42,13 @@
 | [۵۹٬۸۲۶ از ۶۴٬۶۲۰](references/README.fa.md#previews) | جابه‌جایی‌های شبیه‌سازی‌شده که پیش‌نمایش صفحه را تغییر دادند |
 | [از رتبهٔ ۱ به ۷۶۲ یا ۵۰۶](references/README.fa.md#digits) | رتبهٔ آگهی ۳۵۷ در جست‌وجوی متنی عربی یا فارسی |
 
-[هر هشت اثر و داده‌های فروشگاه](references/README.fa.md) · [فایل‌های منبع و نسخه‌های دقیق](references/evidence.csv)
+[هشت اثر پیشین و داده‌های فروشگاه](references/README.fa.md) · [فایل‌های منبع و نسخه‌های دقیق](references/evidence.csv)
 
 ## کدام تصمیم کسب‌وکار را می‌آزمایید؟
 
 ### مقایسهٔ تأمین‌کنندگان و مدل‌ها
+
+**آیا میانگین دقت ۹۷ درصد یعنی ۹۷ درصد سندها بی‌اشکال‌اند؟** در [مقایسهٔ امتیازهای استخراج داده در DocuBench](document-scores/README.fa.md)، سامانه‌ای با بالاترین میانگین در ۳۱ سند از ۷۲ سند امتیاز کامل گرفت. سامانه‌ای دیگر با هفت اجرای ناموفق در همین مجموعه در ۳۲ سند امتیاز کامل گرفت. نتیجهٔ ۱۳ سند فرق داشت. [حد نصاب ۹۹ درصد را امتحان کنید](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores.html).
 
 **اگر هر دو سامانه یک خطا کنند چه می‌شود؟** در [برگهٔ ارزیابی تأمین‌کنندگان هوش مصنوعی](vendors/fa.md) هر دو آزمون فرضی ۹ پاسخ درست از ۱۲ پاسخ دارند. با بررسی چهار اختلاف، یک خطای مشترک از نظر دور می‌ماند. [مقایسهٔ آفلاین](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Decisions.html) · [پرونده‌ها بدون پاسخ](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Files-1.0.zip)
 

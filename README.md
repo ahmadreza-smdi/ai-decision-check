@@ -39,6 +39,7 @@ GitHub’s citation button covers the original checker. The other results have s
 |---|---|
 | [5/8 becomes 7/8](references/README.md#handoff) | Final decisions a fixed rule could match |
 | [9/12 twice](references/README.md#vendors) | Decisions in two fictional supplier trials |
+| [31 out of 72](document-scores/README.md) | Documents with full credit at 97.02% mean accuracy |
 | [345 of 400](references/README.md#retail) | Model selections followed by another purchase |
 | [2/4 decisions](references/README.md#listing) | Photo decisions using one number |
 | [2/4 files](references/README.md#delivery) | Delivered files matching an approved list |
@@ -46,11 +47,13 @@ GitHub’s citation button covers the original checker. The other results have s
 | [59,826 of 64,620](references/README.md#previews) | Simulated swaps that changed page previews |
 | [1st to 762nd or 506th](references/README.md#digits) | Rank of listing 357 in Arabic or Persian text search |
 
-[All eight works and the retail dataset](references/README.md) · [Source files and exact revisions](references/evidence.csv)
+[Eight earlier works and the retail dataset](references/README.md) · [Source files and exact revisions](references/evidence.csv)
 
 ## Which business decision are you testing?
 
 ### Compare suppliers and models
+
+**Does 97% accuracy mean 97% of documents passed?** In my [comparison of DocuBench document extraction scores](document-scores/README.md), the configuration with the highest average earned full credit on 31 of 72 files. A second earned full credit on 32 files. Seven of its other runs were marked as failed. Thirteen files changed status. [Compare the same files at 99%](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores.html).
 
 **What if both systems make the same mistake?** In my [AI vendor evaluation scorecard](vendors/README.md), two fictional trials each score 9/12. Review four disagreements and you still miss a shared error. [Try the offline comparison](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Decisions.html) or [get the cases without answers](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Files-1.0.zip).
 

@@ -34,6 +34,7 @@
 |---|---|
 | [من ٥ إلى ٧ من أصل ٨](references/README.ar.md#handoff) | قرارات نهائية تستطيع قاعدة ثابتة مطابقتها |
 | [٩ من ١٢ مرتين](references/README.ar.md#vendors) | قرارات في تجربتين افتراضيتين للمورّدين |
+| [٣١ من ٧٢](document-scores/README.ar.md) | مستندات بالدرجة الكاملة عند متوسط دقة ٩٧٫٠٢٪ |
 | [٣٤٥ من ٤٠٠](references/README.ar.md#retail) | اختيارات النموذج التي أعقبتها عملية شراء أخرى |
 | [قراران من أربعة](references/README.ar.md#listing) | قرارات إرفاق صورة باستخدام رقم واحد |
 | [ملفان من أربعة](references/README.ar.md#delivery) | ملفات مسلّمة تطابق القائمة المعتمدة |
@@ -41,11 +42,13 @@
 | [٥٩٬٨٢٦ من ٦٤٬٦٢٠](references/README.ar.md#previews) | تبادلات محاكاة غيّرت صور معاينة الصفحات |
 | [من المرتبة ١ إلى ٧٦٢ أو ٥٠٦](references/README.ar.md#digits) | ترتيب الإعلان ٣٥٧ في بحث نصي بالعربية أو بالفارسية |
 
-[الأعمال الثمانية وبيانات المتجر](references/README.ar.md) · [الملفات المصدرية وإصداراتها المحددة](references/evidence.csv)
+[ثمانية أعمال سابقة وبيانات المتجر](references/README.ar.md) · [الملفات المصدرية وإصداراتها المحددة](references/evidence.csv)
 
 ## ما القرار الذي تختبره في عملك؟
 
 ### مقارنة المورّدين والنماذج
+
+**هل يعني متوسط دقة ٩٧٪ أن ٩٧٪ من المستندات خالية من الأخطاء؟** في [مقارنتي لدرجات استخراج البيانات في DocuBench](document-scores/README.ar.md)، حصل الإعداد صاحب أعلى متوسط على الدرجة الكاملة في ٣١ من ٧٢ مستندًا. حصل إعداد آخر عليها في ٣٢ مستندًا رغم سبع محاولات تشغيل فاشلة ضمن المجموعة. اختلفت النتيجة في ١٣ مستندًا. [جرّب حدًّا أدنى قدره ٩٩٪](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/document-scores-v1.0.0/Samadi-Document-Scores.html).
 
 **ماذا لو ارتكب النظامان الخطأ نفسه؟** في [بطاقة تقييم مورّدي الذكاء الاصطناعي](vendors/ar.md) أصابت كل تجربة افتراضية في ٩ قرارات من أصل ١٢. تبقى حالة خطأ مشتركة عند مراجعة الخلافات الأربعة وحدها. [المقارنة دون اتصال](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Decisions.html) · [ملفات دون إجابات](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/vendor-scorecard-v1.0.0/Samadi-Twelve-Files-1.0.zip)
 

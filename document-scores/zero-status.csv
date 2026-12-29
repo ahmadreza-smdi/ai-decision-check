@@ -1,0 +1,30 @@
+document,configuration,status,empty_object,source,blob
+2Kqu7k2B,gemini,failed,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gemini/2Kqu7k2B.json,0da3e4ee752ba9f2a1f0cadfdd86afd158be8a0f
+EkMAR28T,gemini,failed,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gemini/EkMAR28T.json,60144ef5e18a5ae93b9279f6757f7005f4dec538
+FnscKwQQ,gemini,failed,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gemini/FnscKwQQ.json,7b8108182715f6d91d89be1935ef33a4d0f5703b
+WM9ZKrAr,gemini,failed,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gemini/WM9ZKrAr.json,42dd876793c22033fb016082211f8a4a4403f24b
+eeqkpCkH,gemini,failed,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gemini/eeqkpCkH.json,af2ae9c0843899148311f47c33801411e2fe0a7f
+o0dn9Dd4,gemini,failed,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gemini/o0dn9Dd4.json,cfec14c1457b75cd349a8f6f3e584664f6963510
+vAdukzpt,gemini,failed,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gemini/vAdukzpt.json,8a8a2841496943f4963ca489a4da27125213b0e1
+3VX7OcKR,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/3VX7OcKR.json,0da3017361d8e6de20d4fb74fa0df3b6f954ec94
+EWUUeFYp,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/EWUUeFYp.json,801c7a2d72613be7432fa0402a808e1745f23b37
+EkMAR28T,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/EkMAR28T.json,b4bc5e4e17a13a871fb0a336fc56e11d78cdcbc7
+KYwdv07B,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/KYwdv07B.json,604403bf38e5489744a52ef45bcc1e0564af4ad4
+WM9ZKrAr,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/WM9ZKrAr.json,84060a9ed545b43b40aa22ca945e8c48945eb3b8
+fK6kDNqE,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/fK6kDNqE.json,7e6a6b02ad9f8026f67ffec4fcbcddb71ba059fa
+kcnZ5EWa,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/kcnZ5EWa.json,711d77fbc1e4ebc5baa5a7a1a3f8fee17176501a
+o0dn9Dd4,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/o0dn9Dd4.json,8b25f4a9990de97764e8120e1493a7a9ea3bdfc8
+vAdukzpt,gpt,ok,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/gpt/vAdukzpt.json,3a4620f80450cb21407cf78818cb996e62bf9353
+2Kqu7k2B,pulse,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/pulse/2Kqu7k2B.json,39a263038504d1a0ddea8ea5aa5aab8a533fa45f
+3VX7OcKR,pulse,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/pulse/3VX7OcKR.json,287181f8b70db80350d14921a2956e48cfa5d9a4
+WM9ZKrAr,pulse,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/pulse/WM9ZKrAr.json,a16f1ac216bb8acb1d842c8abb0edb8f45e7d158
+bjBNmyNw,pulse,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/pulse/bjBNmyNw.json,56128b67485536c7c7a6b5c58785620dc8f962fa
+nESapyAA,pulse,not recorded,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/pulse/nESapyAA.json,52e3debe93014a9a99dbf7f886ccec497bffaf08
+zKibU88u,pulse,not recorded,true,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/pulse/zKibU88u.json,52e3debe93014a9a99dbf7f886ccec497bffaf08
+JPIU6gjr,reducto_standard,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/reducto_standard/JPIU6gjr.json,c33eb9dc212225bd13ea4ead0fe1a9aa787825da
+KYwdv07B,reducto_standard,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/reducto_standard/KYwdv07B.json,afddfb2d10e33ce34031bd515bf2b967e97fbe17
+3VX7OcKR,unstructured,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/unstructured/3VX7OcKR.json,b2e96be19b2eb7636d23bec3052366f4273154b6
+KYwdv07B,unstructured,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/unstructured/KYwdv07B.json,9d58448fbb1bb96edee4fbb9ec2c39e5fe9662da
+QxoQ6zgn,unstructured,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/unstructured/QxoQ6zgn.json,1120222d358fbe6ef3cad06ce040cf13167eeeae
+kcnZ5EWa,unstructured,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/unstructured/kcnZ5EWa.json,be724103494ba2d922196baf669a37a33d8d70d9
+vAdukzpt,unstructured,not recorded,false,https://github.com/DocuPipe/DocuBench/blob/62566c81e84089f23bf93b6ba4cccc2ec32d2259/results/unstructured/vAdukzpt.json,89665971eafcd182cce4b1bd1678abf235980204
