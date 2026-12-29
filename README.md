@@ -70,6 +70,8 @@ Two extra checks give you 28 ways to choose from eight agreements. Only seven pa
 
 **[How much human review does an AI agent create?](approvals/README.md)** In a replay of the τ²-bench retail simulation, 403 conversations contained 696 requests to change an order. A report showing only successful runs would omit 197 requests. [Estimate human review time offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/approval-workload-v1.0.0/Samadi-Approval-Workload.html).
 
+**Can a shift run late with 11 minutes to spare overall?** In the Claude 3.7 Sonnet simulation, allow one minute per request and [set the review calculator to 182 minutes per shift](https://a-samadi.com/tools/ai-review-capacity/#capacity). The four shifts need 717 of 728 minutes. If each has its own deadline, the second still needs 3 extra minutes to handle 185 requests.
+
 ### Check property photos and search
 
 **Could a supplier pass without reading the listing?** A photo from property 14 belongs on listing 14. Change only the listing to 41. [See how two rules score 2 out of 4 with different mistakes](property/README.md) and try four fresh cases with the offline scorecard in `property/photo.en.html`. The scorecard saves fictional pairs, selected actions and totals locally. [See how a photo delivery can pass with two files misplaced](property/files/README.md).
