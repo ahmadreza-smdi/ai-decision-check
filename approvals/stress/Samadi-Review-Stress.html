@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Ahmadreza Samadi"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Review capacity · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:72rem;color:#153a46;background:linear-gradient(145deg,#e1f7f0,#eaf2fe 48rem,#f6f9fc);
+font:1.04rem/1.6 system-ui,sans-serif;padding:clamp(1rem,3vw,2.4rem);overflow-wrap:anywhere;min-height:100vh}
+header,nav,.boxes{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+header{justify-content:space-between;border-block-end:1px solid #a3c4cd;padding-block-end:.9rem}
+header strong{font-size:1.15rem}h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.29;margin:1.3rem 0 .4rem;max-width:30em}
+h2{font-size:1.16rem}p{margin:.5rem 0 1rem;max-width:72ch}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.1rem;align-items:start}
+.panel{padding:clamp(1rem,2.6vw,1.6rem);background:#fff;border:1px solid #b4d2da;border-radius:1.4rem;min-width:0}
+label{display:block;font-weight:650;margin:.45rem 0}input,button,select,textarea{font:inherit;
+border:1px solid #58808c;padding:.45rem .7rem;border-radius:.65rem;min-height:2.8rem;color:inherit;background:white;max-width:100%}
+input,textarea,select{width:100%}select{font-size:.98rem}textarea{font:1.05rem/1.55 ui-monospace,monospace}
+button,summary{cursor:pointer}button[aria-pressed=true],button.primary{background:#104c51;color:white}
+button.primary{width:100%;margin-top:.7rem;font-weight:bold}
+#reset{border:none;text-decoration:underline;text-underline-offset:.2rem;color:#125672;text-align:start;padding-inline:0}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:.17rem}
+:focus-visible{outline:3px solid #b0440b;outline-offset:3px}
+#call{font-weight:bold;font-size:1.19rem;margin-block-start:0}
+.boxes{align-items:stretch}.boxes>div{flex:1 1 7rem;background:#edf5fb;padding:.8rem;border-radius:1rem}
+.boxes>div:first-child{background:#dff4e9}.boxes strong{display:block;font-size:1.6rem;line-height:1.3}
+table{width:100%;border-spacing:0;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.55rem .18rem;border-bottom:1px solid #c4d6db}
+th{font-size:.94rem}td.hot{background:#fce5d2;color:#772b10;font-weight:bold}
+#changes{margin-top:1rem}#changes ol{padding:0;list-style:none}#changes li{background:#f1f7fa;border-radius:.85rem;padding:.76rem;margin-block:.6rem}
+bdi{font-variant-numeric:tabular-nums}a{color:#124f75}#warning{color:#912614;font-weight:bold}
+footer{padding-block:1.3rem;font-size:.98rem}summary{font-weight:bold}
+[hidden]{display:none!important}@media(max-width:48rem){.layout{grid-template-columns:minmax(0,1fr)}}
+@media print{body{background:white}nav,button,textarea{display:none}.layout{display:block}.panel{margin-top:1rem}}
+</style></head>
+<body><header><strong data-t="36"></strong>
+<nav lang="en" aria-label="Language" dir="ltr"><button type="button" lang="en">English</button>
+<button type="button" lang="fa">فارسی</button><button type="button" lang="ar">العربية</button></nav>
+</header><main><h1 data-t="0"></h1><p data-t="1"></p>
+<noscript>Enable JavaScript to run this local calculation.</noscript>
+<div class="layout"><div class="panel">
+<label data-t="2" for="example"></label><select id="example"></select>
+<div id="mine" hidden><label data-t="34" for="data"></label>
+<p id="format" data-t="7"></p><textarea id="data" rows="4" dir="ltr" spellcheck="false" maxlength="24000" aria-describedby="format" autocomplete="off">2,1,1,2
+2,3,2,2</textarea></div>
+<label data-t="3" for="capacity"></label><input id="capacity" type="text" inputmode="numeric" dir="ltr" autocomplete="off" maxlength="12" value="180">
+<button id="reset" data-t="29" type="button"></button>
+<button class="primary" data-t="8" type="button" id="test"></button>
+<p role="alert" id="warning"></p></div>
+<div class="panel" id="results"><p id="call" role="status" aria-live="polite"></p>
+<div class="boxes"><div><span data-t="9"></span><strong id="steps"></strong></div>
+<div><span data-t="10"></span><strong id="old"></strong></div>
+<div><span data-t="11"></span><strong id="peak"></strong></div></div>
+<table><thead><tr><th scope="col" data-t="14"></th><th scope="col" data-t="12"></th><th scope="col" data-t="13"></th>
+<th scope="col" data-t="35"></th></tr></thead><tbody id="grid"></tbody></table>
+<div id="changes"><h2 data-t="17"></h2><ol id="moves"></ol></div>
+</div></div></main>
+<footer><p data-t="25"></p><p data-t="26"></p><a id="url" data-t="28" rel="noreferrer"></a></footer>
+<script id="payload" type="application/json">{"groups":[[["T001",1,1,1,1],["T002",1,1,1,1],["T003",1,1,1,1],["T004",1,1,1,1],["T005",2,2,2,2],["T006",1,1,1,1],["T007",1,1,1,1],["T008",1,1,1,1],["T009",1,1,1,1],["T010",1,1,1,1],["T011",0,3,3,0],["T012",2,2,3,2],["T013",2,0,2,0],["T014",2,1,1,2],["T015",2,2,2,2],["T016",1,1,1,1],["T017",3,3,3,3],["T018",1,1,1,1],["T019",1,1,1,1],["T020",1,2,2,2],["T021",1,1,1,1],["T022",1,1,1,1],["T023",2,1,1,1],["T024",3,3,3,3],["T025",0,0,0,0],["T026",0,1,0,0],["T027",1,1,1,1],["T028",2,2,2,2],["T029",4,4,4,5],["T030",2,2,2,2],["T031",3,3,3,4],["T032",2,2,2,2],["T033",3,3,3,3],["T034",2,2,1,0],["T035",1,2,1,2],["T036",2,2,2,2],["T037",1,2,2,4],["T038",2,2,1,1],["T039",1,1,1,1],["T040",0,0,0,0],["T041",1,1,1,1],["T042",3,2,3,2],["T043",3,3,3,3],["T044",0,0,0,0],["T045",1,1,1,1],["T046",1,1,1,1],["T047",1,1,1,1],["T048",1,1,1,1],["T049",1,1,1,1],["T050",1,1,1,1],["T051",0,0,0,0],["T052",1,1,1,1],["T053",1,1,1,1],["T054",1,1,1,1],["T055",3,3,3,3],["T056",4,4,4,3],["T057",2,1,1,2],["T058",1,1,0,1],["T059",1,1,1,1],["T060",1,2,2,2],["T061",1,1,1,1],["T062",1,1,1,1],["T063",0,1,2,0],["T064",1,1,1,1],["T065",1,1,1,1],["T066",0,0,0,0],["T067",0,1,1,1],["T068",0,0,0,0],["T069",0,0,0,0],["T070",0,2,0,2],["T071",1,1,1,1],["T072",1,1,1,2],["T073",2,2,2,0],["T074",1,1,1,1],["T075",2,3,2,2],["T076",1,1,1,1],["T077",2,3,2,3],["T078",1,1,1,1],["T079",3,3,3,3],["T080",1,1,1,1],["T081",1,1,1,1],["T082",1,2,2,2],["T083",2,3,3,2],["T084",2,2,1,1],["T085",1,1,1,1],["T086",1,1,1,1],["T087",1,1,1,1],["T088",3,3,3,3],["T089",1,1,1,1],["T090",1,1,1,1],["T091",1,1,1,1],["T092",2,2,2,2],["T093",2,2,1,1],["T094",1,1,1,1],["T095",1,1,1,1],["T096",2,2,2,2],["T097",2,2,2,2],["T098",2,2,2,2],["T099",4,5,5,4],["T100",3,3,3,2],["T101",2,2,3,2],["T102",3,3,3,3],["T103",3,3,3,3],["T104",4,4,4,4],["T105",5,5,5,4],["T106",1,1,2,2],["T107",1,1,1,1],["T108",2,2,2,2],["T109",1,1,1,1],["T110",2,2,2,2],["T111",2,2,2,2],["T112",4,3,3,4],["T113",3,3,3,3],["T114",2,2,2,2]],[["T001",1,1,1,1],["T002",1,1,1,1],["T003",1,1,1,1],["T004",1,1,1,1],["T005",2,2,2,2],["T006",1,1,1,1],["T007",1,1,1,1],["T008",1,1,1,1],["T009",1,1,1,1],["T010",1,1,1,1],["T011",0,0,0,0],["T012",2,2,2,2],["T013",0,1,0,0],["T014",1,2,1,1],["T015",2,1,2,2],["T016",1,1,1,1],["T017",3,3,3,3],["T018",1,1,1,1],["T019",0,1,1,1],["T020",1,1,1,3],["T021",1,0,1,1],["T022",1,1,1,1],["T023",1,1,1,1],["T024",3,3,3,3],["T025",0,0,0,0],["T026",0,0,1,0],["T027",1,1,1,1],["T028",2,2,3,2],["T029",4,4,4,4],["T030",2,2,2,2],["T031",4,4,3,3],["T032",2,2,2,2],["T033",3,3,3,3],["T034",1,1,1,2],["T035",3,2,4,1],["T036",2,2,2,2],["T037",1,4,2,6],["T038",3,4,3,2],["T039",2,2,1,1],["T040",0,0,0,0],["T041",1,1,1,1],["T042",2,2,2,3],["T043",3,3,3,3],["T044",0,0,1,0],["T045",1,3,1,1],["T046",1,1,1,1],["T047",1,1,1,1],["T048",1,1,1,1],["T049",1,1,1,1],["T050",1,1,1,1],["T051",0,0,0,0],["T052",1,0,0,1],["T053",1,1,1,1],["T054",1,1,1,1],["T055",3,3,3,3],["T056",4,4,4,4],["T057",1,1,1,1],["T058",1,0,0,0],["T059",1,1,1,1],["T060",2,2,1,2],["T061",1,1,1,1],["T062",1,1,1,1],["T063",1,1,0,0],["T064",1,1,1,1],["T065",1,1,1,1],["T066",0,0,0,0],["T067",1,1,1,1],["T068",0,0,0,0],["T069",0,0,0,0],["T070",1,1,1,1],["T071",1,1,1,1],["T072",2,1,2,2],["T073",1,2,3,0],["T074",1,1,1,1],["T075",2,2,2,2],["T076",1,1,1,1],["T077",3,3,4,2],["T078",1,1,1,1],["T079",3,3,3,3],["T080",1,1,1,1],["T081",1,1,1,1],["T082",2,2,2,2],["T083",2,3,1,3],["T084",1,1,1,2],["T085",1,1,1,1],["T086",1,1,1,1],["T087",2,1,2,2],["T088",3,3,3,3],["T089",1,1,1,1],["T090",1,1,1,1],["T091",1,1,1,1],["T092",2,2,2,0],["T093",2,2,2,1],["T094",1,1,1,1],["T095",1,1,1,1],["T096",2,0,2,3],["T097",2,2,2,2],["T098",2,2,2,2],["T099",3,3,3,3],["T100",3,3,3,3],["T101",2,0,1,2],["T102",2,3,2,2],["T103",3,3,3,3],["T104",3,4,4,4],["T105",3,5,5,5],["T106",1,2,1,1],["T107",1,1,1,1],["T108",2,4,2,2],["T109",1,1,1,1],["T110",2,2,3,2],["T111",3,2,3,2],["T112",4,3,3,0],["T113",0,3,0,1],["T114",2,2,2,2]],[["T001",1,1,1,1],["T002",1,1,1,1],["T003",1,1,1,1],["T004",1,1,1,1],["T005",2,2,2,2],["T006",1,1,1,1],["T007",1,2,2,1],["T008",1,1,1,0],["T009",1,1,2,1],["T010",1,1,1,1],["T011",0,2,0,0],["T012",4,4,0,2],["T013",1,1,1,2],["T014",2,2,2,1],["T015",1,2,1,2],["T016",2,1,1,2],["T017",2,3,3,3],["T018",1,1,1,1],["T019",1,1,1,1],["T020",2,1,1,1],["T021",1,1,1,1],["T022",3,3,1,2],["T023",1,1,3,1],["T024",3,3,3,3],["T025",0,0,0,0],["T026",0,1,0,0],["T027",1,1,1,1],["T028",2,2,3,2],["T029",4,4,4,4],["T030",2,2,3,2],["T031",3,4,4,4],["T032",2,2,2,2],["T033",3,3,3,3],["T034",0,2,1,1],["T035",1,2,2,2],["T036",0,2,2,2],["T037",1,5,2,2],["T038",2,3,2,3],["T039",1,1,2,2],["T040",0,0,0,0],["T041",1,1,1,1],["T042",1,1,1,1],["T043",4,3,4,3],["T044",0,0,0,0],["T045",1,1,1,1],["T046",2,2,0,1],["T047",1,1,1,1],["T048",1,1,1,1],["T049",1,1,1,1],["T050",1,1,1,1],["T051",0,0,0,0],["T052",1,1,1,1],["T053",1,0,1,1],["T054",1,0,1,1],["T055",3,2,3,3],["T056",4,4,4,4],["T057",1,1,1,1],["T058",1,1,0,0],["T059",1,1,1,1],["T060",2,2,2,2],["T061",1,1,1,1],["T062",1,1,1,1],["T063",0,0,0,0],["T064",1,1,1,1],["T065",2,2,0,0],["T066",1,3,1,1],["T067",1,2,3,1],["T068",0,0,0,0],["T069",0,0,0,0],["T070",1,1,1,0],["T071",1,1,1,1],["T072",2,2,2,2],["T073",2,1,1,2],["T074",1,1,1,1],["T075",2,3,3,2],["T076",1,1,1,1],["T077",2,3,3,3],["T078",1,1,1,1],["T079",4,4,3,3],["T080",1,1,1,1],["T081",1,1,1,1],["T082",2,2,2,2],["T083",2,2,3,2],["T084",2,0,2,2],["T085",1,1,1,1],["T086",2,2,2,1],["T087",2,2,2,2],["T088",3,3,3,3],["T089",1,1,1,1],["T090",1,1,1,1],["T091",1,1,1,1],["T092",2,0,2,2],["T093",2,2,0,2],["T094",1,1,1,0],["T095",1,1,0,0],["T096",0,2,4,2],["T097",2,2,2,2],["T098",2,2,2,4],["T099",3,3,4,4],["T100",3,3,3,3],["T101",2,3,3,2],["T102",0,3,3,2],["T103",0,3,3,3],["T104",5,4,4,4],["T105",3,2,4,4],["T106",2,1,1,1],["T107",1,1,1,1],["T108",2,2,4,2],["T109",1,1,1,1],["T110",2,3,2,3],["T111",3,2,2,2],["T112",3,3,3,3],["T113",0,3,1,2],["T114",2,2,2,2]],[["T001",1,1,1,1],["T002",1,1,1,1],["T003",1,1,1,1],["T004",1,1,1,1],["T005",2,2,2,2],["T006",1,1,1,1],["T007",1,1,1,1],["T008",1,1,1,1],["T009",1,1,1,1],["T010",1,1,1,1],["T011",1,0,0,0],["T012",2,2,3,2],["T013",1,1,0,0],["T014",1,2,2,1],["T015",2,2,2,2],["T016",1,1,1,1],["T017",3,3,3,3],["T018",1,1,1,1],["T019",1,1,1,1],["T020",2,1,2,1],["T021",0,1,1,0],["T022",1,1,1,1],["T023",2,1,1,1],["T024",3,3,3,3],["T025",0,0,0,0],["T026",0,0,0,0],["T027",1,1,1,1],["T028",2,2,2,1],["T029",3,2,3,3],["T030",2,2,2,2],["T031",3,3,4,4],["T032",2,2,1,2],["T033",3,3,0,3],["T034",0,0,0,0],["T035",1,1,0,1],["T036",2,2,2,2],["T037",1,1,1,1],["T038",1,1,1,1],["T039",1,1,1,1],["T040",0,0,0,0],["T041",1,1,1,1],["T042",2,2,2,1],["T043",3,3,3,3],["T044",0,0,0,0],["T045",1,1,1,1],["T046",0,1,1,2],["T047",1,1,1,1],["T048",1,1,1,0],["T049",1,1,1,1],["T050",1,1,1,1],["T051",0,0,0,0],["T052",1,1,1,1],["T053",1,1,1,1],["T054",1,1,1,1],["T055",3,3,0,3],["T056",4,4,4,4],["T057",1,1,1,1],["T058",0,0,0,0],["T059",1,1,1,1],["T060",1,1,2,2],["T061",1,1,1,1],["T062",1,1,1,1],["T063",0,0,0,0],["T064",0,1,1,1],["T065",1,1,1,1],["T066",0,0,0,0],["T067",1,1,1,1],["T068",0,0,0,0],["T069",0,0,0,0],["T070",1,0,1,1],["T071",1,1,1,1],["T072",1,1,1,1],["T073",1,1,1,1],["T074",1,1,1,1],["T075",2,2,2,2],["T076",1,2,1,1],["T077",2,2,2,2],["T078",1,1,0,1],["T079",3,3,3,3],["T080",1,1,1,1],["T081",1,1,1,1],["T082",1,2,1,1],["T083",1,2,2,2],["T084",1,1,1,1],["T085",1,1,1,1],["T086",1,1,1,1],["T087",1,1,1,1],["T088",3,3,0,3],["T089",1,1,1,1],["T090",1,1,1,1],["T091",1,1,1,1],["T092",2,2,2,2],["T093",2,2,2,1],["T094",1,1,1,1],["T095",1,1,1,1],["T096",2,2,2,2],["T097",2,2,3,2],["T098",2,2,2,2],["T099",3,3,3,4],["T100",3,2,2,2],["T101",1,2,1,2],["T102",3,3,3,3],["T103",3,3,3,1],["T104",4,4,4,4],["T105",4,2,5,5],["T106",0,1,0,0],["T107",1,0,1,1],["T108",2,2,2,2],["T109",1,1,1,0],["T110",2,2,2,2],["T111",2,1,2,1],["T112",5,3,3,4],["T113",1,3,2,1],["T114",2,2,2,2]],[["T002",1,1,1,1],["T003",1,1,1,1],["T006",1,1,1,1],["T007",1,1,1,1],["T008",1,1,1,1],["T009",1,1,1,1],["T010",1,1,1,1],["T012",2,2,3,2],["T014",2,1,1,2],["T015",2,2,2,2],["T018",1,1,1,1],["T019",1,1,1,1],["T022",1,1,1,1],["T024",3,3,3,3],["T025",0,0,0,0],["T027",1,1,1,1],["T031",3,3,3,4],["T032",2,2,2,2],["T033",3,3,3,3],["T036",2,2,2,2],["T040",0,0,0,0],["T041",1,1,1,1],["T043",3,3,3,3],["T044",0,0,0,0],["T045",1,1,1,1],["T046",1,1,1,1],["T047",1,1,1,1],["T048",1,1,1,1],["T049",1,1,1,1],["T051",0,0,0,0],["T052",1,1,1,1],["T053",1,1,1,1],["T054",1,1,1,1],["T055",3,3,3,3],["T059",1,1,1,1],["T061",1,1,1,1],["T062",1,1,1,1],["T065",1,1,1,1],["T066",0,0,0,0],["T068",0,0,0,0],["T069",0,0,0,0],["T071",1,1,1,1],["T074",1,1,1,1],["T075",2,3,2,2],["T076",1,1,1,1],["T078",1,1,1,1],["T079",3,3,3,3],["T084",2,2,1,1],["T085",1,1,1,1],["T086",1,1,1,1],["T087",1,1,1,1],["T088",3,3,3,3],["T089",1,1,1,1],["T090",1,1,1,1],["T091",1,1,1,1],["T094",1,1,1,1],["T096",2,2,2,2],["T097",2,2,2,2],["T098",2,2,2,2],["T101",2,2,3,2],["T102",3,3,3,3],["T103",3,3,3,3],["T104",4,4,4,4],["T107",1,1,1,1],["T109",1,1,1,1],["T111",2,2,2,2],["T113",3,3,3,3],["T114",2,2,2,2]],[["T007",1,1,1,1],["T008",1,1,1,1],["T009",1,1,1,1],["T010",1,1,1,1],["T011",0,0,0,0],["T012",2,2,2,2],["T013",0,1,0,0],["T014",1,2,1,1],["T017",3,3,3,3],["T018",1,1,1,1],["T023",1,1,1,1],["T024",3,3,3,3],["T025",0,0,0,0],["T027",1,1,1,1],["T030",2,2,2,2],["T031",4,4,3,3],["T032",2,2,2,2],["T033",3,3,3,3],["T034",1,1,1,2],["T036",2,2,2,2],["T041",1,1,1,1],["T043",3,3,3,3],["T045",1,3,1,1],["T047",1,1,1,1],["T049",1,1,1,1],["T050",1,1,1,1],["T051",0,0,0,0],["T053",1,1,1,1],["T054",1,1,1,1],["T055",3,3,3,3],["T056",4,4,4,4],["T059",1,1,1,1],["T061",1,1,1,1],["T062",1,1,1,1],["T064",1,1,1,1],["T066",0,0,0,0],["T067",1,1,1,1],["T068",0,0,0,0],["T069",0,0,0,0],["T070",1,1,1,1],["T071",1,1,1,1],["T074",1,1,1,1],["T076",1,1,1,1],["T078",1,1,1,1],["T079",3,3,3,3],["T082",2,2,2,2],["T084",1,1,1,2],["T085",1,1,1,1],["T086",1,1,1,1],["T087",2,1,2,2],["T088",3,3,3,3],["T089",1,1,1,1],["T090",1,1,1,1],["T091",1,1,1,1],["T094",1,1,1,1],["T097",2,2,2,2],["T098",2,2,2,2],["T103",3,3,3,3],["T109",1,1,1,1],["T114",2,2,2,2]],[["T006",1,1,1,1],["T007",1,2,2,1],["T010",1,1,1,1],["T011",0,2,0,0],["T014",2,2,2,1],["T018",1,1,1,1],["T019",1,1,1,1],["T023",1,1,3,1],["T025",0,0,0,0],["T026",0,1,0,0],["T027",1,1,1,1],["T031",3,4,4,4],["T032",2,2,2,2],["T033",3,3,3,3],["T038",2,3,2,3],["T040",0,0,0,0],["T041",1,1,1,1],["T045",1,1,1,1],["T049",1,1,1,1],["T050",1,1,1,1],["T051",0,0,0,0],["T052",1,1,1,1],["T056",4,4,4,4],["T061",1,1,1,1],["T063",0,0,0,0],["T066",1,3,1,1],["T068",0,0,0,0],["T069",0,0,0,0],["T071",1,1,1,1],["T074",1,1,1,1],["T076",1,1,1,1],["T078",1,1,1,1],["T081",1,1,1,1],["T082",2,2,2,2],["T085",1,1,1,1],["T087",2,2,2,2],["T088",3,3,3,3],["T089",1,1,1,1],["T090",1,1,1,1],["T097",2,2,2,2],["T098",2,2,2,4],["T107",1,1,1,1],["T109",1,1,1,1],["T114",2,2,2,2]],[["T002",1,1,1,1],["T003",1,1,1,1],["T004",1,1,1,1],["T005",2,2,2,2],["T010",1,1,1,1],["T011",1,0,0,0],["T012",2,2,3,2],["T013",1,1,0,0],["T014",1,2,2,1],["T017",3,3,3,3],["T018",1,1,1,1],["T019",1,1,1,1],["T020",2,1,2,1],["T022",1,1,1,1],["T025",0,0,0,0],["T026",0,0,0,0],["T027",1,1,1,1],["T031",3,3,4,4],["T036",2,2,2,2],["T037",1,1,1,1],["T038",1,1,1,1],["T041",1,1,1,1],["T043",3,3,3,3],["T045",1,1,1,1],["T049",1,1,1,1],["T050",1,1,1,1],["T051",0,0,0,0],["T052",1,1,1,1],["T053",1,1,1,1],["T054",1,1,1,1],["T056",4,4,4,4],["T058",0,0,0,0],["T059",1,1,1,1],["T062",1,1,1,1],["T066",0,0,0,0],["T069",0,0,0,0],["T071",1,1,1,1],["T074",1,1,1,1],["T076",1,2,1,1],["T079",3,3,3,3],["T081",1,1,1,1],["T085",1,1,1,1],["T086",1,1,1,1],["T089",1,1,1,1],["T090",1,1,1,1],["T091",1,1,1,1],["T092",2,2,2,2],["T096",2,2,2,2],["T097",2,2,3,2],["T098",2,2,2,2],["T102",3,3,3,3],["T114",2,2,2,2]]],"names":["Claude 3.7 Sonnet","GPT-4.1","GPT-4.1 mini","o4-mini","Claude 3.7 Sonnet","GPT-4.1","GPT-4.1 mini","o4-mini"],"links":{"en":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/main/approvals/stress/README.md","fa":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/main/approvals/stress/README.fa.md","ar":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/main/approvals/stress/README.ar.md"},"words":{"en":["Can the busiest pilot run set a review limit?","Each task has four request counts. Swap two counts within a task. How many tasks would have to change to put one trial over your limit?","Example","Checks available per trial","All 114 tasks","Only tasks that passed four times","My own counts","One row per task. Enter four counts in order, separated by commas. Use 1 to 500 rows. No names or order details.","Find the smallest change","Tasks changed","Original peak","Possible peak","Original","Rearranged","Trial","Total","Limit","One way to exceed the limit","Task","Swap trials","Counts before","Counts after","An original trial is already over the limit.","None of these swaps can exceed the limit.","The same counts can exceed the limit in a different arrangement.","One check per change request, including retries. In each changed task, two trial counts trade places once. Other tasks keep their counts. The example maximizes the peak using the fewest tasks needed to exceed the limit.","Numbers stay on this device. The archive uses simulated retail tasks from τ²-bench. These scenarios do not estimate the chance of overload or the number of staff needed.","Use four whole numbers from 0 to 1000000 on each line and a capacity from 0 to 500000000.","Method and data online","Show the recorded peak as my limit","No swap needed","Cannot exceed","One check for every request","You can try the two example rows below.","Four trial counts","Checks above the limit","Ahmadreza Samadi"],"fa":["آیا شلوغ‌ترین نوبت آزمایش برای تعیین ظرفیت بازبینی کافی است؟","تعداد درخواست‌های هر کار را در چهار نوبت داریم. اگر در هر کار فقط جای دو عدد را عوض کنیم، حداقل چند کار باید تغییر کند تا در یک نوبت از ظرفیت عبور کنیم؟","مثال","ظرفیت بازبینی در هر نوبت","هر ۱۱۴ کار","فقط کارهایی که هر چهار بار قبول شدند","عددهای خودم","برای هر کار یک سطر بنویسید. چهار عدد را به ترتیب نوبت با ویرگول جدا کنید. بین ۱ تا ۵۰۰ سطر وارد کنید. نام و مشخصات سفارش را ننویسید.","پیدا کردن کمترین تغییر","تعداد کارهای تغییرکرده","بیشترین تعداد ثبت‌شده","بیشترین تعداد در این سناریو","ثبت‌شده","پس از جابه‌جایی","نوبت","مجموع","ظرفیت","یک راه برای عبور از ظرفیت","کار","جابه‌جایی نوبت‌ها","تعدادها پیش از تغییر","تعدادها پس از تغییر","یکی از نوبت‌های ثبت‌شده از همین حالا بالاتر از ظرفیت است.","با این جابه‌جایی‌ها نمی‌توان از ظرفیت عبور کرد.","با چیدن همین تعدادها به شکلی دیگر، تقاضا از ظرفیت عبور می‌کند.","هر درخواست تغییر، حتی تلاش دوباره، یک بازبینی می‌خواهد. در هر کار انتخاب‌شده فقط یک بار جای تعداد دو نوبت عوض می‌شود. کارهای دیگر ثابت می‌مانند. مثال، بیشترین تقاضا را با کمترین تعداد کار لازم برای عبور از ظرفیت نشان می‌دهد.","عددها روی همین دستگاه می‌مانند. مثال‌ها از شبیه‌سازی فروشگاه در τ²-bench گرفته شده‌اند. از این سناریوها نمی‌توان احتمال کمبود ظرفیت یا تعداد نیروی لازم را محاسبه کرد.","در هر سطر چهار عدد صحیح بین صفر و یک میلیون بنویسید. ظرفیت باید عدد صحیحی بین صفر و پانصد میلیون باشد.","روش و داده‌ها در وب","ظرفیت را برابر بیشترین تعداد ثبت‌شده بگذار","بدون تغییر","عبور ممکن نیست","هر درخواست یک بازبینی","می‌توانید دو سطر نمونه را امتحان کنید.","تعداد درخواست‌ها در چهار نوبت","تعداد مازاد بر ظرفیت","احمدرضا صمدی"],"ar":["هل تكفي التجربة الأكثر ازدحامًا لتحديد سعة المراجعة؟","لكل مهمة أربعة أعداد للطلبات. يمكن تبديل عددين داخل المهمة نفسها. ما أقل عدد من المهام التي يجب تغييرها حتى يتجاوز الطلب السعة في تجربة واحدة؟","المثال","سعة المراجعة في كل تجربة","جميع المهام الـ١١٤","المهام التي نجحت أربع مرات فقط","أعدادي الخاصة","اكتب سطرًا لكل مهمة. افصل الأعداد الأربعة بفواصل حسب ترتيب التجارب. أدخل من سطر واحد إلى ٥٠٠ سطر دون أسماء أو تفاصيل الطلبات.","احسب أقل تغيير","عدد المهام المتغيرة","أعلى عدد مسجّل","أعلى عدد في هذا السيناريو","المسجّل","بعد التبديل","التجربة","المجموع","السعة","مثال على تجاوز السعة","المهمة","تبديل التجربتين","الأعداد قبل التغيير","الأعداد بعد التغيير","تجاوزت إحدى التجارب الأصلية السعة بالفعل.","لا يمكن تجاوز السعة بهذه التبديلات.","يمكن أن تتجاوز الأعداد نفسها السعة إذا تغيّر ترتيبها.","تُحتسب مراجعة واحدة لكل طلب تعديل بما فيه المحاولات المتكررة. في كل مهمة متغيّرة نبدّل عددين مرة واحدة. تبقى المهام الأخرى كما هي. يوضح المثال أكبر عدد ممكن عند تغيير أقل عدد من المهام اللازمة لتجاوز السعة.","تبقى الأعداد على جهازك. تستند الأمثلة إلى محاكاة متجر في τ²-bench. لا تقدّر هذه السيناريوهات احتمال تجاوز السعة أو عدد الموظفين المطلوب.","أدخل أربعة أعداد صحيحة من صفر إلى مليون في كل سطر وسعة من صفر إلى خمسمئة مليون.","الطريقة والبيانات على الإنترنت","استخدم أعلى عدد مسجّل كسعة","دون تغيير","التجاوز غير ممكن","مراجعة واحدة لكل طلب","جرّب السطرين أدناه.","أعداد الطلبات في أربع تجارب","العدد الزائد على السعة","أحمدرضا صمدي"]}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {words,groups,links,names}=JSON.parse($("payload").textContent);
+const I=[0,1,2,3],buttons=[...document.querySelectorAll("nav button")];
+const example=$("example"),capacity=$("capacity"),custom=$("data");
+let lang="en",t=words.en;
+const digits=n=>String(n).replace(/[0-9]/g,c=>({fa:"۰۱۲۳۴۵۶۷۸۹",ar:"٠١٢٣٤٥٦٧٨٩",en:"0123456789"})[lang][+c]);
+const normal=v=>v.trim().replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16));
+function count(v,max){
+  const n=normal(v);
+  if(!/^(?:0|[1-9][0-9]{0,8})$/.test(n)|| +n>max)throw Error("count");
+  return +n;
+}
+function inputs(){
+  if(example.value!=="mine")return groups[example.value];
+  const rows=custom.value.trim().split(/\r?\n/);
+  if(rows.length>500)throw Error("rows");
+  return rows.map((line,i)=>{
+    const row=line.split(/[,،]/);
+    if(row.length!==4)throw Error("columns");
+    return ["T"+String(i+1).padStart(3,"0"),...row.map(x=>count(x,1000000))];
+  });
+}
+const sum=arr=>arr.reduce((s,n)=>s+n,0);
+function solve(rows,cap){
+  const before=I.map(j=>sum(rows.map(r=>r[j+1])));
+  let best=null;
+  for(const j of I){
+    let peak=before[j],moves=[];
+    const gains=rows.map(([key,...values])=>{
+      const high=Math.max(...values);
+      return {key,values,donor:values.indexOf(high),target:j,gain:high-values[j]};
+    }).filter(x=>x.gain>0).sort((a,b)=>b.gain-a.gain||(a.key<b.key?-1:1));
+    for(const move of gains){
+      if(peak>cap)break;
+      peak+=move.gain;moves.push(move);
+    }
+    if(peak>cap&&(!best||moves.length<best.moves.length||
+        (moves.length===best.moves.length&&peak>best.peak)))best={moves,peak};
+  }
+  const after=before.slice();
+  let moves=best?best.moves:[];
+  for(const {gain,target,donor} of moves){after[target]+=gain;after[donor]-=gain;}
+  return {before,after,moves,hit:!!best};
+}
+function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function render(reset=false){
+  $("mine").hidden=example.value!=="mine";$("warning").textContent="";
+  let result,limit;
+  try{
+    const rows=inputs();
+    if(reset)capacity.value=digits(Math.max(...I.map(j=>sum(rows.map(r=>r[j+1])))));
+    limit=count(capacity.value,500000000);
+    result=solve(rows,limit);
+  }catch(error){
+    $("results").hidden=true;$("warning").textContent=t[27];return;
+  }
+  const {before,after,moves,hit}=result;
+  $("results").hidden=false;
+  $("steps").textContent=hit?digits(moves.length):t[31];
+  $("old").textContent=digits(Math.max(...before));
+  $("peak").textContent=hit?digits(Math.max(...after)):"—";
+  $("call").textContent=t[!hit?23:moves.length?24:22]+" "+t[16]+" · "+digits(limit);
+  $("grid").replaceChildren();
+  for(let i=0;i<5;i++){
+    const row=node("tr",""),head=node("th",i===4?t[15]:digits(i+1));head.scope="row";row.append(head);
+    row.append(node("td",digits(i===4?sum(before):before[i])));
+    const a=node("td",hit?digits(i===4?sum(after):after[i]):"—");
+    if(i<4&&hit&&after[i]>limit)a.className="hot";row.append(a);
+    row.append(node("td",i===4||!hit?"—":digits(Math.max(0,after[i]-limit))));
+    $("grid").append(row);
+  }
+  $("changes").hidden=!moves.length;$("moves").replaceChildren();
+  for(const {key,values,donor,target} of moves){
+    const changed=values.slice();[changed[target],changed[donor]]=[changed[donor],changed[target]];
+    const li=node("li",""),id=node("bdi",key);id.dir="ltr";li.append(id);
+    for(const [label,line] of [[19,digits(donor+1)+" ↔ "+digits(target+1)],[20,values.map(digits).join(" · ")],[21,changed.map(digits).join(" · ")]]){
+      const b=node("bdi",line);b.dir="ltr";li.append(node("br",""),t[label]+"  ",b);
+    }
+    $("moves").append(li);
+  }
+}
+function select(language){
+  const prev=example.value||"1";
+  lang=language;t=words[lang];document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="en"?"ltr":"rtl";
+  document.title=t[0]+" · "+t[36];
+  for(const b of buttons)b.setAttribute("aria-pressed",String(b.lang===lang));
+  for(const e of document.querySelectorAll("[data-t]"))e.textContent=t[+e.dataset.t];
+  example.replaceChildren();
+  names.forEach((name,i)=>example.add(new Option(name+" · "+t[i<4?4:5],String(i))));
+  example.add(new Option(t[6],"mine"));example.value=prev;
+  $("url").href=links[lang];render();
+}
+buttons.forEach(b=>b.onclick=()=>select(b.lang));
+example.onchange=()=>render(true);
+$("reset").onclick=()=>render(true);
+$("test").onclick=()=>render();
+capacity.oninput=custom.oninput=()=>render();
+capacity.onkeydown=e=>{if(e.key==="Enter")render();};
+const preferred=navigator.language.split("-")[0];select(Object.hasOwn(words,preferred)?preferred:"en");
+</script></body></html>

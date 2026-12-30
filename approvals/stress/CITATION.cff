@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: software
+title: "How many human reviews can an AI pilot miss? A stress test with four repeated retail trials"
+version: "1.0.0"
+date-released: 2026-12-30
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+message: "Cite this software for the stress test and Barres and colleagues for the simulated retail archive."
+url: "https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/stress"
