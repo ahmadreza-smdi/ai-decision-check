@@ -2,6 +2,8 @@
 
 [Ahmadreza Samadi](https://a-samadi.com/about.html) · Business AI evaluation · [فارسی](README.fa.md) · [العربية](README.ar.md)
 
+**Will an AI model upgrade let more errors past human review?** In my fictional AI vendor comparison, two upgrades both score 10/12. One sends five files to a person. The other sends just one and misses two shared errors. [Trace the decisions in the AI vendor scorecard](vendors/upgrade/README.md) or [try your own cases offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-overlap-v1.0.0/Samadi-Upgrade.html).
+
 **Before comparing AI suppliers, check whether the information you give them can support the score you require.** This offline checker finds cases where identical inputs require different decisions. It shows the highest number of final decisions any fixed rule could match on those cases.
 
 **[Try the checker](#checker) · [Find a result and cite its source](#sources) · [Estimate the review queue](review-range/README.md)**

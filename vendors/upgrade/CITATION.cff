@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+title: "Can a higher AI score let more errors past human review?"
+version: 1.0.0
+date-released: '2026-12-30'
+message: Cite the twelve fictional files, fixed first system and disagreement rule.
+authors:
+- family-names: Samadi
+  given-names: Ahmadreza
+url: https://github.com/ahmadreza-smdi/ai-decision-check/tree/review-overlap-v1.0.0/vendors/upgrade
+repository-code: https://github.com/ahmadreza-smdi/ai-decision-check
+abstract: An offline AI vendor scorecard for comparing review referrals and shared errors across two versions of a binary decision system.
