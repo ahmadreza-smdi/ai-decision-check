@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Ahmadreza Samadi"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Review capacity · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:72rem;color:#153a46;background:linear-gradient(145deg,#e1f7f0,#eaf2fe 48rem,#f6f9fc);
+font:1.04rem/1.6 system-ui,sans-serif;padding:clamp(1rem,3vw,2.4rem);overflow-wrap:anywhere;min-height:100vh}
+header,nav,.boxes{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+header{justify-content:space-between;border-block-end:1px solid #a3c4cd;padding-block-end:.9rem}
+header strong{font-size:1.15rem}h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.29;margin:1.3rem 0 .4rem;max-width:30em}
+h2{font-size:1.16rem}p{margin:.5rem 0 1rem;max-width:72ch}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.1rem;align-items:start}
+.panel{padding:clamp(1rem,2.6vw,1.6rem);background:#fff;border:1px solid #b4d2da;border-radius:1.4rem;min-width:0}
+label{display:block;font-weight:650;margin:.45rem 0}input,button,select,textarea{font:inherit;
+border:1px solid #58808c;padding:.45rem .7rem;border-radius:.65rem;min-height:2.8rem;color:inherit;background:white;max-width:100%}
+input,textarea,select{width:100%}select{font-size:.98rem}textarea{font:1.05rem/1.55 ui-monospace,monospace}
+button,summary{cursor:pointer}button[aria-pressed=true],button.primary{background:#104c51;color:white}
+button.primary{width:100%;margin-top:.7rem;font-weight:bold}
+#reset{border:none;text-decoration:underline;text-underline-offset:.2rem;color:#125672;text-align:start;padding-inline:0}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:.17rem}
+:focus-visible{outline:3px solid #b0440b;outline-offset:3px}
+#call{font-weight:bold;font-size:1.19rem;margin-block-start:0}
+.boxes{align-items:stretch}.boxes>div{flex:1 1 7rem;background:#edf5fb;padding:.8rem;border-radius:1rem}
+.boxes>div:first-child{background:#dff4e9}.boxes strong{display:block;font-size:1.6rem;line-height:1.3}
+table{width:100%;border-spacing:0;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.55rem .18rem;border-bottom:1px solid #c4d6db}
+th{font-size:.94rem}td.hot,.boxes>div.hot{background:#fce5d2;color:#772b10;font-weight:bold}
+caption{font-weight:bold;text-align:start;padding-block:.4rem}#columns{padding-inline-start:1.55rem}
+#caption{font-size:1.05rem}#warning:empty{display:none}#mine{margin-block:1.5rem}th,td{font-variant-numeric:tabular-nums}
+bdi{font-variant-numeric:tabular-nums}a{color:#124f75}#warning{color:#912614;font-weight:bold}
+footer{padding-block:1.3rem;font-size:.98rem}summary{font-weight:bold}
+[hidden]{display:none!important}@media(max-width:48rem){.layout{grid-template-columns:minmax(0,1fr)}}
+@media print{body{background:white}nav,button,textarea{display:none}.layout{display:block}.panel{margin-top:1rem}}
+</style></head>
+<body><header><strong data-t="0"></strong>
+<nav lang="en" aria-label="Language" dir="ltr"><button lang="en">English</button>
+<button lang="fa">فارسی</button><button lang="ar">العربية</button></nav>
+</header><main><h1 data-t="1"></h1><p data-t="2"></p>
+<noscript>Enable JavaScript locally, or use the tables in README.md.</noscript>
+<div class="layout"><div class="panel">
+<label data-t="3" for="example"></label><select id="example"><option data-t="4" value="study"></option><option data-t="5" value="mine"></option></select>
+<div id="mine" hidden><label data-t="11" for="data"></label>
+<p id="format" data-t="12"></p><ol id="columns"></ol>
+<textarea id="data" rows="4" dir="ltr" spellcheck="false" aria-describedby="format columns" autocomplete="off">4,1,3,2,1,0
+2,3,1,1,4,0
+2,5,4,2,1,1</textarea></div>
+<label data-t="6" for="width"></label>
+<select id="width" aria-describedby="note"></select><p data-t="7" id="note"></p>
+<label data-t="8" for="hide"></label><select id="hide"></select>
+<p id="tip" data-t="46"></p><button id="reset" data-t="34"></button></div>
+<div class="panel"><div role="alert" id="warning"></div>
+<div id="result"><p id="call"></p>
+<div class="boxes" aria-live="polite" aria-atomic="true">
+<div><span data-t="19"></span><strong id="slots"></strong></div>
+<div><span id="label2"></span><strong id="count"></strong></div>
+<div id="diff"><span id="label3"></span><strong id="gap"></strong></div></div>
+<p id="explain"></p>
+<div id="ties" hidden><label for="choice" data-t="33"></label><select id="choice"></select><p id="range"></p></div>
+<table><caption id="caption"></caption><thead><tr><th scope="col" style="width:39%" data-t="24"></th>
+<th scope="col" data-t="25"></th><th scope="col" data-t="26" id="demand"></th><th scope="col" data-t="27" id="loss"></th></tr></thead>
+<tbody id="body"></tbody></table>
+<h2 data-t="29"></h2><p data-t="30"></p><p data-t="31"></p></div></div></div>
+<footer><p data-t="36"></p><p data-t="45"></p><p data-t="40"></p><a id="url" data-t="35" rel="noreferrer"></a></footer>
+</main><script id="payload" type="application/json">{"rows":[[27,36,47,22,42,1],[32,37,51,21,43,1],[28,38,50,23,41,1],[30,38,42,22,43,1],[33,38,41,19,39,1],[29,35,46,21,47,1],[28,38,42,19,47,1],[28,36,44,20,42,1],[29,47,45,16,31,2],[27,45,51,18,47,2],[29,50,44,22,38,1],[25,42,47,22,40,1],[24,34,42,21,37,1],[23,34,44,19,37,1],[20,34,42,16,39,1],[22,37,41,17,36,1]],"labels":["Claude 3.7 Sonnet","GPT-4.1","GPT-4.1 mini","o4-mini"],"urls":{"en":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/main/approvals/teams/README.md","fa":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/main/approvals/teams/README.fa.md","ar":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/main/approvals/teams/README.ar.md"},"words":{"en":["Ahmadreza Samadi","Can 193 review slots leave 8 requests waiting?","Design a fixed review queue for each team. Try hiding one batch before planning. Spare slots in another queue cannot cover the gap.","Counts to use","16 simulated retail batches","My counts or a small example","Most action types a team can handle","Payment changes always have a separate queue. Each type goes to just one team. Assume equal effort per check and no carryover.","Test a batch kept out of planning","Use all batches","Batch","Enter counts only","One batch per line. Use 1 to 500 lines. Six whole numbers from 0 to 999999, separated by commas or tabs. No header. No customer information.","Cancellation","Exchange","Return","Address change","Item change before dispatch","Payment change","Fixed slots per batch","Largest batch in plan","Extra slots above peak","Requests in test","Checks without a slot","Action types","Slots","Demand","Shortfall","Where does capacity run out?","How to read this plan","For each possible grouping, take each team’s busiest batch and add the peaks. The smallest total covers every batch used to plan. One slot covers one request, including a retry.","A test row is never used to set capacity. If multiple plans tie, choose one to see which team falls short.","Plans at this minimum","Plan","Reset example","Check the simulation, method and data on GitHub","Retail simulation from τ²-bench, June 2025. Only one batch runs at a time. This replay cannot estimate staff numbers, response times or future demand. Respect actual permissions.","Check the six counts on line","Enter 1 to 500 complete lines.","Planning batches","The numbers stay on this device. The source link needs an internet connection.","Capacity by review team","Test the missing batch","Shortfall range across tied plans","Illustrative counts","AI-assisted analysis. No independent review.","First replay the missing batch. Then choose “Use all batches” to see how the plan changes."],"fa":["احمدرضا صمدی","چطور با ۱۹۳ جای بازبینی، ۸ درخواست در صف می‌ماند؟","برای هر تیم یک صف ثابت در نظر بگیرید. یک نوبت را هنگام برنامه‌ریزی کنار بگذارید و بعد ببینید چه می‌شود. جای خالی یک صف را نمی‌توان به صف دیگر داد.","داده‌ها","۱۶ نوبت شبیه‌سازی فروشگاه","عددهای خودم یا یک مثال کوچک","هر تیم حداکثر چند نوع درخواست را بررسی می‌کند؟","تغییر روش پرداخت همیشه صف جداگانه دارد. هر نوع درخواست به یک تیم می‌رسد. زمان لازم برای هر بازبینی را یکسان فرض می‌کنیم. ظرفیت باقی‌مانده به نوبت بعد منتقل نمی‌شود.","کدام نوبت را برای آزمون کنار بگذاریم؟","برنامه‌ریزی با همهٔ نوبت‌ها","نوبت","فقط تعدادها را وارد کنید","هر سطر یک نوبت، از ۱ تا ۵۰۰ سطر. شش عدد صحیح از ۰ تا ۹۹۹۹۹۹ را با ویرگول یا تب جدا کنید. عنوان ستون و اطلاعات مشتری را وارد نکنید.","لغو سفارش","تعویض کالا","مرجوعی","تغییر نشانی","تغییر کالا پیش از ارسال","تغییر روش پرداخت","ظرفیت ثابت هر نوبت","شلوغ‌ترین نوبت در برنامه","ظرفیت بیش از اوج","درخواست‌های نوبت آزمون","درخواست‌های بدون جای بازبینی","نوع درخواست","ظرفیت","تقاضا","کمبود","کدام صف جا کم می‌آورد؟","روش خواندن نتیجه","در هر تقسیم کار، بیشترین تعداد درخواست‌های هر تیم را در یک نوبت پیدا و با هم جمع می‌کنیم. کمترین مجموع، همهٔ نوبت‌های برنامه را پوشش می‌دهد. هر درخواست حتی در صورت تکرار یک جای بازبینی می‌گیرد.","نوبت آزمون در تعیین ظرفیت نقشی ندارد. اگر چند برنامه به حداقل یکسانی رسیدند، هر کدام را انتخاب کنید تا کمبود آن را ببینید.","تعداد برنامه‌ها با این حداقل","برنامه","بازگشت به مثال اول","شبیه‌سازی، روش و داده‌ها در گیت‌هاب","شبیه‌سازی فروشگاه از τ²-bench در ژوئن ۲۰۲۵ است. نوبت‌ها هم‌زمان اجرا نمی‌شوند. این بازپخش تعداد کارکنان، زمان پاسخ‌گویی یا تقاضای آینده را مشخص نمی‌کند. مجوزهای واقعی را رعایت کنید.","شش عدد این سطر را بررسی کنید","بین ۱ تا ۵۰۰ سطر کامل وارد کنید.","نوبت‌های برنامه","عددها روی همین دستگاه می‌مانند. باز کردن پیوند منبع به اینترنت نیاز دارد.","ظرفیت هر تیم بازبینی","آزمون با نوبت کنارگذاشته‌شده","بازهٔ کمبود در برنامه‌های هم‌امتیاز","مثال فرضی","تحلیل با کمک هوش مصنوعی انجام شده و بررسی مستقل نشده است.","اول کمبود نوبت آزمون را ببینید. بعد «برنامه‌ریزی با همهٔ نوبت‌ها» را انتخاب کنید و تغییر تقسیم کار را بررسی کنید."],"ar":["أحمدرضا صمدي","كيف تبقى ٨ طلبات في الانتظار مع وجود ١٩٣ مكانًا للمراجعة؟","خصّص لكل فريق قائمة مراجعة ثابتة. استبعد جولة من التخطيط ثم اختبرها. لا يمكن نقل السعة الفائضة من قائمة إلى أخرى.","البيانات","١٦ جولة لمحاكاة متجر","أرقامي أو مثال صغير","أقصى عدد لأنواع الطلبات التي يراجعها الفريق","لتغيير وسيلة الدفع قائمة منفصلة دائمًا. يتولى فريق واحد كل نوع. نفترض أن المراجعات تتطلب جهدًا متساويًا وأن السعة الفائضة لا تنتقل إلى الجولة التالية.","أي جولة نستبعدها من التخطيط لاختبارها؟","استخدم جميع الجولات","الجولة","أدخل الأعداد فقط","سطر لكل جولة، من ١ إلى ٥٠٠ سطر. افصل ستة أعداد صحيحة من ٠ إلى ٩٩٩٩٩٩ بفاصلة أو علامة جدولة. لا تدخل عناوين الأعمدة أو بيانات العملاء.","إلغاء","استبدال","إرجاع","تغيير العنوان","تغيير المنتجات قبل الشحن","تغيير وسيلة الدفع","سعة ثابتة لكل جولة","أكبر جولة في الخطة","السعة فوق الذروة","طلبات جولة الاختبار","طلبات بلا مكان للمراجعة","أنواع الطلبات","السعة","الطلبات","العجز","أي قائمة ستواجه عجزًا؟","كيف تقرأ النتيجة؟","نحدّد ذروة الطلب لكل فريق في كل تقسيم ممكن ثم نجمع الذروات. أصغر مجموع يغطي جميع جولات التخطيط. نحتسب مراجعة لكل طلب حتى عند تكراره.","لا تدخل جولة الاختبار في حساب السعة. عند تعادل عدة خطط، اختر خطة لمعرفة أين يقع العجز.","عدد الخطط بهذا الحد الأدنى","الخطة","العودة إلى المثال الأول","المحاكاة والمنهج والبيانات على غيت هب","محاكاة متجر من τ²-bench في يونيو ٢٠٢٥. تجري جولة واحدة في كل مرة. لا تحدّد هذه المحاكاة عدد الموظفين أو زمن الاستجابة أو حجم الطلبات مستقبلاً. راعِ الصلاحيات الفعلية.","تحقق من الأعداد الستة في السطر","أدخل من ١ إلى ٥٠٠ سطر كامل.","جولات التخطيط","تبقى الأعداد على جهازك. فتح رابط المصدر يتطلب اتصالًا بالإنترنت.","سعة كل فريق مراجعة","اختبار الجولة المستبعدة","نطاق العجز بين الخطط المتعادلة","مثال افتراضي","أُعدّ التحليل بمساعدة الذكاء الاصطناعي ولم يخضع لمراجعة مستقلة.","افحص عجز جولة الاختبار ثم اختر «استخدم جميع الجولات» لمعرفة كيف تتغير الخطة."]}}</script><script>
+"use strict";
+(()=>{
+const $=id=>document.getElementById(id);
+const {words,rows,labels,urls}=JSON.parse($("payload").textContent);
+const buttons=Array.from(document.querySelectorAll("nav button"));
+let lang="en",t=words.en;
+const n=x=>String(x).replace(/[0-9]/g,k=>({en:"0123456789",fa:"۰۱۲۳۴۵۶۷۸۹",ar:"٠١٢٣٤٥٦٧٨٩"})[lang][k]);
+const text=(id,s)=>$(id).textContent=s;
+const sum=l=>l.reduce((s,v)=>s+v,0);
+function add(el,tag,s){const e=document.createElement(tag);e.textContent=s;el.append(e);return e}
+function options(el,arr,current){
+  el.replaceChildren();
+  arr.forEach(([key,s])=>add(el,"option",s).value=String(key));
+  el.value=String(current);
+}
+function input(){
+ if($("example").value==="study")return rows;
+ const value=$("data").value.replace(/[۰-۹٠-٩]/g,k=>k.charCodeAt(0)%16).replace(/،/g,",").replace(/\n$/,"");
+ const lines=value.split("\n");
+ if(lines.length>500||!value.length)throw Error(t[38]);
+ return lines.map((row,i)=>{
+  const cells=row.split(/[,\t]/).map(s=>s.trim());
+  if(cells.length!==6||!cells.every(c=>/^(0|[1-9][0-9]{0,5})$/.test(c)))throw Error(t[37]+" "+n(i+1));
+  return cells.map(Number);
+ });
+}
+const load=(r,g)=>sum(g.map(i=>r[i]));
+function find(matrix,width,test){
+ let best=Infinity,plans=[];
+ function visit(i,groups){
+  if(i===5){
+   const teams=[...groups,[5]];
+   const cap=teams.map(g=>Math.max(...matrix.map(row=>load(row,g))));
+   const total=sum(cap);
+   if(total>best)return;
+   if(total<best){best=total;plans=[]}
+   const demand=test?teams.map(g=>load(test,g)):cap;
+   const deficits=demand.map((q,j)=>Math.max(0,q-cap[j]));
+   plans.push({teams,cap,total,demand,deficits,gap:sum(deficits)});
+   return;
+  }
+  for(const g of groups){
+   if(g.length<width)visit(i+1,groups.map(team=>team===g?team.concat(i):team));
+  }
+  visit(i+1,groups.concat([[i]]));
+ }
+ visit(0,[]);
+ return plans;
+}
+function draw(omit,choice=0){
+ const study=$("example").value==="study";
+ $("mine").hidden=study;
+ $("tip").hidden=!study;
+ document.querySelector("h1").textContent=study&&omit===11&&$("width").value==="2"?t[1]:t[41];
+ $("result").hidden=true;
+ text("warning","");
+ let raw;
+ try{raw=input()}catch(e){
+  text("warning",e.message);
+  $("hide").replaceChildren();$("hide").disabled=true;
+  $("data").setAttribute("aria-invalid","true");return
+ }
+ $("data").removeAttribute("aria-invalid");
+ const test=omit>=1&&omit<=raw.length&&raw.length>1?omit:0;
+ const name=i=>study?"\u2066"+labels[Math.floor(i/4)]+"\u2069 · "+n(1+i%4):t[10]+" "+n(i+1);
+ options($("hide"), [[0,t[9]],...(raw.length===1?[]:raw.map((r,j)=>[j+1,name(j)]))],test);
+ $("hide").disabled=raw.length===1;
+ const training=raw.filter((_,j)=>j+1!==test);
+ const plans=find(training,Number($("width").value),raw[test-1]);
+ const id=choice>=0&&choice<plans.length?choice:0;
+ const plan=plans[id],peak=Math.max(...training.map(sum));
+ text("slots",n(plan.total));text("count",n(test?sum(raw[test-1]):peak));
+ text("gap",n(test?plan.gap:plan.total-peak));
+ text("label2",t[test?22:20]);text("label3",t[test?23:21]);
+ $("diff").classList.toggle("hot",!!plan.gap);
+ text("call",test?t[42]+" · "+name(test-1):t[41]);
+ text("explain",t[39]+" "+n(training.length)+" · "+t[32]+" "+n(plans.length));
+ $("ties").hidden=plans.length<2;
+ options($("choice"),plans.map((p,j)=>[j,t[33]+" "+n(j+1)]),id);
+ const gaps=plans.map(p=>p.gap);
+ text("range",test?t[43]+" "+n(Math.min(...gaps))+" – "+n(Math.max(...gaps)):"");
+ $("demand").hidden=$("loss").hidden=!test;
+ text("caption",t[test?28:41]);
+ $("body").replaceChildren();
+ plan.teams.forEach((g,j)=>{
+  const row=add($("body"),"tr","");
+  add(row,"th",g.map(i=>t[13+i]).join(" + ")).scope="row";
+  add(row,"td",n(plan.cap[j]));
+  if(test){
+   add(row,"td",n(plan.demand[j]));
+   if(plan.deficits[j])add(row,"td",n(plan.deficits[j])).className="hot";
+   else add(row,"td",n(0));
+  }
+ });
+ $("result").hidden=false;
+}
+function translate(key){
+ lang=key;t=words[key];document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
+ document.title=t[41]+" · "+t[0];$("url").href=urls[key];
+ for(const b of buttons)b.setAttribute("aria-pressed",b.lang===key?"true":"false");
+ for(const node of document.querySelectorAll("[data-t]"))node.textContent=t[Number(node.dataset.t)];
+ $("columns").replaceChildren();for(const name of t.slice(13,19))add($("columns"),"li",name);
+ const width=Number($("width").value)||2;
+ options($("width"),[1,2,3,4,5].map(k=>[k,n(k)]),width);
+}
+buttons.forEach(b=>b.onclick=()=>{translate(b.lang);draw(Number($("hide").value),Number($("choice").value))});
+$("example").onchange=()=>draw($("example").value==="study"?11:0);
+$("data").oninput=()=>draw(0);
+$("width").onchange=$("hide").onchange=()=>draw(Number($("hide").value));
+$("choice").onchange=()=>draw(Number($("hide").value),Number($("choice").value));
+$("reset").onclick=()=>{$("width").value="2";$("example").value="study";draw(11)};
+const initial=location.hash.slice(1);
+translate(["en","fa","ar"].includes(initial)?initial:"en");
+draw(11);
+})();
+</script></body></html>

@@ -1,0 +1,17 @@
+held_out,ties,queues,slots_total,slots,held_out_total,held_out_loads,unserved
+claude-3-7-sonnet-20250219_1,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,175,69|83|22|1,0
+claude-3-7-sonnet-20250219_2,1,cancel+return|exchange+items|address|payment,195,78|92|23|2,185,83|80|21|1,5
+claude-3-7-sonnet-20250219_3,1,cancel+items|exchange+return|address|payment,196,76|96|22|2,181,69|88|23|1,1
+claude-3-7-sonnet-20250219_4,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,176,73|80|22|1,0
+gpt-4.1-2025-04-14_1,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,171,72|79|19|1,0
+gpt-4.1-2025-04-14_2,1,cancel+items|exchange+return|address|payment,196,75|96|23|2,179,76|81|21|1,1
+gpt-4.1-2025-04-14_3,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,175,75|80|19|1,0
+gpt-4.1-2025-04-14_4,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,171,70|80|20|1,0
+gpt-4.1-mini-2025-04-14_1,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,170,60|92|16|2,0
+gpt-4.1-mini-2025-04-14_2,1,cancel+address|exchange+items|return|payment,194,53|88|51|2,190,45|92|51|2,4
+gpt-4.1-mini-2025-04-14_3,1,cancel+items|exchange+address|return|payment,193,76|64|51|2,184,67|72|44|1,8
+gpt-4.1-mini-2025-04-14_4,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,177,65|89|22|1,0
+o4-mini-2025-04-16_1,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,159,61|76|21|1,0
+o4-mini-2025-04-16_2,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,158,60|78|19|1,0
+o4-mini-2025-04-16_3,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,152,59|76|16|1,0
+o4-mini-2025-04-16_4,1,cancel+items|exchange+return|address|payment,197,76|96|23|2,154,58|78|17|1,0
