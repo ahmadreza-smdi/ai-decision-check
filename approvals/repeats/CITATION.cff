@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: dataset
+title: "Does an AI agent that passes four times need the same number of checks? A replay of 1,824 simulated retail runs"
+version: "1.0.0"
+date-released: 2026-12-30
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+    website: "https://a-samadi.com/about.html"
+message: "Cite this analysis for the hypothetical review counts. Cite the benchmark authors for the original simulations."
+url: "https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/repeats"

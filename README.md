@@ -86,6 +86,8 @@ Two extra checks give you 28 ways to choose from eight agreements. Only seven pa
 
 **[How much human review does an AI agent create?](approvals/README.md)** In a replay of the τ²-bench retail simulation, 403 conversations contained 696 requests to change an order. A report showing only successful runs would omit 197 requests. [Estimate human review time offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/approval-workload-v1.0.0/Samadi-Approval-Workload.html).
 
+**[Can an AI agent pass four times and still need different amounts of human review?](approvals/repeats/README.md)** In a retail simulation, GPT-4.1 passed 60 tasks four times each. The number of requests varied on 7 of them. A separate Claude 3.7 Sonnet example shows how an unchanged total can hide a shortfall.
+
 **Can a shift run late with 11 minutes to spare overall?** In the Claude 3.7 Sonnet simulation, allow one minute per request and [set the review calculator to 182 minutes per shift](https://a-samadi.com/tools/ai-review-capacity/#capacity). The four shifts need 717 of 728 minutes. If each has its own deadline, the second still needs 3 extra minutes to handle 185 requests.
 
 **[Can an AI agent pass a task after a tool error?](tool-errors/README.md)** In 236 simulated retail runs, at least one request to change an order got an error reply. A team looking only at failed runs would skip 131 of those 236. [Inspect two passing runs in the offline reader](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/tool-errors-v1.0.0/Samadi-Tool-Errors.html).

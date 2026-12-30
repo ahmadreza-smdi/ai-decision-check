@@ -1,0 +1,13 @@
+agent,unit,all_pass,variable,always_zero,active,active_variable,comparisons,short,exact,spare,fixed_gap,pooled_gap
+claude-3-7-sonnet-20250219,requests,68,6,7,61,6,816,20,776,20,20,0
+claude-3-7-sonnet-20250219,order_actions,68,2,7,61,2,816,6,804,6,6,4
+claude-3-7-sonnet-20250219,conversation,68,0,7,61,0,816,0,816,0,0,0
+gpt-4.1-2025-04-14,requests,60,7,6,54,7,720,22,676,22,25,13
+gpt-4.1-2025-04-14,order_actions,60,4,6,54,4,720,13,694,13,13,7
+gpt-4.1-2025-04-14,conversation,60,1,6,54,1,720,3,714,3,3,3
+gpt-4.1-mini-2025-04-14,requests,44,9,6,38,9,528,29,470,29,41,25
+gpt-4.1-mini-2025-04-14,order_actions,44,6,6,38,6,528,18,492,18,24,16
+gpt-4.1-mini-2025-04-14,conversation,44,2,6,38,2,528,6,516,6,6,6
+o4-mini-2025-04-16,requests,52,8,6,46,8,624,28,568,28,28,12
+o4-mini-2025-04-16,order_actions,52,5,6,46,5,624,18,588,18,18,8
+o4-mini-2025-04-16,conversation,52,2,6,46,2,624,7,610,7,7,7

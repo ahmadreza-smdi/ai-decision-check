@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Repeat review · Ahmadreza Samadi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4faf9;color:#112f3a;font:1rem/1.65 system-ui,sans-serif}
+main{width:min(95%,58rem);margin:auto;padding:1.2rem .4rem 3rem}h1,h2,p{margin:.65em 0}h1{font-size:clamp(1.6rem,4.7vw,2.4rem);line-height:1.35;max-width:29ch}h2{font-size:1.25rem}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+header{color:#145349;font-weight:700}header select{width:auto}a{color:#064a74;text-underline-offset:.2em}
+section{margin-top:1.1rem;background:white;border:1px solid #b1cecc;padding:clamp(.65rem,2.2vw,1.35rem);border-radius:1rem}
+button,select,input{font:inherit;background:white;color:#112f3a;padding:.55rem;border:1px solid #55757c;border-radius:.5rem;min-height:2.9rem}
+select,input{width:100%;margin-top:.25rem}button{background:#154f54;color:white;cursor:pointer}
+button:hover{background:#113941}button+button{color:#154f54;background:white}button+button:hover{background:#d6f1e9}
+:focus-visible{outline:3px solid #92431d;outline-offset:3px}label,dt{font-weight:600;min-width:0}select{font-weight:400;text-overflow:ellipsis}
+.grid,dl,.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+dl{grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0}dl div{padding:.75rem;background:#edf5fa;border-radius:.7rem}dl div:nth-child(n+5){background:#d6f4ea}
+dt{font-size:.92em}dd{margin:0;color:#104856;font-size:1.7rem;font-weight:750;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;overflow-wrap:anywhere;table-layout:fixed}td,th{text-align:center;border-bottom:1px solid #bfd4d5;padding:.5rem .15rem}td:last-child{font-weight:bold}th{background:#eef6f7}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-block:.85rem}footer{margin-top:1.4rem}small,footer{font-size:.95rem;color:#355360}
+[dir=rtl] body{line-height:1.9}#version{display:block;overflow-wrap:anywhere}#err{color:#932f12;font-weight:bold}
+[hidden]{display:none!important}@media(max-width:40rem){dl,.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}#single{grid-template-columns:1fr}table{font-size:.92rem}}
+</style></head>
+<body><main>
+<header><span><span data-t="author"></span> · τ²-bench</span>
+<label><span data-t="language"></span> <select id="lang"><option lang="en" value="en">English</option><option lang="fa" value="fa">فارسی</option><option lang="ar" value="ar">العربية</option></select></label></header>
+<h1 data-t="title"></h1><p data-t="lead"></p>
+<noscript>Enable JavaScript locally or open README.md, README.fa.md or README.ar.md.</noscript>
+<section aria-labelledby="modelHead">
+<div class="grid"><label><span id="modelHead" data-t="model"></span><select dir="ltr" id="model"></select></label>
+<label><span data-t="unit"></span><select id="unit"></select></label>
+<label><span data-t="base"></span><select id="base"></select></label>
+<label><span data-t="next"></span><select id="next"></select></label></div>
+<small data-t="distinct"></small><small id="version" dir="ltr"></small>
+<dl id="total" aria-live="polite" aria-atomic="true"></dl><p data-t="how"></p>
+<div class="bar"><button id="example" data-t="example"></button><button id="reset" data-t="reset"></button></div>
+<h2 id="diff" data-t="rows"></h2>
+<p id="none" data-t="empty" hidden></p>
+<table id="changes" aria-labelledby="diff"><thead><tr><th scope="col" data-t="task"></th><th scope="col" id="fr"></th><th scope="col" id="to"></th><th scope="col" data-t="gap"></th></tr></thead><tbody id="list"></tbody></table>
+</section>
+<section aria-labelledby="customHead">
+<h2 id="customHead" data-t="try"></h2>
+<label><span data-t="pick"></span><select id="pick"></select></label>
+<div class="four" id="inputs"></div><small data-t="privacy"></small>
+<p role="alert" id="err"></p>
+<dl aria-live="polite" aria-atomic="true" id="single"></dl>
+<p data-t="limit"></p>
+</section>
+<footer class="bar"><a id="public" href="https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/repeats" data-t="sources"></a><a href="https://arxiv.org/abs/2506.07982" data-t="benchmark"></a><span>1.0.0 · 2026-12-30</span></footer>
+</main>
+<script>
+"use strict";
+const words={"title":["Can four passes hide a change in review work?","آیا حجم بازبینی در چهار اجرای موفق فرق می‌کند؟","هل يتغير عبء المراجعة رغم النجاح أربع مرات؟"],"author":["Ahmadreza Samadi","احمدرضا صمدی","أحمدرضا صمدي"],"lead":["If you set a review allowance for each task using one run, where would the next run exceed it? Compare two observed runs of the same simulated tasks.","اگر برای هر کار به اندازهٔ یک اجرای قبلی وقت بازبینی کنار بگذارید، در کدام کارها به بررسی بیشتری نیاز دارید؟ دو اجرای ثبت‌شده از همان کارهای شبیه‌سازی‌شده را مقایسه کنید.","إذا خصصت لكل مهمة عدد المراجعات الذي احتاجته في تجربة سابقة، فأي المهام ستحتاج إلى المزيد؟ قارن بين تجربتين مسجلتين للمهام نفسها في المحاكاة."],"language":["Language","زبان","اللغة"],"model":["Archived configuration","مدل در بایگانی","إعداد النموذج في الأرشيف"],"unit":["Count one check for each","هر بررسی به ازای یک","مراجعة واحدة لكل"],"request":["Change request including retries","درخواست تغییر، با احتساب تکرارها","طلب تغيير، بما في ذلك إعادة المحاولة"],"action":["Distinct order and action type per run","ترکیب یکتای سفارش و نوع تغییر در هر اجرا","زوج فريد من الطلب ونوع التغيير في التجربة"],"chat":["Conversation with a change request","گفت‌وگو با درخواست تغییر","محادثة تتضمن طلب تغيير"],"base":["Use trial for allowance","مبنای سهم هر کار از اجرای","التجربة التي تحدد الحصة"],"next":["Compare with trial","مقایسه با اجرای","التجربة المقارنة"],"all":["Tasks passing all four trials","کارهای موفق در هر چهار اجرا","مهام نجحت في التجارب الأربع"],"vary":["Tasks with different counts over four trials","کارهایی با تعداد متفاوت در چهار اجرا","مهام اختلف فيها العدد بين التجارب الأربع"],"allow":["Checks set aside","تعداد بررسی پیش‌بینی‌شده","المراجعات المخصصة"],"need":["Checks in comparison trial","تعداد بررسی در اجرای مقایسه","المراجعات في التجربة المقارنة"],"fixed":["Extra checks if tied to each task","کسری در صورت سهم ثابت برای هر کار","العجز مع حصة ثابتة لكل مهمة"],"pool":["Extra checks if fully transferable","کسری در صورت امکان انتقال کامل سهم","العجز عند إمكان نقل الحصص بالكامل"],"how":["Both gaps count missing checks. The first adds up shortages by task. The second lets any spare check cover a shortage anywhere, regardless of skill or timing.","هر دو عدد، تعداد بررسی‌هایی را نشان می‌دهند که برایشان ظرفیت نداریم. اولی کسری‌ها را برای هر کار جدا حساب می‌کند. دومی فرض می‌کند هر جای خالی را می‌توان بدون محدودیت تخصص یا زمان به کار دیگری اختصاص داد.","يمثل الرقمان عدد المراجعات التي لا تكفيها الحصص. الأول يجمع العجز في كل مهمة. والثاني يسمح بنقل أي حصة فائضة إلى أي مهمة دون قيود التوقيت أو التخصص."],"rows":["Where did the count change between these two trials?","بین این دو اجرا کدام کارها تغییر کردند؟","أين اختلف العدد بين هاتين التجربتين؟"],"empty":["All task counts match in these two trials.","تعداد بررسی برای همهٔ کارها در این دو اجرا یکسان است.","تطابق عدد المراجعات لكل مهمة في هاتين التجربتين."],"task":["Task","کار","المهمة"],"gap":["Change","تغییر","الفرق"],"try":["Compare four counts for one task","برای یک کار، چهار عدد را مقایسه کنید","قارن أربعة أعداد لمهمة واحدة"],"pick":["Load a task or edit the counts below","یک کار را انتخاب کنید یا عددهای زیر را تغییر دهید","اختر مهمة أو عدّل الأعداد أدناه"],"custom":["Your counts","اعداد شما","أعدادك"],"trial":["Trial","اجرا","التجربة"],"range":["Largest count minus smallest","اختلاف بیشترین و کمترین تعداد","الفرق بين أكبر عدد وأصغره"],"falls":["Short allocations among 12 ordered pairs","دفعات کسری از ۱۲ مقایسهٔ جهت‌دار","حالات العجز من ١٢ مقارنة مرتبة"],"missing":["Total missing checks across 12 comparisons","جمع کسری در ۱۲ مقایسه","مجموع العجز في ١٢ مقارنة"],"invalid":["Use four whole numbers from 0 to 9999.","چهار عدد صحیح بین ۰ تا ۹۹۹۹ وارد کنید.","أدخل أربعة أعداد صحيحة من ٠ إلى ٩٩٩٩."],"privacy":["These four counts only change this example. Nothing is sent or saved by this file. Changing the model or the unit reloads archived counts.","این چهار عدد فقط همین مثال را تغییر می‌دهند. فایل چیزی ارسال یا ذخیره نمی‌کند. تغییر مدل یا واحد، اعداد بایگانی را دوباره بارگذاری می‌کند.","هذه الأعداد تغيّر المثال فقط. لا يرسل الملف شيئًا ولا يحفظه. عند تغيير النموذج أو الوحدة تُحمّل أعداد الأرشيف من جديد."],"limit":["Each trial is compared with the other three in both directions. The same observations recur. These are hypothetical checks on simulated retail requests, not measured human approvals or forecasts.","هر اجرا با سه اجرای دیگر سنجیده می‌شود و هر دو جهت در محاسبه می‌آید. مشاهده‌ها تکرار می‌شوند. تعداد بررسی‌ها در این شبیه‌سازی فروشگاهی فرضی است. تأیید انسانی اندازه‌گیری یا پیش‌بینی نشده است.","نقارن كل تجربة بالتجارب الثلاث الأخرى في الاتجاهين. تتكرر المشاهدات نفسها. نفترض عدد المراجعات في محاكاة البيع بالتجزئة ولم نقس الموافقات البشرية أو نتنبأ بها."],"example":["Show the 97 checks example","مثال ۹۷ بررسی","مثال المراجعات الـ٩٧"],"reset":["Reset to GPT-4.1","بازگشت به GPT-4.1","العودة إلى GPT-4.1"],"sources":["Study and data online","مطالعه و داده‌ها در وب","الدراسة والبيانات على الويب"],"benchmark":["Original benchmark","آزمون اصلی","الاختبار الأصلي"],"distinct":["Pick two different trials. If they match, the other selector advances one trial.","دو اجرای متفاوت انتخاب کنید. اگر شماره‌ها یکسان شوند، شمارهٔ دیگر یک اجرا جلو می‌رود.","اختر تجربتين مختلفتين. عند تطابق الرقمين ينتقل الخيار الآخر إلى التجربة التالية."]};
+const data=[{"name":"Claude 3.7 Sonnet","id":"claude-3-7-sonnet-20250219","cases":[["T002",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T003",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T006",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T007",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T008",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T009",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T010",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T012",[2,2,3,2],[2,2,2,2],[1,1,1,1]],["T014",[2,1,1,2],[1,1,1,1],[1,1,1,1]],["T015",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T018",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T019",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T022",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T024",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T025",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T027",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T031",[3,3,3,4],[3,3,3,4],[1,1,1,1]],["T032",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T033",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T036",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T040",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T041",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T043",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T044",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T045",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T046",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T047",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T048",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T049",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T051",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T052",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T053",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T054",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T055",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T059",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T061",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T062",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T065",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T066",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T068",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T069",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T071",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T074",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T075",[2,3,2,2],[2,3,2,2],[1,1,1,1]],["T076",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T078",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T079",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T084",[2,2,1,1],[1,1,1,1],[1,1,1,1]],["T085",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T086",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T087",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T088",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T089",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T090",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T091",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T094",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T096",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T097",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T098",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T101",[2,2,3,2],[2,2,2,2],[1,1,1,1]],["T102",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T103",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T104",[4,4,4,4],[4,4,4,4],[1,1,1,1]],["T107",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T109",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T111",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T113",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T114",[2,2,2,2],[2,2,2,2],[1,1,1,1]]]},{"name":"GPT-4.1","id":"gpt-4.1-2025-04-14","cases":[["T007",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T008",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T009",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T010",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T011",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T012",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T013",[0,1,0,0],[0,1,0,0],[0,1,0,0]],["T014",[1,2,1,1],[1,1,1,1],[1,1,1,1]],["T017",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T018",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T023",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T024",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T025",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T027",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T030",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T031",[4,4,3,3],[4,4,3,3],[1,1,1,1]],["T032",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T033",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T034",[1,1,1,2],[1,1,1,1],[1,1,1,1]],["T036",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T041",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T043",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T045",[1,3,1,1],[1,2,1,1],[1,1,1,1]],["T047",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T049",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T050",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T051",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T053",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T054",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T055",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T056",[4,4,4,4],[4,4,4,4],[1,1,1,1]],["T059",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T061",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T062",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T064",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T066",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T067",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T068",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T069",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T070",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T071",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T074",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T076",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T078",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T079",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T082",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T084",[1,1,1,2],[1,1,1,1],[1,1,1,1]],["T085",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T086",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T087",[2,1,2,2],[2,1,2,2],[1,1,1,1]],["T088",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T089",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T090",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T091",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T094",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T097",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T098",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T103",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T109",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T114",[2,2,2,2],[2,2,2,2],[1,1,1,1]]]},{"name":"GPT-4.1 mini","id":"gpt-4.1-mini-2025-04-14","cases":[["T006",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T007",[1,2,2,1],[1,1,1,1],[1,1,1,1]],["T010",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T011",[0,2,0,0],[0,2,0,0],[0,1,0,0]],["T014",[2,2,2,1],[1,1,1,1],[1,1,1,1]],["T018",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T019",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T023",[1,1,3,1],[1,1,3,1],[1,1,1,1]],["T025",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T026",[0,1,0,0],[0,1,0,0],[0,1,0,0]],["T027",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T031",[3,4,4,4],[3,4,4,4],[1,1,1,1]],["T032",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T033",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T038",[2,3,2,3],[1,1,1,1],[1,1,1,1]],["T040",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T041",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T045",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T049",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T050",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T051",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T052",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T056",[4,4,4,4],[4,4,4,4],[1,1,1,1]],["T061",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T063",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T066",[1,3,1,1],[1,2,1,1],[1,1,1,1]],["T068",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T069",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T071",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T074",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T076",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T078",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T081",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T082",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T085",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T087",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T088",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T089",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T090",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T097",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T098",[2,2,2,4],[2,2,2,3],[1,1,1,1]],["T107",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T109",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T114",[2,2,2,2],[2,2,2,2],[1,1,1,1]]]},{"name":"o4-mini","id":"o4-mini-2025-04-16","cases":[["T002",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T003",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T004",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T005",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T010",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T011",[1,0,0,0],[1,0,0,0],[1,0,0,0]],["T012",[2,2,3,2],[2,2,2,2],[1,1,1,1]],["T013",[1,1,0,0],[1,1,0,0],[1,1,0,0]],["T014",[1,2,2,1],[1,1,1,1],[1,1,1,1]],["T017",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T018",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T019",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T020",[2,1,2,1],[2,1,2,1],[1,1,1,1]],["T022",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T025",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T026",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T027",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T031",[3,3,4,4],[3,3,4,4],[1,1,1,1]],["T036",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T037",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T038",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T041",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T043",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T045",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T049",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T050",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T051",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T052",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T053",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T054",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T056",[4,4,4,4],[4,4,4,4],[1,1,1,1]],["T058",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T059",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T062",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T066",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T069",[0,0,0,0],[0,0,0,0],[0,0,0,0]],["T071",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T074",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T076",[1,2,1,1],[1,1,1,1],[1,1,1,1]],["T079",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T081",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T085",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T086",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T089",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T090",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T091",[1,1,1,1],[1,1,1,1],[1,1,1,1]],["T092",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T096",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T097",[2,2,3,2],[2,2,3,2],[1,1,1,1]],["T098",[2,2,2,2],[2,2,2,2],[1,1,1,1]],["T102",[3,3,3,3],[3,3,3,3],[1,1,1,1]],["T114",[2,2,2,2],[2,2,2,2],[1,1,1,1]]]}];
+const el=id=>document.getElementById(id);
+const tr=k=>words[k][el('lang').selectedIndex];
+const number=x=>x.toLocaleString(el('lang').value,{useGrouping:false});
+const row=(tag,s)=>{const a=document.createElement(tag);a.textContent=s;return a};
+const config=()=>data[el('model').selectedIndex];
+const series=c=>c[1+el('unit').selectedIndex];
+const fields=[0,1,2,3].map(i=>{
+ const a=row('label',''),e=row('input','');e.inputMode='numeric';e.dir='ltr';e.autocomplete='off';
+ a.append(row('span',''),e);el('inputs').append(a);
+ e.addEventListener('input',()=>{el('pick').value='custom';personal()});return e
+});
+function fill(id,items,chosen){
+ el(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)));el(id).value=chosen
+}
+function show(id,pairs){
+ el(id).replaceChildren(...pairs.map(([k,n])=>{const b=row('div','');b.append(row('dt',tr(k)),row('dd',number(n)));return b}))
+}
+function compare(){
+ const i=+el('base').value,j=+el('next').value;
+ let vary=0,allow=0,need=0,fixed=0;
+ const cases=config().cases,changes=[];
+ for(const c of cases){
+  const v=series(c),a=v[i],b=v[j];
+  if(new Set(v).size>1)vary++;
+  allow+=a;need+=b;fixed+=Math.max(0,b-a);
+  if(a===b)continue;
+  const r=row('tr',''),label=row('th',c[0]);label.scope='row';label.dir='ltr';
+  const d=row('td',(b>a?'+':'−')+number(Math.abs(b-a)));d.dir='ltr';
+  r.append(label,row('td',number(a)),row('td',number(b)),d);changes.push(r)
+ }
+ show('total',[['all',cases.length],['vary',vary],['allow',allow],['need',need],['fixed',fixed],['pool',Math.max(0,need-allow)]]);
+ el('fr').textContent=tr('trial')+' '+number(i+1);el('to').textContent=tr('trial')+' '+number(j+1);
+ el('list').replaceChildren(...changes);el('changes').hidden=!changes.length;el('none').hidden=!!changes.length;
+ el('version').textContent=config().id;
+}
+function personal(){
+ const v=fields.map(e=>{
+  const s=e.value.trim().replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)%16));
+  const ok=/^[0-9]{1,4}$/.test(s);
+  e.setAttribute('aria-invalid',String(!ok));return ok?Number(s):NaN
+ });
+ const fail=v.some(Number.isNaN);
+ el('err').textContent=fail?tr('invalid'):'';
+ if(fail){show('single',[]);return}
+ let short=0,total=0;
+ for(const [i,a] of v.entries())for(const [j,b] of v.entries())if(i!==j&&b>a){short++;total+=b-a}
+ show('single',[['range',Math.max(...v)-Math.min(...v)],['falls',short],['missing',total]])
+}
+function load(){
+ const c=config().cases.find(c=>c[0]===el('pick').value);
+ if(c)fields.forEach((f,i)=>f.value=number(series(c)[i]));
+ personal()
+}
+function draw(keep=false){
+ const cases=config().cases;
+ const first=cases.find(c=>new Set(series(c)).size>1)||cases[0];
+ fill('pick',[...cases.map(c=>[c[0],c[0]]),['custom',tr('custom')]],keep?el('pick').value:first[0]);
+ compare();load()
+}
+function language(){
+ const lang=el('lang').value;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
+ document.title=tr('title')+' · '+tr('author');
+ document.querySelectorAll('[data-t]').forEach(x=>x.textContent=tr(x.dataset.t));
+ fields.forEach((f,i)=>f.previousElementSibling.textContent=tr('trial')+' '+number(i+1));
+ fill('unit',['request','action','chat'].map((k,i)=>[i,tr(k)]),el('unit').value||0);
+ for(const id of ['base','next'])fill(id,fields.map((_,i)=>[i,number(i+1)]),el(id).value||(id==='base'?0:1));
+ el('public').href='https://github.com/ahmadreza-smdi/ai-decision-check/blob/main/approvals/repeats/'+(lang==='en'?'README.md':'README.'+lang+'.md');
+ draw(!!el('pick').value)
+}
+function preset(k){
+ el('model').selectedIndex=k;el('unit').selectedIndex=0;
+ el('base').selectedIndex=0;el('next').selectedIndex=1;draw()
+}
+fill('model',data.map((item,k)=>[k,item.name]),1);
+el('lang').onchange=language;el('model').onchange=el('unit').onchange=()=>draw();
+el('pick').onchange=load;el('example').onclick=()=>preset(0);el('reset').onclick=()=>preset(1);
+for(const id of ['base','next'])el(id).onchange=()=>{
+ const other=el(id==='base'?'next':'base');
+ if(other.value===el(id).value)other.selectedIndex=(other.selectedIndex+1)%4;
+ compare()
+};
+language();
+</script></body></html>
