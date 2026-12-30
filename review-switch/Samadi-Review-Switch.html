@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RazFEJanfqInn4DxtYncrxICtR4oAEchm/NZ51P6sHU='; style-src 'sha256-/RV7YhTWf5jCrI3zg0aEWVZ3yYSDYQtFaFqUTaGA6lE='; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<title>Which review rule finds more errors? | Ahmadreza Samadi</title><style>*{box-sizing:border-box}
+:root{color:#102f3c;background:#eef7f7;font:17px/1.58 system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
+[dir=rtl]{font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+body{margin:auto;padding:1.1rem clamp(.8rem,3vw,2rem) 2rem;max-width:70rem}
+h1,h2,p{margin:0 0 .7rem}h1{font-size:clamp(1.45rem,4vw,2.4rem);line-height:1.4}h2{font-size:1.22rem}
+header,nav,.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+header{justify-content:space-between;margin-bottom:1.35rem}
+section,.panel{background:white;border:1px solid #c1d9db;border-radius:1.1rem;padding:clamp(.8rem,2vw,1.35rem);min-width:0}
+form,fieldset{min-width:0}fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;border:0;border-top:1px solid #c1d9db;margin:0;padding:.3rem 0 .65rem}
+legend{font-weight:bold;padding-inline-end:.8rem;color:#005947}label{display:block;min-width:0;overflow-wrap:anywhere;font-size:.88rem}
+fieldset label{display:flex;flex-direction:column;justify-content:space-between}
+input,button,select{font:inherit;color:inherit;min-height:44px;background:white;border:1px solid #527281;border-radius:.55rem;padding:.38rem .55rem;max-width:100%}
+input,select{display:block;width:100%;margin-top:.12rem;font-size:1rem}
+button,summary{cursor:pointer;font-weight:bold}
+button:hover{background:#e5f5fa}button[aria-pressed=true],#load{background:#005748;color:white;border-color:#005748}
+:focus-visible{outline:3px solid #3956ca;outline-offset:3px}
+.row{align-items:flex-end}.row label{flex:1 1 11rem}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:1rem;align-items:start;margin:1rem 0}
+#summary{border-top:5px solid #087c67}
+#mode,.fine{font-size:.88rem;color:#395868;margin-top:.7rem;overflow-wrap:anywhere}
+#verdict{font-size:1.23rem;line-height:1.55;font-weight:bold}
+dl{margin:.8rem 0}dl div{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:space-between;align-items:center;border-bottom:1px solid #c1d9db;padding:.5rem .3rem}
+dt{max-width:68%;font-size:.9rem}dd{font-weight:bold;margin:0;font-size:1.1rem;direction:ltr}
+.slots{color:#395868;font-size:.9rem}dl .main{background:#ddf6ed;color:#004b3f}
+#message,#uneven{color:#892700;background:#fff2e4;padding:.7rem;border-radius:.55rem;font-size:.95rem;margin:.75rem 0}
+input[aria-invalid=true]{border:2px solid #9a3119}
+a{color:#005d72;text-underline-offset:.17em}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+@media(max-width:450px){body{padding:.75rem}section,.panel{padding:.8rem}input{font-size:16px;padding:.2rem}fieldset{gap:.35rem}nav{font-size:.92rem}dl div{padding:.5rem .12rem}}
+@media(max-width:370px){fieldset{grid-template-columns:1fr}fieldset label{flex-direction:row;align-items:center}input{max-width:55%}}
+</style></head>
+<body><header><strong data-t="name">Ahmadreza Samadi</strong>
+<nav aria-label="Language / زبان / اللغة"><button lang="en" data-lang="en">English</button><button lang="fa" data-lang="fa">فارسی</button><button lang="ar" data-lang="ar">العربية</button></nav>
+</header><main><h1 data-t="title"></h1><p data-t="intro"></p>
+<noscript>Enable JavaScript for this offline calculator. جاوااسکریپت را فعال کنید. فعّل جافاسكربت.</noscript>
+<section><div class="row"><label><span data-t="sample"></span>
+<select id="sample"><option value="property" data-t="property"></option><option value="support" data-t="support"></option></select></label>
+<label><span data-t="view"></span><select id="view"><option value="current" data-t="currentView"></option>
+<option value="union" data-t="union"></option><option value="complete" data-t="complete"></option></select></label>
+<button id="load" data-t="load"></button><button id="own" data-t="own"></button></div>
+<p class="fine" data-t="help"></p><details><summary data-t="how"></summary><p data-t="details"></p></details></section>
+<div class="grid"><section><p id="mode" role="status"></p><p data-t="tip"></p><fieldset><legend data-t="both"></legend><label><span data-t="cases"></span><input id="n0" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="errors"></span><input id="n1" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="unknown"></span><input id="n2" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label></fieldset><fieldset><legend data-t="current"></legend><label><span data-t="cases"></span><input id="n3" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="errors"></span><input id="n4" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="unknown"></span><input id="n5" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label></fieldset><fieldset><legend data-t="proposed"></legend><label><span data-t="cases"></span><input id="n6" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="errors"></span><input id="n7" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="unknown"></span><input id="n8" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label></fieldset><fieldset><legend data-t="neither"></legend><label><span data-t="cases"></span><input id="n9" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="errors"></span><input id="n10" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label><label><span data-t="unknown"></span><input id="n11" dir="ltr" type="text" inputmode="numeric" autocomplete="off" aria-describedby="message"></label></fieldset><p id="message" role="alert" hidden></p></section>
+<section id="summary"><h2 data-t="result"></h2>
+<div role="status" aria-atomic="true"><p id="verdict"></p><dl><div class="main"><dt><span data-t="delta"></span></dt><dd id="delta"></dd></div><div><dt><span data-t="labelA"></span> <bdi class="slots" dir="ltr">(<span id="slotsA"></span> <span data-t="cases"></span>)</bdi></dt><dd id="labelA"></dd></div><div><dt><span data-t="labelB"></span> <bdi class="slots" dir="ltr">(<span id="slotsB"></span> <span data-t="cases"></span>)</bdi></dt><dd id="labelB"></dd></div><div class="main"><dt><span data-t="open"></span></dt><dd id="open"></dd></div><div><dt><span data-t="all"></span></dt><dd id="all"></dd></div><div><dt><span data-t="missed"></span></dt><dd id="missed"></dd></div></dl></div>
+<p data-t="uneven" id="uneven" hidden></p><p data-t="diffNote"></p><p class="fine" data-t="bothNote"></p></section></div>
+<section><h2 data-t="origin"></h2><p data-t="limit"></p>
+<p><a id="source" data-t="source" href="https://github.com/ahmadreza-smdi/ai-decision-check/blob/review-switch-v1.0.0/review-switch/README.md"></a> · <a href="https://doi.org/10.24432/C5J30W">UCI</a> · <a href="https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data">BANKING77</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section></main>
+<script>const {examples,words,links}={"examples":{"property":{"current":[20,7,0,25,8,0,25,0,25,87,0,87],"union":[20,7,0,25,8,0,25,8,0,87,0,87],"complete":[20,7,0,25,8,0,25,8,0,87,14,0]},"support":{"current":[179,128,0,172,98,0,172,0,172,2557,0,2557],"union":[179,128,0,172,98,0,172,103,0,2557,0,2557],"complete":[179,128,0,172,98,0,172,103,0,2557,290,0]}},"words":{"en":{"name":"Ahmadreza Samadi","title":"Which review rule finds more errors?","intro":"Compare two lists of cases sent to a person. Keep the underlying decisions fixed. A is the current rule. B is the proposed rule.","sample":"Example","property":"Taiwan · 157 sales","support":"Support · 3,080 requests","view":"Which cases have labels?","currentView":"Current list only","union":"Either list (union)","complete":"All cases","load":"Load example","own":"Enter my counts","tip":"Count each case once. For each group, enter its total size, confirmed errors and cases still missing a label. The rest were checked and found correct.","both":"Both lists","current":"A only","proposed":"B only","neither":"Neither list","cases":"Cases","errors":"Errors","unknown":"Unknown","result":"Possible results","labelA":"Errors on A","labelB":"Errors on B","delta":"Change in errors selected (B minus A)","open":"Unknowns that can change the difference","all":"All unknowns","missed":"Errors outside B","diffNote":"A positive difference means B sends more errors for review. The ranges cover every possible assignment of missing labels.","bothNote":"An unknown outcome shared by both lists changes both totals together. A case outside both lists can change the number missed. Neither changes the difference.","uneven":"The lists use different numbers of review slots. Compare the workload as well as the error counts.","invalid":"Use whole numbers from 0 to 9,999,999. Confirmed errors plus unknowns cannot exceed cases in any group.","empty":"Include at least one case.","origin":"Examples and credit","source":"Method, data and citations","how":"When does this comparison work?","details":"Use one fixed set of case IDs and one binary error definition measured before review. Only change which cases are selected. Do not compare two models that make different predictions, corrected outcomes, or decisions where review changes the label itself.","limit":"The examples replay historical sales from I-Cheng Yeh and BANKING77 label mismatches from a text classification study using Casanueva et al.’s data. Missing labels are simulated. No claim about corrections or savings. Analysis with AI assistance, without independent review.","help":"No identifiers needed. Calculations run locally. Only the source links open a website.","edit":"Your counts · Load example replaces these values.","loaded":"Example loaded","currentWin":"A selects more errors","proposedWin":"B selects more errors","tie":"Equal numbers of errors","currentMaybe":"A selects at least as many errors, a tie is possible","proposedMaybe":"B selects at least as many errors, a tie is possible","either":"Either rule could select more errors"},"fa":{"name":"احمدرضا صمدی","title":"کدام روش خطاهای بیشتری را به بازبینی می‌فرستد؟","intro":"دو فهرست را با تصمیم‌های اولیهٔ یکسان مقایسه کنید. روش A فعلی و روش B پیشنهادی است.","sample":"نمونه","property":"تایوان · ۱۵۷ معامله","support":"پشتیبانی · ۳٬۰۸۰ درخواست","view":"نتیجهٔ بررسی کدام پرونده‌ها معلوم است؟","currentView":"فقط فهرست فعلی","union":"هر پرونده‌ای که در یکی از دو فهرست یا هر دو باشد","complete":"همهٔ پرونده‌ها","load":"نمایش نمونه","own":"ورود اعداد خودم","tip":"هر پرونده را فقط یک بار بشمارید. برای هر گروه تعداد کل پرونده‌ها، خطاهای تأییدشده و موارد نامعلوم را بنویسید. بقیه بررسی شده و درست بوده‌اند.","both":"در هر دو فهرست","current":"فقط در A","proposed":"فقط در B","neither":"در هیچ‌کدام","cases":"پرونده","errors":"خطا","unknown":"نامعلوم","result":"نتایج ممکن","labelA":"خطاهای فهرست A","labelB":"خطاهای فهرست B","delta":"تغییر تعداد خطاهای منتخب (B منهای A)","open":"موارد نامعلومی که بر اختلاف اثر دارند","all":"کل موارد نامعلوم","missed":"خطاهای بیرون از B","diffNote":"عدد مثبت یعنی روش B خطاهای بیشتری را به بازبینی می‌فرستد. بازه‌ها تمام حالت‌های ممکن برای موارد نامعلوم را پوشش می‌دهند.","bothNote":"نتیجهٔ یک پروندهٔ مشترک هر دو عدد را به یک اندازه تغییر می‌دهد. پرونده‌ای که در هیچ فهرستی نیست ممکن است تعداد خطاهای جا‌مانده را تغییر دهد. هیچ‌یک اختلاف دو فهرست را تغییر نمی‌دهد.","uneven":"تعداد پرونده‌های دو فهرست یکسان نیست. حجم کار را هم با تعداد خطاها مقایسه کنید.","invalid":"از اعداد صحیح بین ۰ و ۹٬۹۹۹٬۹۹۹ استفاده کنید. در هیچ گروهی نباید مجموع خطاها و موارد نامعلوم از تعداد پرونده‌ها بیشتر باشد.","empty":"دست‌کم یک پرونده وارد کنید.","origin":"نمونه‌ها و منابع","source":"روش، داده و شیوهٔ ارجاع","how":"این مقایسه چه زمانی معتبر است؟","details":"مجموعهٔ پرونده‌ها و تعریف خطا باید ثابت باشند. خطا را پیش از بازبینی بسنجید. فقط روش انتخاب پرونده را عوض کنید. این ابزار برای مقایسهٔ دو مدل با پیش‌بینی‌های متفاوت، نتایج اصلاح‌شده یا شرایطی که بازبینی خود نتیجه را عوض می‌کند مناسب نیست.","limit":"نمونه‌ها از معاملات تاریخی تایوان در داده‌های I-Cheng Yeh و اختلاف پیش‌بینی با برچسب‌های مجموعهٔ BANKING77 از Casanueva و همکاران گرفته شده‌اند. نامعلوم بودن نتیجه‌ها شبیه‌سازی شده است. اصلاح خطا یا صرفه‌جویی اندازه‌گیری نشده است. تحلیل با کمک هوش مصنوعی و بدون بررسی مستقل انجام شد.","help":"شناسه‌ای لازم نیست. محاسبه روی همین دستگاه انجام می‌شود. فقط پیوندهای منابع به وب می‌روند.","edit":"اعداد شما · نمایش نمونه این اعداد را جایگزین می‌کند.","loaded":"نمونه نمایش داده شد","currentWin":"روش A خطاهای بیشتری انتخاب می‌کند","proposedWin":"روش B خطاهای بیشتری انتخاب می‌کند","tie":"تعداد خطاهای دو فهرست برابر است","currentMaybe":"روش A عقب نمی‌افتد، احتمال تساوی هست","proposedMaybe":"روش B عقب نمی‌افتد، احتمال تساوی هست","either":"ممکن است هر یک از دو روش خطاهای بیشتری انتخاب کند"},"ar":{"name":"أحمدرضا صمدي","title":"أيّ القاعدتين تحيل أخطاء أكثر إلى المراجعة؟","intro":"قارن قائمتين من الملفات مع تثبيت القرارات الأصلية. القاعدة A هي الحالية والقاعدة B هي المقترحة.","sample":"المثال","property":"تايوان · ١٥٧ صفقة","support":"الدعم · ٣٬٠٨٠ طلبًا","view":"لأيّ ملفات نعرف النتيجة؟","currentView":"القائمة الحالية فقط","union":"كل ملف في إحدى القائمتين أو كلتيهما","complete":"جميع الملفات","load":"تحميل المثال","own":"إدخال أعدادي","tip":"احسب كل ملف مرة واحدة. أدخل لكل مجموعة عدد الملفات الكلي، وعدد الأخطاء المؤكدة، وعدد الملفات مجهولة النتيجة. بقية الملفات دُقّقت وكانت صحيحة.","both":"في كلتا القائمتين","current":"في A فقط","proposed":"في B فقط","neither":"خارج القائمتين","cases":"الملفات","errors":"الأخطاء","unknown":"المجهول","result":"النتائج الممكنة","labelA":"أخطاء القائمة A","labelB":"أخطاء القائمة B","delta":"التغيّر في عدد الأخطاء المختارة (B ناقص A)","open":"الملفات المجهولة التي قد تغيّر الفرق","all":"كل الملفات المجهولة","missed":"الأخطاء خارج B","diffNote":"الفرق الموجب يعني أن B تحيل أخطاء أكثر إلى المراجعة. تشمل النطاقات كل الاحتمالات للنتائج المجهولة.","bothNote":"نتيجة الملف المشترك تغيّر العددين بالقدر نفسه. وقد يغيّر ملف خارج القائمتين عدد الأخطاء الفائتة. لا يغيّر أيّ منهما الفرق بين القائمتين.","uneven":"يختلف عدد الملفات بين القائمتين. قارن عبء المراجعة أيضًا.","invalid":"استخدم أعدادًا صحيحة بين ٠ و٩٬٩٩٩٬٩٩٩. لا يجوز أن يتجاوز مجموع الأخطاء والنتائج المجهولة عدد ملفات المجموعة.","empty":"أدخل ملفًا واحدًا على الأقل.","origin":"الأمثلة والمصادر","source":"المنهج والبيانات وطريقة الاستشهاد","how":"متى تصح هذه المقارنة؟","details":"ثبّت مجموعة الملفات وتعريف الخطأ قبل المراجعة، وغيّر فقط قاعدة اختيار الملفات. لا تقارن نموذجين يقدّمان تنبؤات مختلفة أو نتائج بعد التصحيح، ولا تستخدم الأداة إذا كانت المراجعة نفسها تغيّر النتيجة.","limit":"تستخدم الأمثلة صفقات تاريخية من بيانات I-Cheng Yeh واختلافات بين التصنيف وتسميات BANKING77 من بيانات Casanueva وزملائه. حجب النتائج محاكاة. لم نقس التصحيح أو الوفورات. أُنجز التحليل بمساعدة الذكاء الاصطناعي ولم يخضع لمراجعة مستقلة.","help":"لا حاجة إلى معرّفات. تجري الحسابات على جهازك. روابط المصادر وحدها تفتح مواقع خارجية.","edit":"أعدادك · تحميل المثال يستبدل هذه القيم.","loaded":"تم تحميل المثال","currentWin":"تختار A أخطاء أكثر","proposedWin":"تختار B أخطاء أكثر","tie":"عدد الأخطاء متساوٍ","currentMaybe":"تختار A عددًا مساويًا أو أكبر من الأخطاء","proposedMaybe":"تختار B عددًا مساويًا أو أكبر من الأخطاء","either":"قد تختار أيّ من القاعدتين أخطاء أكثر"}},"links":{"en":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/review-switch-v1.0.0/review-switch/README.md","fa":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/review-switch-v1.0.0/review-switch/README.fa.md","ar":"https://github.com/ahmadreza-smdi/ai-decision-check/blob/review-switch-v1.0.0/review-switch/README.ar.md"}};
+"use strict";
+const $=id=>document.getElementById(id);
+const fields=[...document.querySelectorAll("input")];
+let language="en", active="property", reveal="current", manual=false;
+function w(key){return words[language][key]}
+function fmt(n){return n.toLocaleString(language,{useGrouping:false})}
+function range(a,b){return a===b ? fmt(a) : fmt(a)+" … "+fmt(b)}
+function number(s){
+  const raw=s.trim().replace(/[۰-۹٠-٩]/gu,c=>String(c.charCodeAt(0)%16));
+  return /^[0-9]{1,7}$/.test(raw)?Number(raw):NaN;
+}
+function show(id,value){$(id).textContent=value}
+function render(){
+  const raw=fields.map(node=>number(node.value));
+  const groups=[];
+  let bad=false;
+  for(let i=0;i<12;i+=3){
+    const row=raw.slice(i,i+3);
+    const invalid=row.some(v=>!Number.isInteger(v))||row[1]+row[2]>row[0];
+    bad=bad||invalid;
+    for(let j=i;j<i+3;j++)fields[j].setAttribute("aria-invalid",String(invalid));
+    groups.push(row);
+  }
+  const total=groups.reduce((sum,r)=>sum+r[0],0);
+  show("mode",manual?w("edit"):w("loaded")+" · "+w(active)+" · "+w(reveal==="current"?"currentView":reveal));
+  $("message").hidden=!bad&&total>0;
+  $("summary").hidden=bad||!total;
+  show("message",bad?w("invalid"):total?"":w("empty"));
+  for (const id of ["labelA","labelB","delta","open","all","missed","verdict","slotsA","slotsB"])show(id,"");
+  if(bad||!total)return;
+  const [s,a,b,o]=groups;
+  const lo=b[1]-a[1]-a[2],hi=b[1]+b[2]-a[1];
+  const verdict=lo>0?"proposedWin":hi<0?"currentWin":lo===hi?"tie":hi===0?"currentMaybe":lo===0?"proposedMaybe":"either";
+  show("verdict",w(verdict));
+  show("delta",range(lo,hi));
+  show("open",fmt(a[2]+b[2]));
+  show("all",fmt(s[2]+a[2]+b[2]+o[2]));
+  show("labelA",range(s[1]+a[1],s[1]+a[1]+s[2]+a[2]));
+  show("labelB",range(s[1]+b[1],s[1]+b[1]+s[2]+b[2]));
+  show("slotsA",fmt(s[0]+a[0]));
+  show("slotsB",fmt(s[0]+b[0]));
+  show("missed",range(o[1]+a[1],o[1]+a[1]+o[2]+a[2]));
+  $("uneven").hidden=a[0]===b[0];
+}
+function loadSample(){
+  active=$("sample").value;reveal=$("view").value;manual=false;
+  fields.forEach((v,i)=>{v.value=fmt(examples[active][reveal][i])});
+  render();
+}
+function choose(next){
+  language=next;
+  document.documentElement.lang=next;
+  document.documentElement.dir=next==="en"?"ltr":"rtl";
+  document.title=w("title")+" | "+w("name");
+  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=w(n.dataset.t));
+  document.querySelectorAll("[data-lang]").forEach(n=>n.setAttribute("aria-pressed",String(n.dataset.lang===next)));
+  $("source").href=links[language];
+  if(!manual)fields.forEach(n=>n.value=fmt(number(n.value)));
+  render();
+}
+fields.forEach(n=>n.addEventListener("input",()=>{manual=true;render()}));
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.lang)));
+$("load").addEventListener("click",loadSample);
+$("own").addEventListener("click",()=>{
+  fields.forEach(n=>n.value=fmt(0));
+  manual=true;render();fields[0].focus();fields[0].select();
+});
+loadSample();choose("en");
+</script></body></html>

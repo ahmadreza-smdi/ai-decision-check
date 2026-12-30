@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Cite this analysis and credit Yeh and Casanueva et al. for the source datasets."
+title: "Can you compare two review queues when only one has labels?"
+type: software
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+version: 1.0.0
+date-released: 2026-12-30
+url: https://github.com/ahmadreza-smdi/ai-decision-check/tree/review-switch-v1.0.0/review-switch
+references:
+  - type: data
+    authors:
+      - family-names: Yeh
+        given-names: I-Cheng
+    title: Real Estate Valuation
+    year: 2018
+    doi: 10.24432/C5J30W
+  - type: data
+    authors:
+      - family-names: Casanueva
+        given-names: Iñigo
+      - family-names: Temčinas
+        given-names: Tadas
+      - family-names: Gerz
+        given-names: Daniela
+      - family-names: Henderson
+        given-names: Matthew
+      - family-names: Vulić
+        given-names: Ivan
+    title: BANKING77
+    year: 2020
+    url: https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data

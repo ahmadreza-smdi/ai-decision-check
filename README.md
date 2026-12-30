@@ -12,6 +12,8 @@
 
 **Which property valuation errors reach a reviewer?** My [human review test](property/review/README.md) held the estimates and the 29 review slots fixed. Prioritizing the distance to the fifth of five comparable sales put 13 of 37 large errors in the review queue. Prioritizing the price range put 9 there. Only 8 files overlapped. [Change the capacity offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) and see where the result flips. Historical Taiwan data, simple median estimates, 20% error threshold.
 
+**What if only the current queue has labels?** In my [model evaluation example with selective labels](review-switch/README.md), two 45-file review queues each contain 15 large errors. Only seven are the same errors. [Compare your lists offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch.html) with case counts, confirmed errors and missing labels for four groups. The underlying decisions must stay fixed.
+
 A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
 
 <a name="checker"></a>
