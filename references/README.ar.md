@@ -6,9 +6,9 @@
 
 زر الاستشهاد في صفحة المستودع يخص أداة التحقق الأصلية ذات السجلات الثمانية. للنتائج الأخرى اتبع عنوان العمل المناسب أدناه. عند الاستشهاد بتحليل تكرار الشراء اذكر التحليل والبيانات الأصلية معًا.
 
-يضمّ الفهرس ١٨ عملًا لأحمدرضا صمدي و٥ مصادر أصلية. استخدم رابط RIS بجوار النتيجة للحصول على العمل ومصادره فقط. للمجموعة الكاملة اختر إحدى الصيغ الثلاث أدناه. عناوين المراجع بالإنجليزية.
+يضمّ الفهرس ٢١ عملًا لأحمدرضا صمدي و٥ مصادر أصلية. استخدم رابط RIS بجوار النتيجة للحصول على العمل ومصادره فقط. للمجموعة الكاملة اختر إحدى الصيغ الثلاث أدناه. عناوين المراجع بالإنجليزية.
 
-هل استوردت المراجع التسعة كلها من المجموعة السابقة لهذا المستودع؟ [أضف المراجع الجديدة الـ١٤ فقط (RIS).](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris) إذا كنت قد استوردت أعمالًا منفردة أو مجموعة الموقع، فقارن الروابط والعناوين أولًا. قد تكون للدراسة نفسها عدة إصدارات.
+هل لديك المراجع الـ٢٣ كلها؟ [أضف المراجع الثلاثة فقط (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-23.ris). إذا بدأت بتسعة، [استورد المراجع من ١٠ إلى ٢٣ (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris) أولًا. إذا أخذت بعض الأعمال منفردة أو من الموقع، فقارن العناوين والروابط قبل الإضافة.
 
 [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.ris) · [BibTeX](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.bib) · [CSL JSON](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.csl.json) · [الملفات المصدرية وإصداراتها المحددة](evidence.csv)
 
@@ -16,9 +16,51 @@
 
 اختر نتيجة. يتضمن ملفّها مرجع التحليل والمصادر الأصلية المرتبطة به.
 
+[ابحث عن المصدر برقم واحد دون اتصال (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip)
+
+فك الضغط وافتح ملف HTML. اكتب ٤٥ لمقارنة دراستي العقارات أو ٤٩٥ لمحاكاة الطلبات. يقتصر البحث على أرقام الملخصات التي جرى التحقق منها. يمكنك تنزيل ملف الاستشهاد لكل نتيجة. تحتاج إلى الاتصال بالإنترنت لفتح رابط الدراسة.
+
+[تغطية ٢٢٩ أو ٤٩٥ مقترحًا](#context) · [٧ من ٦٠ مهمة](#repeats) · [خطآن أو خمسة أخطاء إضافية في ١٦ ملفًا](#extra)
+
 [١٣ خطأً من ٣٧ مع ٢٩ مراجعة](#valuation) · [١٥ خطأً لكل قائمة وسبعة مشتركة](#queues) · [١١١ تقديرًا من أصل ١٥٧](#sales) · [خطآن بين ١٢ حالة اتفاق](#match) · [٣١ من ٧٢ بالدرجة الكاملة](#scores) · [٤٧ من ٧٢ عند حدّ ٩٥٪](#fallback) · [٩ من ١٠ وفائزان مختلفان](#pilot) · [نتيجتان من ١٠ من أصل ١٢](#upgrade) · [٤٠٣ محادثات أم ٦٩٦ طلبًا؟](#workload) · [نجاح ١٣١ من ٢٣٦ محاولة تخلّلها ردّ خطأ](#tools)
 
 [ماذا تخبرك ثلاث رسائل؟](#handoff) · [قراران صحيحان من أربعة بشأن الإعلانات](#listing) · [هل تكشف الجولة الثالثة الاختصار؟](#retest) · [ملفان مطابقان من أصل أربعة](#delivery) · [ماذا يفوتنا عندما نعدّ الملفات؟](#previews) · [أي أرقام غيّرت ترتيب الإعلان ٣٥٧؟](#digits) · [ماذا تخفي نتيجتان من تسع إجابات صحيحة من اثنتي عشرة؟](#vendors) · [٣٤٥ من أصل ٤٠٠ موضع في القوائم](#retail)
+
+<a name="context"></a>
+
+## أيّ سجلّ طلب يحتاج إليه المراجع؟
+
+في محاكاة المتجر باستخدام GPT-4.1، أظهر آخر سجل مسترجع الطلب وجميع الأصناف الأصلية بالكميات المطلوبة في ٢٢٩ من ٤٩٥ مقترحًا. غطّت السجلات الثلاثة الأخيرة ٤١٧ مقترحًا مقابل عرض ١٬٢٠٢ سجل. غطّى اختيار سجل واحد بحسب رقم الطلب كل المقترحات الـ٤٩٥ لهذا النموذج. لكن في الإعدادات الأربعة مجتمعة بقي ١٤ من ١٬٩٨٧ مقترحًا بلا تغطية كاملة، منها ستة في تجارب ناجحة. اكتمال السجل لا يثبت موافقة العميل.
+
+Samadi, Ahmadreza (2026). [Which order should an AI agent show a human reviewer? Context retrieval for 1,987 proposed item changes](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/context) (v1.0.0).
+
+اذكر المصدر الأصلي أيضًا · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [محاكاة المتجر الأصلية](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[اقرأ الدراسة](../approvals/context/README.ar.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/context.ris) · [events.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/14c2d0ef5fbc8b915151c331d5a91c251b922896/approvals/context/events.csv)
+
+<a name="repeats"></a>
+
+## هل قد يختلف عدد المراجعات رغم النجاح أربع مرات؟
+
+في المحاكاة نجح GPT-4.1 في المحاولات الأربع في ٦٠ مهمة من أصل ١١٤. اختلف عدد طلبات التعديل بين المحاولات في ٧ من هذه المهام الستين. في المهمة T013 مثلًا، قُدّم طلب تعديل واحد في المحاولة الثانية فقط. يتغيّر تقدير عبء العمل إذا استلزم كل طلب مراجعة. لم تقس الدراسة وقت الموظفين.
+
+Samadi, Ahmadreza (2026). [Does an AI agent that passes four times need the same number of checks? A replay of 1,824 simulated retail runs](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/repeats) (v1.0.0).
+
+اذكر المصدر الأصلي أيضًا · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [محاكاة المتجر الأصلية](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[اقرأ الدراسة](../approvals/repeats/README.ar.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/repeats.ris) · [groups.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/936f1843cecc2bed57eb940ef0ff346cdce7acc3/approvals/repeats/groups.csv)
+
+<a name="extra"></a>
+
+## كيف نختار ملفات العقارات الإضافية إذا حُسم اختيار أول ٢٩ ملفًا؟
+
+من بين ١٥٧ صفقة سابقة وُجد ٣٧ خطأً كبيرًا في التقدير. ضمّت أول ٢٩ حالة اختيرت بحسب المسافة ١٣ خطأً كبيرًا. عند تثبيتها وإضافة ١٦ ملفًا، أضافت قاعدة المسافة خطأين وأضاف نطاق الأسعار خمسة. صار المجموع ١٥ أو ١٨ خطأً في ٤٥ ملفًا. إذا اختارت كل قاعدة الملفات الـ٤٥ من البداية، ضمّت كل قائمة ١٥ خطأً. الخطأ الكبير فرق مطلق يبلغ ٢٠٪ على الأقل من سعر الوحدة المسجّل.
+
+Samadi, Ahmadreza (2026). [Which property estimates should get the next 16 human reviews?](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/property/extra-reviews) (v1.0.0).
+
+اذكر المصدر الأصلي أيضًا · [Yeh, I-Cheng (2018)](https://doi.org/10.24432/C5J30W)
+
+[اقرأ الدراسة](../property/extra-reviews/README.ar.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/extra.ris) · [review-capacity.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/review-capacity.csv) · [files.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/files.csv) · [results.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/results.csv) · [قارن القائمتين عند الاختيار من البداية](#queues)
 
 <a name="valuation"></a>
 
@@ -44,7 +86,7 @@ Samadi, Ahmadreza (2026). [Can you compare two review queues when only one has l
 
 اذكر المصدر الأصلي أيضًا · [Yeh, I-Cheng (2018)](https://doi.org/10.24432/C5J30W) · [Casanueva et al. (2020)](https://aclanthology.org/2020.nlp4convai-1.5/)
 
-اختر مرجع المثال الذي تستخدمه · [العقارات وبيانات UCI (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-property.ris) · [الدعم وبيانات BANKING77 (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-support.ris) · [المثالان معًا (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues.ris)
+اختر مرجع المثال الذي تستخدمه · [العقارات وبيانات UCI (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-property.ris) · [الدعم وبيانات BANKING77 (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-support.ris) · [المثالان معًا (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues.ris) · [قارن عند تثبيت أول ٢٩ ملفًا](#extra)
 
 [اقرأ الدراسة](../review-switch/README.ar.md) · [قارن قائمتي المراجعة لديك](https://a-samadi.com/ar/tools/compare-review-queues/) · [trace.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/trace.csv) · [examples.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/examples.csv) · [comparisons.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/comparisons.csv)
 
@@ -226,12 +268,16 @@ Samadi, Ahmadreza (2026). [Does customer spending improve repeat purchase predic
 
 ```sh
 python3 references/verify.py
+python3 references/verify.py --number 45
+python3 references/verify.py --number 45 --only extra --format ris
 python3 references/verify.py --only retail --format ris
 python3 references/verify.py --only queues --example property --format bib
 ```
 
 يُصدّر الأمر الأخير مرجع مثال العقار ومصدر بياناته. استبدل property بكلمة support لمثال الدعم.
 
-معرّفات الأعمال للأمر · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools)
+إذا ظهر أكثر من عمل فاقرأ الملخصات وحدّد العمل باستخدام `--only` قبل التصدير. لإعادة إنشاء أداة البحث شغّل `python3 references/finder.py` من مجلد المستودع الرئيسي.
+
+معرّفات الأعمال للأمر · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools) · [`context`](#context) · [`repeats`](#repeats) · [`extra`](#extra)
 
 استُخدم الذكاء الاصطناعي للمساعدة في إعداد الدليل والفحوص. تقرأ الفحوص الجداول المنشورة. لم تُشغّل النماذج من جديد ولم تجر مراجعة مستقلة.

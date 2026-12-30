@@ -6,9 +6,9 @@
 
 دکمهٔ ارجاع در صفحهٔ مخزن به ابزار اصلی و هشت روایت سفارش مربوط است. برای نتایج دیگر، عنوان همان اثر را دنبال کنید. برای خرید مجدد، هم به تحلیل و هم به داده‌های اصلی ارجاع دهید.
 
-این فهرست شامل ۱۸ اثر احمدرضا صمدی و ۵ منبع اصلی است. پیوند RIS کنار هر نتیجه فقط همان اثر و منابع مربوط به آن را می‌دهد. برای دریافت کل مجموعه یکی از سه قالب زیر را انتخاب کنید. عنوان منابع انگلیسی است.
+این فهرست شامل ۲۱ اثر احمدرضا صمدی و ۵ منبع اصلی است. پیوند RIS کنار هر نتیجه فقط همان اثر و منابع مربوط به آن را می‌دهد. برای دریافت کل مجموعه یکی از سه قالب زیر را انتخاب کنید. عنوان منابع انگلیسی است.
 
-هر نه مدخل نسخهٔ قبلی همین مخزن را وارد کرده‌اید؟ [فقط ۱۴ مرجع جدید را بگیرید (RIS).](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris) اگر چند اثر را جداگانه یا از مجموعهٔ سایت گرفته‌اید، اول نشانی و عنوان را مقایسه کنید. یک مطالعه ممکن است چند نسخه داشته باشد.
+هر ۲۳ مرجع را از قبل دارید؟ [فقط سه مرجع تازه را اضافه کنید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-23.ris). اگر با ۹ مرجع شروع کرده‌اید، اول [مراجع ۱۰ تا ۲۳ را بگیرید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris). اگر قبلاً چند اثر را جداگانه یا از سایت گرفته‌اید، پیش از افزودن، عنوان و نشانی را مقایسه کنید.
 
 [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.ris) · [BibTeX](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.bib) · [CSL JSON](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.csl.json) · [فایل‌های منبع و نسخه‌های دقیق](evidence.csv)
 
@@ -16,9 +16,51 @@
 
 یک نتیجه را انتخاب کنید. فایل هر نتیجه شامل مشخصات تحلیل و منابع اصلی مرتبط با آن است.
 
+[جست‌وجوی آفلاین منبع با یک عدد (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip)
+
+فایل فشرده را باز کنید و فایل HTML را اجرا کنید. برای مقایسهٔ دو پژوهش ملک، ۴۵ و برای شبیه‌سازی سفارش، ۴۹۵ را بنویسید. جست‌وجو روی عددهای خلاصه‌های بررسی‌شده انجام می‌شود. برای هر نتیجه می‌توانید فایل ارجاع بگیرید. باز کردن پیوند پژوهش اینترنت می‌خواهد.
+
+[پوشش ۲۲۹ یا ۴۹۵ پیشنهاد](#context) · [۷ مورد از ۶۰ کار](#repeats) · [۲ یا ۵ خطای دیگر با ۱۶ بازبینی](#extra)
+
 [۱۳ خطا از ۳۷ خطا با ۲۹ بازبینی](#valuation) · [هر فهرست ۱۵ خطا، هفت خطای مشترک](#queues) · [۱۱۱ برآورد از ۱۵۷ برآورد](#sales) · [۲ تطبیق اشتباه از ۱۲ توافق](#match) · [۳۱ از ۷۲ با امتیاز کامل](#scores) · [۴۷ از ۷۲ با حد نصاب ۹۵ درصد](#fallback) · [۹ از ۱۰ با دو برندهٔ متفاوت](#pilot) · [دو امتیاز ۱۰ از ۱۲](#upgrade) · [۴۰۳ گفت‌وگو یا ۶۹۶ درخواست؟](#workload) · [قبولی ۱۳۱ مورد از ۲۳۶ اجرای دارای خطا](#tools)
 
 [از سه پیام چه می‌توان فهمید؟](#handoff) · [دو تصمیم درست از چهار تصمیم دربارهٔ آگهی](#listing) · [آیا دور سوم میان‌بُر را آشکار می‌کند؟](#retest) · [دو فایل منطبق از چهار فایل تحویلی](#delivery) · [شمارش فایل‌ها چه چیزی را نشان نمی‌دهد؟](#previews) · [کدام ارقام رتبهٔ آگهی ۳۵۷ را عوض کردند؟](#digits) · [دو امتیاز ۹ از ۱۲ چه چیزی را پنهان می‌کنند؟](#vendors) · [۳۴۵ مورد از ۴۰۰ جایگاه فهرست](#retail)
+
+<a name="context"></a>
+
+## بازبین باید سابقهٔ کدام سفارش را ببیند؟
+
+در شبیه‌سازی فروشگاه با GPT-4.1، آخرین سابقهٔ بازشده در ۲۲۹ مورد از ۴۹۵ پیشنهاد، هم سفارش و هم تمام اقلام درخواستی را با تعداد درست نشان می‌داد. با نمایش سه سابقهٔ آخر، ۱٬۲۰۲ سابقه برای پوشش ۴۱۷ پیشنهاد لازم بود. انتخاب یک سابقه با شناسهٔ سفارش هر ۴۹۵ پیشنهاد این مدل را پوشش داد. در مجموع چهار پیکربندی، همین روش برای ۱۴ مورد از ۱٬۹۸۷ پیشنهاد کافی نبود. شش مورد در اجراهایی رخ داد که در پایان قبول شدند. کامل بودن سابقه، رضایت مشتری را ثابت نمی‌کند.
+
+Samadi, Ahmadreza (2026). [Which order should an AI agent show a human reviewer? Context retrieval for 1,987 proposed item changes](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/context) (v1.0.0).
+
+منبع اصلی را هم ذکر کنید · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [شبیه‌سازی‌های اصلی فروشگاه](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[متن پژوهش](../approvals/context/README.fa.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/context.ris) · [events.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/14c2d0ef5fbc8b915151c331d5a91c251b922896/approvals/context/events.csv)
+
+<a name="repeats"></a>
+
+## اگر مدل هر چهار بار قبول شود، باز هم تعداد بازبینی‌ها تغییر می‌کند؟
+
+در شبیه‌سازی، GPT-4.1 از میان ۱۱۴ کار، ۶۰ کار را در هر چهار نوبت با موفقیت انجام داد. در ۷ مورد از این ۶۰ کار، تعداد درخواست‌های تغییر سفارش یکسان نبود. مثلاً در کار T013 فقط در نوبت دوم یک درخواست ثبت شد. اگر هر درخواست یک بازبینی بخواهد، این تفاوت روی برآورد حجم کار اثر می‌گذارد. زمان کار کارکنان اندازه‌گیری نشد.
+
+Samadi, Ahmadreza (2026). [Does an AI agent that passes four times need the same number of checks? A replay of 1,824 simulated retail runs](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/repeats) (v1.0.0).
+
+منبع اصلی را هم ذکر کنید · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [شبیه‌سازی‌های اصلی فروشگاه](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[متن پژوهش](../approvals/repeats/README.fa.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/repeats.ris) · [groups.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/936f1843cecc2bed57eb940ef0ff346cdce7acc3/approvals/repeats/groups.csv)
+
+<a name="extra"></a>
+
+## اگر ۲۹ پروندهٔ اول ملک قطعی باشند، کدام پرونده‌ها را اضافه کنیم؟
+
+از ۱۵۷ معاملهٔ گذشته، ۳۷ برآورد خطای بزرگ داشتند. در ۲۹ پروندهٔ اول که بر اساس فاصله انتخاب شدند، ۱۳ خطای بزرگ بود. با ثابت نگه داشتن آن‌ها و افزودن ۱۶ پرونده، روش فاصله ۲ خطا و روش دامنهٔ قیمت ۵ خطای دیگر را نشان داد. حاصل در ۴۵ پرونده، ۱۵ یا ۱۸ خطا بود. اگر هر روش هر ۴۵ پرونده را از ابتدا انتخاب کند، هر دو به ۱۵ خطا می‌رسند. معیار خطای بزرگ اختلاف مطلق دست‌کم ۲۰ درصد با قیمت ثبت‌شدهٔ هر واحد بود.
+
+Samadi, Ahmadreza (2026). [Which property estimates should get the next 16 human reviews?](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/property/extra-reviews) (v1.0.0).
+
+منبع اصلی را هم ذکر کنید · [Yeh, I-Cheng (2018)](https://doi.org/10.24432/C5J30W)
+
+[متن پژوهش](../property/extra-reviews/README.fa.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/extra.ris) · [review-capacity.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/review-capacity.csv) · [files.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/files.csv) · [results.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/results.csv) · [مقایسه وقتی هر دو فهرست از ابتدا انتخاب می‌شوند](#queues)
 
 <a name="valuation"></a>
 
@@ -44,7 +86,7 @@ Samadi, Ahmadreza (2026). [Can you compare two review queues when only one has l
 
 منبع اصلی را هم ذکر کنید · [Yeh, I-Cheng (2018)](https://doi.org/10.24432/C5J30W) · [Casanueva et al. (2020)](https://aclanthology.org/2020.nlp4convai-1.5/)
 
-ارجاع متناسب با مثال خود را بردارید · [ملک و داده‌های UCI (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-property.ris) · [پشتیبانی و داده‌های BANKING77 (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-support.ris) · [هر دو مثال (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues.ris)
+ارجاع متناسب با مثال خود را بردارید · [ملک و داده‌های UCI (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-property.ris) · [پشتیبانی و داده‌های BANKING77 (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-support.ris) · [هر دو مثال (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues.ris) · [مقایسه وقتی ۲۹ پروندهٔ اول ثابت‌اند](#extra)
 
 [مطالعه را بخوانید](../review-switch/README.fa.md) · [فهرست‌های خودتان را مقایسه کنید](https://a-samadi.com/fa/tools/compare-review-queues/) · [trace.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/trace.csv) · [examples.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/examples.csv) · [comparisons.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/comparisons.csv)
 
@@ -226,12 +268,16 @@ Samadi, Ahmadreza (2026). [Does customer spending improve repeat purchase predic
 
 ```sh
 python3 references/verify.py
+python3 references/verify.py --number 45
+python3 references/verify.py --number 45 --only extra --format ris
 python3 references/verify.py --only retail --format ris
 python3 references/verify.py --only queues --example property --format bib
 ```
 
 دستور آخر ارجاع مثال ملک و داده‌های آن را می‌دهد. برای مثال پشتیبانی به جای property بنویسید support.
 
-شناسه‌های قابل استفاده در دستور · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools)
+اگر چند نتیجه پیدا شد، خلاصه‌ها را بخوانید و پیش از خروجی گرفتن، شناسهٔ اثر را با `--only` مشخص کنید. برای ساخت دوبارهٔ ابزار آفلاین، در پوشهٔ اصلی مخزن دستور `python3 references/finder.py` را اجرا کنید.
+
+شناسه‌های قابل استفاده در دستور · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools) · [`context`](#context) · [`repeats`](#repeats) · [`extra`](#extra)
 
 در تهیهٔ راهنما و آزمون‌ها از هوش مصنوعی کمک گرفته شده است. آزمون‌ها جدول‌های منتشرشده را می‌خوانند. مدل‌ها دوباره اجرا نشده‌اند و بررسی مستقل انجام نشده است.

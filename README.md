@@ -47,10 +47,13 @@ GitHub’s citation button covers the original checker. The other results have s
 |---|---|
 | [13 of 37 errors with 29 reviews](references/README.md#valuation) | How many pricing errors reach a list of 29? |
 | [15 errors each, seven in common](references/README.md#queues) | Are the same errors on both review lists? |
+| [2 or 5 more errors in 16 places](references/README.md#extra) | What changes if the first 29 property reviews are fixed? |
 | [111 of 157 estimates](references/README.md#sales) | Do five nearby sales represent five distinct locations? |
 | [2 wrong among 12 agreements](references/README.md#match) | Can four searches agree on the wrong listing? |
 | [9/10 with opposite winners](references/README.md#pilot) | Which missing supplier result can change the decision? |
 | [Two scores of 10/12](references/README.md#upgrade) | Which mistakes get past review after a model upgrade? |
+| [229 or 495 proposals covered](references/README.md#context) | Which order record should the reviewer see? |
+| [7 of 60 tasks](references/README.md#repeats) | Can the agent pass four times and still need different numbers of checks? |
 | [403 conversations or 696 requests?](references/README.md#workload) | What counts as one human review of an AI order change? |
 | [131 of 236 still passed](references/README.md#tools) | Which tool errors would a failed-task audit miss? |
 | [5/8 becomes 7/8](references/README.md#handoff) | Final decisions a fixed rule could match |
@@ -64,7 +67,7 @@ GitHub’s citation button covers the original checker. The other results have s
 | [59,826 of 64,620](references/README.md#previews) | Simulated swaps that changed page previews |
 | [1st to 762nd or 506th](references/README.md#digits) | Rank of listing 357 in Arabic or Persian text search |
 
-[18 works and five original sources](references/README.md) · [Source files and exact versions](references/evidence.csv)
+[Find a source by number offline (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [21 works and five original sources](references/README.md) · [Source files and exact versions](references/evidence.csv)
 
 ## Which business decision are you testing?
 

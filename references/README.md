@@ -6,9 +6,9 @@ Start with the number. If you see 13 and 15 errors in the same 157 sales, check 
 
 The citation button on the repository page describes the original eight-history checker. For a different finding, follow its title below. Use the analysis and the data references together for repeat purchases.
 
-The directory covers 18 works by Ahmadreza Samadi and five original sources. Use the RIS link beside a finding to save just that work and its sources. For the entire collection, choose one of the three formats below. Reference titles are in English.
+The directory covers 21 works by Ahmadreza Samadi and five original sources. Use the RIS link beside a finding to save just that work and its sources. For the entire collection, choose one of the three formats below. Reference titles are in English.
 
-Already imported all nine entries from this repository’s earlier collection? [Add only the 14 new references (RIS).](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris) If you imported individual works or the website collection, compare URLs and titles first. The same study can have several editions.
+Already have all 23 references? [Add these three (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-23.ris). If you started with nine, [import entries 10–23 (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris) first. For individual imports or the website collection, compare titles and URLs before adding records.
 
 [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.ris) · [BibTeX](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.bib) · [CSL JSON](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.csl.json) · [Source files and exact revisions](evidence.csv)
 
@@ -16,9 +16,51 @@ Already imported all nine entries from this repository’s earlier collection? [
 
 Choose a result below. The download includes the analysis and any applicable original sources.
 
+[Find a source by number offline (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip)
+
+Extract the ZIP and open the HTML file. Try 45 to compare the two property studies, or 495 to see the order simulation. Search covers numbers in the short verified summaries. Each card includes a citation download. Following a study link requires internet access.
+
+[229 or 495 proposals covered](#context) · [7 of 60 tasks](#repeats) · [2 or 5 more errors in 16 places](#extra)
+
 [13 of 37 errors with 29 reviews](#valuation) · [15 errors each, seven in common](#queues) · [111 of 157 estimates](#sales) · [2 wrong among 12 agreements](#match) · [31 of 72 at full credit](#scores) · [47 of 72 at 95%](#fallback) · [9/10 with opposite winners](#pilot) · [Two scores of 10/12](#upgrade) · [403 conversations or 696 requests?](#workload) · [131 of 236 still passed](#tools)
 
 [What can three messages tell you?](#handoff) · [Two of four listing decisions](#listing) · [Can a third round expose a shortcut?](#retest) · [Two of four delivered files](#delivery) · [What a file count misses](#previews) · [Which digits changed the rank of listing 357?](#digits) · [What do two scores of 9/12 hide?](#vendors) · [345 of 400 list places](#retail)
+
+<a name="context"></a>
+
+## Which order record should the reviewer see?
+
+In the GPT-4.1 retail simulation, the last lookup covered the order and all requested original items for 229 of 495 proposals. The last three covered 417 while sending 1,202 records. Selecting one record by order ID covered all 495 here. Across four configurations the ID rule still missed 14 of 1,987 proposals. Six were in passing runs. Coverage alone cannot establish consent.
+
+Samadi, Ahmadreza (2026). [Which order should an AI agent show a human reviewer? Context retrieval for 1,987 proposed item changes](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/context) (v1.0.0).
+
+Credit the original source too · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [Original retail simulations](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[Read the study](../approvals/context/README.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/context.ris) · [events.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/14c2d0ef5fbc8b915151c331d5a91c251b922896/approvals/context/events.csv)
+
+<a name="repeats"></a>
+
+## Can the agent pass four times and still need different numbers of checks?
+
+GPT-4.1 passed all four simulated trials on 60 of 114 tasks. On 7 of those 60 the number of order change requests varied. Task T013 had one request on the second trial and none on the other three. This changes staffing estimates if each request needs a check. The study did not measure staff time.
+
+Samadi, Ahmadreza (2026). [Does an AI agent that passes four times need the same number of checks? A replay of 1,824 simulated retail runs](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/repeats) (v1.0.0).
+
+Credit the original source too · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [Original retail simulations](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[Read the study](../approvals/repeats/README.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/repeats.ris) · [groups.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/936f1843cecc2bed57eb940ef0ff346cdce7acc3/approvals/repeats/groups.csv)
+
+<a name="extra"></a>
+
+## What changes if the first 29 property reviews are fixed?
+
+Keep the first 29 distance picks. They contain 13 of 37 large errors in 157 historical sales. The next 16 places add 2 errors by distance or 5 by price range. That gives 15 or 18 errors in 45 places. If both rules choose all 45 from scratch, each finds 15. The threshold is an absolute gap of at least 20% of recorded unit price.
+
+Samadi, Ahmadreza (2026). [Which property estimates should get the next 16 human reviews?](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/property/extra-reviews) (v1.0.0).
+
+Credit the original source too · [Yeh, I-Cheng (2018)](https://doi.org/10.24432/C5J30W)
+
+[Read the study](../property/extra-reviews/README.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/extra.ris) · [review-capacity.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/review-capacity.csv) · [files.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/files.csv) · [results.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/7c6285cb913ab121813df8bb55e24603bd4deab0/property/extra-reviews/results.csv) · [Compare the two lists chosen from scratch](#queues)
 
 <a name="valuation"></a>
 
@@ -44,7 +86,7 @@ Samadi, Ahmadreza (2026). [Can you compare two review queues when only one has l
 
 Credit the original source too · [Yeh, I-Cheng (2018)](https://doi.org/10.24432/C5J30W) · [Casanueva et al. (2020)](https://aclanthology.org/2020.nlp4convai-1.5/)
 
-Use the citation for your example · [Property and UCI data (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-property.ris) · [Support and BANKING77 (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-support.ris) · [Both examples (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues.ris)
+Use the citation for your example · [Property and UCI data (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-property.ris) · [Support and BANKING77 (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues-support.ris) · [Both examples (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/queues.ris) · [Compare the fixed first 29](#extra)
 
 [Read the study](../review-switch/README.md) · [Compare your own review queues](https://a-samadi.com/tools/compare-review-queues/) · [trace.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/trace.csv) · [examples.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/examples.csv) · [comparisons.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/46d0c3e27ecd528890b64a48b51b87ae38586d35/review-switch/comparisons.csv)
 
@@ -226,12 +268,16 @@ From the full repository folder, run these commands with Python 3.9 or later. Th
 
 ```sh
 python3 references/verify.py
+python3 references/verify.py --number 45
+python3 references/verify.py --number 45 --only extra --format ris
 python3 references/verify.py --only retail --format ris
 python3 references/verify.py --only queues --example property --format bib
 ```
 
 The last command exports the property example with its data source. Change property to support for the other example.
 
-Work IDs for the command · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools)
+If several findings match, read the summaries and choose an ID with `--only` before exporting. To rebuild the offline finder from this folder, run `python3 references/finder.py`.
+
+Work IDs for the command · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools) · [`context`](#context) · [`repeats`](#repeats) · [`extra`](#extra)
 
 AI assisted with the guide and checks. The checks read the published tables. They do not rerun the models or establish independent review.

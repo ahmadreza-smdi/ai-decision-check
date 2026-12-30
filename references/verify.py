@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 from itertools import product, combinations
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -281,7 +282,7 @@ def valuation():
     a, b, errors = ranked("property/review", 20)
     require((len(a), len(b), len(a & errors), len(b & errors), len(errors - a)) == (29, 29, 13, 9, 24),
             "Check the 20% review budget")
-    return "At 20% capacity, distance selected 13 of 37 large errors in 29 places. Price range selected 9."
+    return "For 157 estimates at 20% capacity, distance selected 13 of 37 large errors in 29 places. Price range selected 9."
 
 
 def queues(example=None):
@@ -294,7 +295,7 @@ def queues(example=None):
         row, = [r for r in rows if r["example"] == "property-30-20" and r["view"] == "complete"]
         require(int(row["both_errors"]) == 7 and int(row["proposed_cases"]) == len(b - a) == 25,
                 "Check the additional files")
-        findings.append("At 30% capacity, both lists of 45 contained 15 large errors. Seven overlapped.")
+        findings.append("For 157 estimates, both lists of 45 at 30% capacity contained 15 of 37 large errors. Seven overlapped.")
     if example != "property":
         source, = [r for r in table("review-switch/comparisons.csv")
                    if (r["sample"], r["primary"], r["partner"]) == ("all", "words", "pairs")]
@@ -307,9 +308,115 @@ def queues(example=None):
     return " ".join(findings)
 
 
+def context():
+    """Replay earlier lookups per trial, counting duplicate items separately."""
+    history = defaultdict(list)
+    totals = Counter()
+    seen = set()
+    for r in table("approvals/context/events.csv"):
+        key = (r["agent"], r["trial"], r["case"])
+        event = key + (r["message"], r["slot"])
+        require(event not in seen, "Duplicate event")
+        seen.add(event)
+        reads = history[key]
+        items = Counter(r["items"].split())
+        if r["kind"] == "read":
+            reads.append((r["order"], items))
+            continue
+        require(r["kind"] in {"items", "return", "exchange"}, "Unexpected action")
+
+        def covers(record):
+            return bool(record and items and r["order"] == record[0] and not items - record[1])
+
+        match = next((p for p in reversed(reads) if p[0] == r["order"]), None)
+        totals["all"] += 1
+        if not covers(match):
+            totals["uncovered"] += 1
+            totals["passed"] += int(r["pass"])
+        if r["agent"] == "gpt-4.1-2025-04-14":
+            totals["cases"] += 1
+            totals["latest"] += int(bool(reads) and covers(reads[-1]))
+            totals["three"] += int(any(map(covers, reads[-3:])))
+            totals["sent"] += len(reads[-3:])
+            totals["matched"] += int(covers(match))
+    require(totals == dict(all=1987, uncovered=14, passed=6, cases=495, latest=229,
+                           three=417, sent=1202, matched=495), "Check order context")
+    return ("GPT-4.1 simulation, 495 proposals. Last lookup covered 229. Last three covered "
+            "417 with 1,202 records. Matching the order covered 495. Across all configurations "
+            "14 of 1,987 were still uncovered, including 6 in passing runs.")
+
+
+def repeats():
+    groups = table("approvals/repeats/groups.csv")
+    require(len(groups) == len({(r["agent"], r["case"]) for r in groups}) == 456,
+            "Check four-trial groups")
+    tasks = [r for r in groups if r["agent"] == "gpt-4.1-2025-04-14"]
+    passed = [r for r in tasks if int(r["passes"]) == 4]
+    varied = []
+    for r in passed:
+        counts = [int(r["requests_" + str(i)]) for i in range(1, 5)]
+        require(max(counts) - min(counts) == int(r["requests_range"]), "Check request range")
+        if min(counts) != max(counts):
+            varied.append((r["case"], counts))
+    require((len(tasks), len(passed), len(varied)) == (114, 60, 7) and
+            ("T013", [0, 1, 0, 0]) in varied, "Check repeat workload")
+    return ("GPT-4.1 passed all 4 simulated trials on 60 of 114 tasks. The number of "
+            "order change requests varied on 7 of those 60.")
+
+
+def extra():
+    """Keep the original 29 fixed. Check the two extensions against observed prices."""
+    data = table("property/extra-reviews/review-capacity.csv")
+    periods = {r["id"]: r["period"] for r in data}
+    errors = {r["id"] for r in data if
+              5 * abs(int(r["estimate_x100"]) - int(r["unit_price_x100"])) >= int(r["unit_price_x100"])}
+    require(len(data) == len(periods) == 157 and len(errors) == 37, "Check sales and prices")
+    chosen = defaultdict(set)
+    for r in table("property/extra-reviews/files.csv"):
+        if (r["first_rule"], r["tie_id"]) == ("distance", "low"):
+            require(periods[r["id"]] == r["period"] and r["id"] not in chosen[r["group"]],
+                    "Check period and unique sales")
+            chosen[r["group"]].add(r["id"])
+    initial, keep, switch = (chosen[k] for k in ("locked", "keep", "switch"))
+    require(not initial & (keep | switch) and len(keep) == len(switch) == 16,
+            "Check extra selections")
+    summary, = [r for r in table("property/extra-reviews/results.csv") if
+                (r["first_rule"], r["tie_id"], r["threshold_pct"], r["period"])
+                == ("distance", "low", "20", "all")]
+    fields = ("initial", "extra", "initial_errors", "keep_errors", "switch_errors", "shared_errors")
+    require(tuple(int(summary[k]) for k in fields) ==
+            (len(initial), len(keep), len(initial & errors), len(keep & errors),
+             len(switch & errors), len(keep & switch & errors)) == (29, 16, 13, 2, 5, 0),
+            "Check the fixed starting set")
+    return ("In 157 historical sales, 29 distance picks contained 13 of 37 large errors. "
+            "The next 16 added 2 by distance or 5 by price range. At 45 reviews that is "
+            "15 or 18 errors, using a 20% threshold.")
+
+
+
+def normal_number(value):
+    """Match complete figures in the short findings, using three digit sets."""
+    value = value.strip().translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٬٫", "01234567890123456789,."))
+    if not re.fullmatch(r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?", value):
+        raise ValueError("Enter one figure, such as 45, 1,987 or 97.02")
+    return value.replace(",", "")
+
+
+def numbers(finding):
+    # Exclude model names and case codes. Include the two counts in a fraction separately.
+    finding = finding.replace("GPT-4.1", "")
+    words = "zero one two three four five six seven eight nine ten".split()
+    finding = re.sub(r"\b(?:" + "|".join(words) + r")\b",
+                     lambda m: str(words.index(m[0].lower())), finding, flags=re.I)
+    return sorted({normal_number(m) for m in re.findall(
+        r"(?<![\w,])\d+(?:,\d{3})*(?:\.\d+)?(?!\w)", finding)})
+
+
+
 CHECKS = {fn.__name__: fn for fn in (
     handoff, listing, retest, delivery, previews, digits, vendors, retail,
-    scores, fallback, pilot, workload, tools, match, upgrade, sales, valuation, queues)}
+    scores, fallback, pilot, workload, tools, match, upgrade, sales, valuation, queues,
+    repeats, extra, context)}
 KEYS = {'handoff': 'Samadi2026DecisionCheck',
  'listing': 'Samadi2026PhotoScorecard',
  'retest': 'Samadi2026PhotoRetest',
@@ -332,7 +439,10 @@ KEYS = {'handoff': 'Samadi2026DecisionCheck',
  'docubench': 'DocuBench2026',
  'benchmark': 'Barres2025Tau',
  'yeh': 'yeh2018realestate',
- 'banking': 'casanueva2020banking'}
+ 'banking': 'casanueva2020banking',
+ 'repeats': 'Samadi2026RepeatReview',
+ 'extra': 'Samadi2026ExtraReviews',
+ 'context': 'Samadi2026OrderContext'}
 CREDITS = {'retail': ['Chen2015OnlineRetail'],
  'scores': ['DocuBench2026'],
  'fallback': ['DocuBench2026'],
@@ -340,16 +450,19 @@ CREDITS = {'retail': ['Chen2015OnlineRetail'],
  'tools': ['Barres2025Tau'],
  'sales': ['yeh2018realestate'],
  'valuation': ['yeh2018realestate'],
- 'queues': ['yeh2018realestate', 'casanueva2020banking']}
-HASHES = {'works.csl.json': '3bee2ee28709201070644458af8ebfe100481f4a07a0101664c263060663b45d',
- 'works.bib': '14757659d950cb0282b921d8ee33a3abe883cdc59c24c3ba5814a9ef90868e23',
- 'works.ris': '548537ce1efa244e87d018b847a2515cd6e65ad2b708fa724476d67fe4e7d928',
- 'evidence.csv': '8cd09495386b78ca4649d83a983dbf84bfabf40195b47fd637d8403088250e75'}
+ 'queues': ['yeh2018realestate', 'casanueva2020banking'],
+ 'repeats': ['Barres2025Tau'],
+ 'extra': ['yeh2018realestate'],
+ 'context': ['Barres2025Tau']}
+HASHES = {'works.csl.json': '5ae1bb1643443e7665dbc3afb08a5763700be0e3ebf24153b6474519c2e1262d',
+ 'works.bib': '513daf1d7bf8f2611533af87986ba067f98224959f777ec4249e5ca59ba4d44c',
+ 'works.ris': '217f75593c204b4c6125c954ca4f539c4af52c09078acb2bc71aae9860f59c21',
+ 'evidence.csv': '8cbb7f250f60d9df555d4fc7192145bf27dc6f5c1a008e2c641bbfd35eae943a'}
 
 
 def verify_inputs(chosen, refs, example):
     evidence = table("references/evidence.csv")
-    require(len(evidence) == len({row["path"] for row in evidence}) == 31 and
+    require(len(evidence) == len({row["path"] for row in evidence}) == 36 and
             {row["work"] for row in evidence} == set(CHECKS), "Check the evidence index")
     for row in evidence:
         if row["work"] not in chosen:
@@ -371,7 +484,13 @@ def main():
     parser.add_argument("--format", choices=("text", "ris", "bib", "json"), default="text")
     parser.add_argument("--example", choices=("property", "support"),
                         help="Limit --only queues to one example and its source")
+    parser.add_argument("--number", help="Find one exact figure in the checked summaries")
     args = parser.parse_args()
+    if args.number is not None:
+        try:
+            number = normal_number(args.number)
+        except ValueError as error:
+            parser.error(str(error))
     if args.example and args.only != "queues":
         parser.error("--example requires --only queues")
     for filename, digest in HASHES.items():
@@ -385,14 +504,31 @@ def main():
     wanted = set()
     for key in chosen:
         values[KEYS[key]] = queues(args.example) if key == "queues" else CHECKS[key]()
+        if args.number is not None and number not in numbers(values[KEYS[key]]):
+            del values[KEYS[key]]
+            continue
         wanted.add(KEYS[key])
         credits = CREDITS.get(key, [])
         if args.example:
             credits = [KEYS["yeh" if args.example == "property" else "banking"]]
+        if key == "queues" and args.number is not None and not args.example:
+            matches = [ex for ex in ("property", "support") if number in numbers(queues(ex))]
+            if len(matches) == 1:
+                values[KEYS[key]] = queues(matches[0])
+                credits = [KEYS["yeh" if matches[0] == "property" else "banking"]]
         wanted.update(credits)
+    if args.number is not None:
+        if not values:
+            parser.error("No match in the checked summaries")
+        if len(values) > 1 and args.format != "text":
+            options = ", ".join(k for k in chosen if KEYS[k] in values)
+            parser.error("Several findings match. Choose one with --only from " + options)
     selection = [r for r in refs if r["id"] in wanted]
     if args.format == "text":
         for r in selection:
+            if args.number is not None and r["id"] in values:
+                key = next(k for k in chosen if KEYS[k] == r["id"])
+                print("--only " + key)
             print(values.get(r["id"], "Credit the source separately."))
             authors = " and ".join(a["family"] + ", " + a["given"] for a in r["author"])
             print(f"{authors} ({r['issued']['date-parts'][0][0]}). {r['title']}")

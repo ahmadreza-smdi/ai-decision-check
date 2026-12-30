@@ -1,0 +1,33 @@
+TY  - DATA
+AU  - Samadi, Ahmadreza
+TI  - Does an AI agent that passes four times need the same number of checks? A replay of 1,824 simulated retail runs
+PY  - 2026
+DA  - 2026/12/30
+ET  - 1.0.0
+PB  - GitHub
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/repeats
+N1  - Review requests in four simulated trials. Each request counts once, including retries. No staff time was measured.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Which property estimates should get the next 16 human reviews?
+PY  - 2026
+DA  - 2026/12/30
+ET  - 1.0.0
+PB  - GitHub
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/property/extra-reviews
+N1  - Additional review selections after freezing the first 29 files. Adapted from I-Cheng Yeh's Real Estate Valuation data, DOI 10.24432/C5J30W.
+N1  - The first 29 selections stay fixed. A large error is at least 20% of the recorded unit price.
+ER  -
+
+TY  - DATA
+AU  - Samadi, Ahmadreza
+TI  - Which order should an AI agent show a human reviewer? Context retrieval for 1,987 proposed item changes
+PY  - 2026
+DA  - 2026/12/30
+ET  - 1.0.0
+PB  - GitHub
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/context
+N1  - Matches require the order and all requested original items. Record coverage in a simulation does not establish authorization.
+ER  -

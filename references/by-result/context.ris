@@ -1,0 +1,24 @@
+TY  - RPRT
+AU  - Barres, Victor
+AU  - Dong, Honghua
+AU  - Ray, Soham
+AU  - Si, Xujie
+AU  - Narasimhan, Karthik
+TI  - τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment
+PY  - 2025
+PB  - arXiv
+ET  - 2506.07982v1
+UR  - https://arxiv.org/abs/2506.07982v1
+N1  - Benchmark paper. The retail runs used by the two analyses come from the June 2025 archive.
+ER  -
+
+TY  - DATA
+AU  - Samadi, Ahmadreza
+TI  - Which order should an AI agent show a human reviewer? Context retrieval for 1,987 proposed item changes
+PY  - 2026
+DA  - 2026/12/30
+ET  - 1.0.0
+PB  - GitHub
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/context
+N1  - Matches require the order and all requested original items. Record coverage in a simulation does not establish authorization.
+ER  -

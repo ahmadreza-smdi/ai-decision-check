@@ -523,5 +523,68 @@
     "publisher": "Association for Computational Linguistics",
     "page": "38-45",
     "container-title": "Proceedings of the 2nd Workshop on Natural Language Processing for Conversational AI"
+  },
+  {
+    "id": "Samadi2026RepeatReview",
+    "type": "dataset",
+    "title": "Does an AI agent that passes four times need the same number of checks? A replay of 1,824 simulated retail runs",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/repeats",
+    "note": "Review requests in four simulated trials. Each request counts once, including retries. No staff time was measured.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Samadi2026ExtraReviews",
+    "type": "software",
+    "title": "Which property estimates should get the next 16 human reviews?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/property/extra-reviews",
+    "note": "The first 29 selections stay fixed. A large error is at least 20% of the recorded unit price.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Samadi2026OrderContext",
+    "type": "dataset",
+    "title": "Which order should an AI agent show a human reviewer? Context retrieval for 1,987 proposed item changes",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/context",
+    "note": "Matches require the order and all requested original items. Record coverage in a simulation does not establish authorization.",
+    "version": "1.0.0"
   }
 ]

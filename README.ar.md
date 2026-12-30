@@ -42,10 +42,13 @@
 |---|---|
 | [١٣ خطأً من ٣٧ مع ٢٩ مراجعة](references/README.ar.md#valuation) | كم خطأً في التسعير يصل إلى قائمة من ٢٩ ملفًا؟ |
 | [١٥ خطأً لكل قائمة وسبعة مشتركة](references/README.ar.md#queues) | هل تعرض القائمتان الأخطاء نفسها؟ |
+| [خطآن أو خمسة أخطاء إضافية في ١٦ ملفًا](references/README.ar.md#extra) | كيف نختار ملفات العقارات الإضافية إذا حُسم اختيار أول ٢٩ ملفًا؟ |
 | [١١١ تقديرًا من أصل ١٥٧](references/README.ar.md#sales) | هل تمثّل خمس صفقات قريبة خمسة مواقع مختلفة؟ |
 | [خطآن بين ١٢ حالة اتفاق](references/README.ar.md#match) | هل يمكن أن تتّفق أربع عمليات بحث على إعلان خاطئ؟ |
 | [٩ من ١٠ وفائزان مختلفان](references/README.ar.md#pilot) | أي نتيجة مفقودة تحسم اختيار المورّد؟ |
 | [نتيجتان من ١٠ من أصل ١٢](references/README.ar.md#upgrade) | أي أخطاء تفلت من المراجعة بعد ترقية النموذج؟ |
+| [تغطية ٢٢٩ أو ٤٩٥ مقترحًا](references/README.ar.md#context) | أيّ سجلّ طلب يحتاج إليه المراجع؟ |
+| [٧ من ٦٠ مهمة](references/README.ar.md#repeats) | هل قد يختلف عدد المراجعات رغم النجاح أربع مرات؟ |
 | [٤٠٣ محادثات أم ٦٩٦ طلبًا؟](references/README.ar.md#workload) | ما وحدة المراجعة البشرية عند تعديل طلب؟ |
 | [نجاح ١٣١ من ٢٣٦ محاولة تخلّلها ردّ خطأ](references/README.ar.md#tools) | ما الأخطاء التي تفوت من يراجع المهام الفاشلة فقط؟ |
 | [من ٥ إلى ٧ من أصل ٨](references/README.ar.md#handoff) | قرارات نهائية تستطيع قاعدة ثابتة مطابقتها |
@@ -59,7 +62,7 @@
 | [٥٩٬٨٢٦ من ٦٤٬٦٢٠](references/README.ar.md#previews) | تبادلات محاكاة غيّرت صور معاينة الصفحات |
 | [من المرتبة ١ إلى ٧٦٢ أو ٥٠٦](references/README.ar.md#digits) | ترتيب الإعلان ٣٥٧ في بحث نصي بالعربية أو بالفارسية |
 
-[١٨ عملًا وخمسة مصادر أصلية](references/README.ar.md) · [الملفات المصدرية وإصداراتها المحددة](references/evidence.csv)
+[ابحث عن المصدر برقم واحد دون اتصال (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [٢١ عملًا وخمسة مصادر أصلية](references/README.ar.md) · [الملفات المصدرية وإصداراتها المحددة](references/evidence.csv)
 
 ## ما القرار الذي تختبره في عملك؟
 
