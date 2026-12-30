@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite this study for the analysis and I-Cheng Yeh for the original data."
+title: "Do five nearby sales represent five locations?"
+type: software
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+version: 1.0.0
+date-released: 2026-12-30
+url: https://github.com/ahmadreza-smdi/ai-decision-check/tree/comparable-sales-v1.0.0/property/comparables
+references:
+  - type: data
+    authors:
+      - family-names: Yeh
+        given-names: I-Cheng
+    title: Real Estate Valuation
+    year: 2018
+    doi: 10.24432/C5J30W

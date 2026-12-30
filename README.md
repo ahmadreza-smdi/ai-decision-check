@@ -8,6 +8,8 @@
 
 **[Try the checker](#checker) · [Find a result and cite its source](#sources) · [Estimate the review queue](review-range/README.md)**
 
+**Do five comparable sales cover five locations?** In my [real estate valuation test](property/comparables/README.md) on historical UCI data, at least two of the five nearest neighbors shared coordinates in 111 of 157 cases. Before trusting an automated valuation model, [inspect the sales behind an estimate](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/comparable-sales-v1.0.0/Samadi-Comparable-Sales.html).
+
 A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
 
 <a name="checker"></a>
