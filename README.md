@@ -10,6 +10,8 @@
 
 **Do five comparable sales cover five locations?** In my [real estate valuation test](property/comparables/README.md) on historical UCI data, at least two of the five nearest neighbors shared coordinates in 111 of 157 cases. Before trusting an automated valuation model, [inspect the sales behind an estimate](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/comparable-sales-v1.0.0/Samadi-Comparable-Sales.html).
 
+**Which property valuation errors reach a reviewer?** My [human review test](property/review/README.md) held the estimates and the 29 review slots fixed. Prioritizing the distance to the fifth of five comparable sales put 13 of 37 large errors in the review queue. Prioritizing the price range put 9 there. Only 8 files overlapped. [Change the capacity offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) and see where the result flips. Historical Taiwan data, simple median estimates, 20% error threshold.
+
 A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
 
 <a name="checker"></a>
