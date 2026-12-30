@@ -6,9 +6,9 @@
 
 دکمهٔ ارجاع در صفحهٔ مخزن به ابزار اصلی و هشت روایت سفارش مربوط است. برای نتایج دیگر، عنوان همان اثر را دنبال کنید. برای خرید مجدد، هم به تحلیل و هم به داده‌های اصلی ارجاع دهید.
 
-این فهرست شامل ۲۲ اثر احمدرضا صمدی و ۵ منبع اصلی است. پیوند RIS کنار هر نتیجه فقط همان اثر و منابع مربوط به آن را می‌دهد. برای دریافت کل مجموعه یکی از سه قالب زیر را انتخاب کنید. عنوان منابع انگلیسی است.
+این فهرست شامل ۲۳ اثر احمدرضا صمدی و ۵ منبع اصلی است. پیوند RIS کنار هر نتیجه فقط همان اثر و منابع مربوط به آن را می‌دهد. برای دریافت کل مجموعه یکی از سه قالب زیر را انتخاب کنید. عنوان منابع انگلیسی است.
 
-هر ۲۳ مرجع را از قبل دارید؟ [فقط سه مرجع تازه را اضافه کنید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-23.ris). اگر با ۹ مرجع شروع کرده‌اید، اول [مراجع ۱۰ تا ۲۳ را بگیرید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris). اگر قبلاً چند اثر را جداگانه یا از سایت گرفته‌اید، پیش از افزودن، عنوان و نشانی را مقایسه کنید. بعد از وارد کردن ۲۶ مرجع، [آزمون ظرفیت را اضافه کنید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-26.ris).
+هر ۲۳ مرجع را از قبل دارید؟ [فقط سه مرجع تازه را اضافه کنید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-23.ris). اگر با ۹ مرجع شروع کرده‌اید، اول [مراجع ۱۰ تا ۲۳ را بگیرید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris). اگر قبلاً چند اثر را جداگانه یا از سایت گرفته‌اید، پیش از افزودن، عنوان و نشانی را مقایسه کنید. بعد از وارد کردن ۲۶ مرجع، [آزمون ظرفیت را اضافه کنید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-26.ris). اگر ۲۷ مرجع را وارد کرده‌اید، [پژوهش ظرفیت تیم‌ها را اضافه کنید (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-27.ris).
 
 [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.ris) · [BibTeX](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.bib) · [CSL JSON](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.csl.json) · [فایل‌های منبع و نسخه‌های دقیق](evidence.csv)
 
@@ -20,11 +20,23 @@
 
 فایل فشرده را باز کنید و فایل HTML را اجرا کنید. برای مقایسهٔ دو پژوهش ملک، ۴۵ و برای شبیه‌سازی سفارش، ۴۹۵ را بنویسید. جست‌وجو روی عددهای خلاصه‌های بررسی‌شده انجام می‌شود. برای هر نتیجه می‌توانید فایل ارجاع بگیرید. باز کردن پیوند پژوهش اینترنت می‌خواهد.
 
-[۱۷۹ یا ۱۸۲ بازبینی](#stress) · [پوشش ۲۲۹ یا ۴۹۵ پیشنهاد](#context) · [۷ مورد از ۶۰ کار](#repeats) · [۲ یا ۵ خطای دیگر با ۱۶ بازبینی](#extra)
+[۱۹۳ جا برای ۱۸۴ درخواست](#teams) · [۱۷۹ یا ۱۸۲ بازبینی](#stress) · [پوشش ۲۲۹ یا ۴۹۵ پیشنهاد](#context) · [۷ مورد از ۶۰ کار](#repeats) · [۲ یا ۵ خطای دیگر با ۱۶ بازبینی](#extra)
 
 [۱۳ خطا از ۳۷ خطا با ۲۹ بازبینی](#valuation) · [هر فهرست ۱۵ خطا، هفت خطای مشترک](#queues) · [۱۱۱ برآورد از ۱۵۷ برآورد](#sales) · [۲ تطبیق اشتباه از ۱۲ توافق](#match) · [۳۱ از ۷۲ با امتیاز کامل](#scores) · [۴۷ از ۷۲ با حد نصاب ۹۵ درصد](#fallback) · [۹ از ۱۰ با دو برندهٔ متفاوت](#pilot) · [دو امتیاز ۱۰ از ۱۲](#upgrade) · [۴۰۳ گفت‌وگو یا ۶۹۶ درخواست؟](#workload) · [قبولی ۱۳۱ مورد از ۲۳۶ اجرای دارای خطا](#tools)
 
 [از سه پیام چه می‌توان فهمید؟](#handoff) · [دو تصمیم درست از چهار تصمیم دربارهٔ آگهی](#listing) · [آیا دور سوم میان‌بُر را آشکار می‌کند؟](#retest) · [دو فایل منطبق از چهار فایل تحویلی](#delivery) · [شمارش فایل‌ها چه چیزی را نشان نمی‌دهد؟](#previews) · [کدام ارقام رتبهٔ آگهی ۳۵۷ را عوض کردند؟](#digits) · [دو امتیاز ۹ از ۱۲ چه چیزی را پنهان می‌کنند؟](#vendors) · [۳۴۵ مورد از ۴۰۰ جایگاه فهرست](#retail)
+
+<a name="teams"></a>
+
+## چرا با وجود ۹ جای اضافه در مجموع، هشت درخواست در صف ماند؟
+
+در آزمون ظرفیت بازبینی انسانی، با ۱۵ نوبت شبیه‌سازی فروشگاه برنامه‌ریزی کردم و یک نوبت را برای آزمون کنار گذاشتم. صف تعویض و تغییر نشانی برای ۷۲ درخواست ۶۴ جا داشت. در صف‌های دیگر ۱۷ جا خالی بود. در پنج آزمون از ۱۶ آزمون، یک صف کمبود داشت. با همهٔ نوبت‌ها، با صف مستقل پرداخت و حداکثر دو نوع درخواست برای هر تیم، ۱۹۷ جا لازم شد.
+
+Samadi, Ahmadreza (2026). [Human review capacity for AI agents with separate queues](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/teams) (v1.0.0).
+
+منبع اصلی را هم ذکر کنید · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [شبیه‌سازی‌های اصلی فروشگاه](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[آزمودن ظرفیت](../approvals/teams/README.fa.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/teams.ris) · [batches.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/e4e7a44b6e1400f8e55412dfccd73510924139c9/approvals/teams/batches.csv) · [plans.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/e4e7a44b6e1400f8e55412dfccd73510924139c9/approvals/teams/plans.csv) · [omissions.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/e4e7a44b6e1400f8e55412dfccd73510924139c9/approvals/teams/omissions.csv)
 
 <a name="stress"></a>
 
@@ -276,10 +288,13 @@ Samadi, Ahmadreza (2026). [Does customer spending improve repeat purchase predic
 
 ## بررسی آفلاین یک نتیجه
 
-در پوشهٔ کامل مخزن، دستورها را با پایتون ۳٫۹ یا جدیدتر اجرا کنید. اولی جدول‌های ذخیره‌شده را بررسی می‌کند. دومی فقط مرجع تحلیل خرید و داده‌های آن را خروجی می‌دهد. بستهٔ جانبی یا اینترنت لازم نیست.
+در پوشهٔ کامل مخزن، دستورها را با پایتون ۳٫۹ یا جدیدتر اجرا کنید. اولی جدول‌های ذخیره‌شده را بررسی می‌کند. عدد ۱۶ هم به نوبت‌های فروشگاه و هم به بازبینی‌های اضافهٔ ملک اشاره می‌کند. پیش از دریافت مرجع، teams یا extra را انتخاب کنید. بستهٔ جانبی یا اینترنت لازم نیست.
 
 ```sh
 python3 references/verify.py
+python3 references/verify.py --number 193
+python3 references/verify.py --number 16 --only teams --format ris
+python3 references/verify.py --number 16 --only extra --format ris
 python3 references/verify.py --number 182
 python3 references/verify.py --number 45
 python3 references/verify.py --number 45 --only extra --format ris
@@ -291,6 +306,6 @@ python3 references/verify.py --only queues --example property --format bib
 
 اگر چند نتیجه پیدا شد، خلاصه‌ها را بخوانید و پیش از خروجی گرفتن، شناسهٔ اثر را با `--only` مشخص کنید. برای ساخت دوبارهٔ ابزار آفلاین، در پوشهٔ اصلی مخزن دستور `python3 references/finder.py` را اجرا کنید.
 
-شناسه‌های قابل استفاده در دستور · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools) · [`stress`](#stress) · [`context`](#context) · [`repeats`](#repeats) · [`extra`](#extra)
+شناسه‌های قابل استفاده در دستور · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools) · [`teams`](#teams) · [`stress`](#stress) · [`context`](#context) · [`repeats`](#repeats) · [`extra`](#extra)
 
 در تهیهٔ راهنما و آزمون‌ها از هوش مصنوعی کمک گرفته شده است. آزمون‌ها جدول‌های منتشرشده را می‌خوانند. مدل‌ها دوباره اجرا نشده‌اند و بررسی مستقل انجام نشده است.

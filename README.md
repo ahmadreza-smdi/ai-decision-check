@@ -8,6 +8,8 @@
 
 **[Try the checker](#checker) · [Find a result and cite its source](#sources) · [Estimate the review queue](review-range/README.md)**
 
+**[Why can 193 review slots leave eight requests waiting?](approvals/teams/README.md)** A simulated AI agent made 184 requests to change orders. In a plan with four teams, the exchange and address queue needed 72 checks and had 64 slots. Try [human review capacity planning in a Jupyter notebook](approvals/teams/review-capacity.ipynb) or use the [offline calculator with your own counts](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/approvals/teams/Samadi-Review-Teams-1.0.zip). The example replays tool calls from τ²-bench.
+
 **Do five comparable sales cover five locations?** In my [real estate valuation test](property/comparables/README.md) on historical UCI data, at least two of the five nearest neighbors shared coordinates in 111 of 157 cases. Before trusting an automated valuation model, [inspect the sales behind an estimate](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/comparable-sales-v1.0.0/Samadi-Comparable-Sales.html).
 
 **Which property valuation errors reach a reviewer?** My [human review test](property/review/README.md) held the estimates and the 29 review slots fixed. Prioritizing the distance to the fifth of five comparable sales put 13 of 37 large errors in the review queue. Prioritizing the price range put 9 there. Only 8 files overlapped. [Change the capacity offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) and see where the result flips. Historical Taiwan data, simple median estimates, 20% error threshold. [Try the Jupyter notebook for the next 16 review slots](property/extra-reviews/README.md).
@@ -53,6 +55,7 @@ GitHub’s citation button covers the original checker. The other results have s
 | [9/10 with opposite winners](references/README.md#pilot) | Which missing supplier result can change the decision? |
 | [Two scores of 10/12](references/README.md#upgrade) | Which mistakes get past review after a model upgrade? |
 | [229 or 495 proposals covered](references/README.md#context) | Which order record should the reviewer see? |
+| [193 slots for 184 requests](references/README.md#teams) | Why would eight requests lack a slot with nine places to spare overall? |
 | [179 or 182 checks](references/README.md#stress) | Can a pilot peak of 179 justify a limit of 180? |
 | [7 of 60 tasks](references/README.md#repeats) | Can the agent pass four times and still need different numbers of checks? |
 | [403 conversations or 696 requests?](references/README.md#workload) | What counts as one human review of an AI order change? |
@@ -68,7 +71,7 @@ GitHub’s citation button covers the original checker. The other results have s
 | [59,826 of 64,620](references/README.md#previews) | Simulated swaps that changed page previews |
 | [1st to 762nd or 506th](references/README.md#digits) | Rank of listing 357 in Arabic or Persian text search |
 
-[Find a source by number offline (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [22 works and five original sources](references/README.md) · [Source files and exact versions](references/evidence.csv)
+[Find a source by number offline (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [23 works and five original sources](references/README.md) · [Source files and exact versions](references/evidence.csv)
 
 ## Which business decision are you testing?
 

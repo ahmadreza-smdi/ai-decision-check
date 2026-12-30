@@ -265,3 +265,14 @@ PB  - GitHub
 UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/stress
 N1  - Rearranging observed counts creates hypothetical peaks. It cannot measure the likelihood of an overload.
 ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Human review capacity for AI agents with separate queues
+PY  - 2026
+DA  - 2026/12/30
+ET  - 1.0.0
+PB  - GitHub
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/teams
+N1  - Fixed review teams for simulated retail batches. No staffing or waiting time estimates.
+ER  -

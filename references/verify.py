@@ -437,10 +437,64 @@ def stress():
             "to a hypothetical 182, above a limit of 180. Total requests stay at 696.")
 
 
+def teams():
+    data = table("approvals/teams/batches.csv")
+    actions = ("cancel", "exchange", "return", "address", "items", "payment")
+    counts = {r["batch"]: [int(r[k]) for k in actions] for r in data}
+    require(len(counts) == len(data) == 16 and max(map(sum, counts.values())) == 190,
+            "Check retail batches")
+    plans = table("approvals/teams/plans.csv")
+    require(len(plans) == len({p["queues"] for p in plans}) == 52, "Check team assignments")
+    layouts = []
+    for plan in plans:
+        groups = [part.split("+") for part in plan["queues"].split("|")]
+        require(sorted(t for group in groups for t in group) == sorted(actions)
+                and groups[-1] == ["payment"], "Check payment queue")
+        if max(map(len, groups)) <= 2:
+            layouts.append((plan["queues"], [[actions.index(k) for k in g] for g in groups]))
+
+    def demand(row, groups):
+        return [sum(row[j] for j in group) for group in groups]
+
+    def choice(omit):
+        fits = []
+        for label, groups in layouts:
+            calls = [demand(row, groups) for k, row in counts.items() if k != omit]
+            slots = list(map(max, zip(*calls)))
+            fits.append((sum(slots), label, slots, groups))
+        fits.sort()
+        require(fits[0][0] < fits[1][0], "Expected one best plan")
+        return fits[0]
+
+    require(len(layouts) == 26 and choice(None)[0] == 197, "Check full plan")
+    tests = table("approvals/teams/omissions.csv")
+    require([r["held_out"] for r in tests] == list(counts), "Check omitted batches")
+    shortfalls = []
+    for row in tests:
+        key = row["held_out"]
+        total, groups, slots, layout = choice(key)
+        needed = demand(counts[key], layout)
+        missing = sum(max(0, v - c) for v, c in zip(needed, slots))
+        require(total == int(row["slots_total"]) and groups == row["queues"]
+                and slots == list(map(int, row["slots"].split("|")))
+                and needed == list(map(int, row["held_out_loads"].split("|")))
+                and total >= sum(needed) == int(row["held_out_total"])
+                and missing == int(row["unserved"]), "Check omitted plan")
+        if missing:
+            shortfalls.append(missing)
+        if key == "gpt-4.1-mini-2025-04-14_3":
+            require((total, sum(needed), missing) == (193, 184, 8)
+                    and (slots[1], needed[1]) == (64, 72), "Check exchange queue")
+    require(shortfalls == [5, 1, 1, 4, 8], "Check shortages")
+    return ("Planning with 15 simulated batches left 8 of 184 requests without a review slot "
+            "despite 193 slots. One team faced 72 requests with 64 slots. A plan for all "
+            "16 batches needed 197 slots with at most two action types per team and payment separate.")
+
+
 CHECKS = {fn.__name__: fn for fn in (
     handoff, listing, retest, delivery, previews, digits, vendors, retail,
     scores, fallback, pilot, workload, tools, match, upgrade, sales, valuation, queues,
-    repeats, extra, context, stress)}
+    repeats, extra, context, stress, teams)}
 KEYS = {'handoff': 'Samadi2026DecisionCheck',
  'listing': 'Samadi2026PhotoScorecard',
  'retest': 'Samadi2026PhotoRetest',
@@ -467,7 +521,8 @@ KEYS = {'handoff': 'Samadi2026DecisionCheck',
  'repeats': 'Samadi2026RepeatReview',
  'extra': 'Samadi2026ExtraReviews',
  'context': 'Samadi2026OrderContext',
- 'stress': 'Samadi2026ReviewStress'}
+ 'stress': 'Samadi2026ReviewStress',
+ 'teams': 'Samadi2026ReviewTeams'}
 CREDITS = {'retail': ['Chen2015OnlineRetail'],
  'scores': ['DocuBench2026'],
  'fallback': ['DocuBench2026'],
@@ -479,16 +534,17 @@ CREDITS = {'retail': ['Chen2015OnlineRetail'],
  'repeats': ['Barres2025Tau'],
  'extra': ['yeh2018realestate'],
  'context': ['Barres2025Tau'],
- 'stress': ['Barres2025Tau']}
-HASHES = {'works.csl.json': '885098188061102acae3431fba69c04140389f1ef64dd5657f4583a939d4eea8',
- 'works.bib': '85276a809607637fd11de83a0ff15f9598dd14cba6c08c493567aedf40557184',
- 'works.ris': 'a7559f44548787b86469ba1fc20a790dcc39b80a892e884c583c585f8fc46231',
- 'evidence.csv': '2f0a208dfa2f1ac73e3b48540fabefc0c4177a48b0fa7c27d5c7b668d40ef6ed'}
+ 'stress': ['Barres2025Tau'],
+ 'teams': ['Barres2025Tau']}
+HASHES = {'works.csl.json': '19770be095fffdb9dc60e97daa282b741cac724c8bd0d1b0d9a4eba336e965a6',
+ 'works.bib': '83887925755e682c04fad372305270f4600c9d5620363189edcc4278ae553a8d',
+ 'works.ris': '83522839fe9341047bf4d83e1a09131d645512e9361ebe78364f68c46662cd15',
+ 'evidence.csv': '3c8f48321fb05022600edfdcdbe15bfec2d9e739a61679752641bff8772be46e'}
 
 
 def verify_inputs(chosen, refs, example):
     evidence = table("references/evidence.csv")
-    require(len(evidence) == len({row["path"] for row in evidence}) == 39 and
+    require(len(evidence) == len({row["path"] for row in evidence}) == 42 and
             {row["work"] for row in evidence} == set(CHECKS), "Check the evidence index")
     for row in evidence:
         if row["work"] not in chosen:

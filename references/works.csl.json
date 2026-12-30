@@ -607,5 +607,26 @@
     "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/stress",
     "note": "Rearranging observed counts creates hypothetical peaks. It cannot measure the likelihood of an overload.",
     "version": "1.0.0"
+  },
+  {
+    "id": "Samadi2026ReviewTeams",
+    "type": "software",
+    "title": "Human review capacity for AI agents with separate queues",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/teams",
+    "note": "Fixed review teams for simulated retail batches. No staffing or waiting time estimates.",
+    "version": "1.0.0"
   }
 ]

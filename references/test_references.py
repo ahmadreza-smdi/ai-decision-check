@@ -53,7 +53,8 @@ class Sources(unittest.TestCase):
     def test_three_additions(self):
         for key, value, source in [("context", "۴۹۵", "benchmark"), ("repeats", "٦٠", "benchmark"),
                                    ("extra", "16", "yeh")]:
-            refs = json.loads(self.command("--number", value, "--format", "json"))
+            select = ["--only", key] if value == "16" else []
+            refs = json.loads(self.command("--number", value, *select, "--format", "json"))
             self.assertEqual({r["id"] for r in refs}, {verify.KEYS[key], verify.KEYS[source]})
 
     def test_review_peak_and_request_total(self):
@@ -62,13 +63,24 @@ class Sources(unittest.TestCase):
             self.assertEqual(data, (verify.HERE / "by-result/stress.ris").read_text(encoding="utf-8"))
         self.assertIn("Several findings", self.command("--number", "696", "--format", "ris", error=True))
 
+    def test_team_slots(self):
+        for number in ("۱۹۳", "١٨٤", "197"):
+            data = self.command("--number", number, "--format", "ris")
+            self.assertEqual(data, (verify.HERE / "by-result/teams.ris").read_text(encoding="utf-8"))
+        for value in ("8", "۱۶", "16", "١٦"):
+            self.assertIn("Several findings", self.command("--number", value, "--format", "ris", error=True))
+        for key in ("teams", "extra"):
+            ris = self.command("--number", "16", "--only", key, "--format", "ris")
+            self.assertEqual(ris, (verify.HERE / "by-result" / (key + ".ris")).read_text(encoding="utf-8"))
+
     def test_import_history(self):
         read = lambda n: (verify.HERE / n).read_text(encoding="utf-8").strip().split("\n\n")
         full = read("works.ris")
-        self.assertEqual(len(full), 27)
+        self.assertEqual(len(full), 28)
         self.assertEqual(read("after-nine.ris"), full[9:23])
         self.assertEqual(read("after-23.ris"), full[23:26])
-        self.assertEqual(read("after-26.ris"), full[26:])
+        self.assertEqual(read("after-26.ris"), full[26:27])
+        self.assertEqual(read("after-27.ris"), full[27:])
 
     def test_guard_inputs(self):
         fake = verify.table("references/evidence.csv")
@@ -82,7 +94,7 @@ class Sources(unittest.TestCase):
             self.assertEqual(archive.namelist(), [finder.NAME + ".html"])
             content = archive.read(finder.NAME + ".html").decode("utf-8")
         self.assertEqual(content, finder.build())
-        self.assertEqual(content.count("<article "), 69)
+        self.assertEqual(content.count("<article "), 72)
         self.assertNotIn("<script src", content)
         self.assertNotIn("fetch(", content)
 

@@ -8,6 +8,8 @@
 
 **[جرّب الأداة](#checker) · [ابحث عن النتيجة ووثّق مصدرها](#sources) · [تقدير عدد المراجعات](review-range/README.ar.md)**
 
+**[لماذا تبقى ثمانية طلبات في الانتظار رغم وجود ١٩٣ مكانًا لمراجعة ١٨٤ طلبًا؟](approvals/teams/README.ar.md)** في محاكاة المتجر استقبل فريق الاستبدال وتغيير العنوان ٧٢ طلبًا ولم يتوفر له سوى ٦٤ مكانًا. احسب سعة المراجعة البشرية باستخدام [أرقامك محليًا](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/approvals/teams/Samadi-Review-Teams-1.0.zip) أو راجع [دفتر جوبيتر](approvals/teams/review-capacity.ipynb).
+
 **كم موقعًا تمثّل خمس صفقات مقارنة؟** في [اختبار التقييم العقاري ببيانات تاريخية من تايوان](property/comparables/README.ar.md) تكرّرت الإحداثيات بين أقرب خمس صفقات في ١١١ من أصل ١٥٧ اختبارًا. [راجع الصفقات التي بُني عليها كل تقدير دون اتصال](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/comparable-sales-v1.0.0/Samadi-Comparable-Sales.html).
 
 **أي أخطاء التقييم تصل إلى الخبير؟** في [اختبار المراجعة البشرية في تقييم العقارات](property/review/README.ar.md) على بيانات تاريخية من تايوان، اتسعت القائمة لـ٢٩ ملفًا من أصل ١٥٧. عند ترتيب الملفات حسب المسافة إلى خامس أقرب صفقة، شملت القائمة ١٣ من أصل ٣٧ خطأً بلغت نسبتها ٢٠٪ على الأقل. وعند ترتيبها حسب نطاق الأسعار شملت ٩ أخطاء. اشتركت القائمتان في ٨ ملفات فقط. [غيّر سعة المراجعة في الأداة دون اتصال.](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) [جرّب دفتر جوبيتر لاختيار الملفات الـ١٦ التالية](property/extra-reviews/README.ar.md).
@@ -48,6 +50,7 @@
 | [٩ من ١٠ وفائزان مختلفان](references/README.ar.md#pilot) | أي نتيجة مفقودة تحسم اختيار المورّد؟ |
 | [نتيجتان من ١٠ من أصل ١٢](references/README.ar.md#upgrade) | أي أخطاء تفلت من المراجعة بعد ترقية النموذج؟ |
 | [تغطية ٢٢٩ أو ٤٩٥ مقترحًا](references/README.ar.md#context) | أيّ سجلّ طلب يحتاج إليه المراجع؟ |
+| [١٩٣ مكانًا لمراجعة ١٨٤ طلبًا](references/README.ar.md#teams) | كيف بقيت ثمانية طلبات في الانتظار مع فائض إجمالي قدره تسعة أماكن؟ |
 | [١٧٩ أم ١٨٢ مراجعة](references/README.ar.md#stress) | هل تكفي سعة ١٨٠ إذا كانت أعلى قيمة مسجّلة ١٧٩؟ |
 | [٧ من ٦٠ مهمة](references/README.ar.md#repeats) | هل قد يختلف عدد المراجعات رغم النجاح أربع مرات؟ |
 | [٤٠٣ محادثات أم ٦٩٦ طلبًا؟](references/README.ar.md#workload) | ما وحدة المراجعة البشرية عند تعديل طلب؟ |
@@ -63,7 +66,7 @@
 | [٥٩٬٨٢٦ من ٦٤٬٦٢٠](references/README.ar.md#previews) | تبادلات محاكاة غيّرت صور معاينة الصفحات |
 | [من المرتبة ١ إلى ٧٦٢ أو ٥٠٦](references/README.ar.md#digits) | ترتيب الإعلان ٣٥٧ في بحث نصي بالعربية أو بالفارسية |
 
-[ابحث عن المصدر برقم واحد دون اتصال (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [٢٢ عملًا وخمسة مصادر أصلية](references/README.ar.md) · [الملفات المصدرية وإصداراتها المحددة](references/evidence.csv)
+[ابحث عن المصدر برقم واحد دون اتصال (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [٢٣ عملًا وخمسة مصادر أصلية](references/README.ar.md) · [الملفات المصدرية وإصداراتها المحددة](references/evidence.csv)
 
 ## ما القرار الذي تختبره في عملك؟
 

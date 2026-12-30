@@ -8,6 +8,8 @@
 
 **[آزمون ابزار](#checker) · [یافتن نتیجه و ارجاع به منبع آن](#sources) · [برآورد تعداد بازبینی‌ها](review-range/README.fa.md)**
 
+**[با ۱۹۳ جای بازبینی برای ۱۸۴ درخواست، چرا هشت درخواست در صف می‌ماند؟](approvals/teams/README.fa.md)** در شبیه‌سازی فروشگاه، صف تعویض کالا و تغییر نشانی برای ۷۲ درخواست فقط ۶۴ جا داشت. ظرفیت بازبینی انسانی را با [عددهای خودتان در ابزار آفلاین](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/approvals/teams/Samadi-Review-Teams-1.0.zip) یا در [دفترچهٔ ژوپیتر](approvals/teams/review-capacity.ipynb) بررسی کنید.
+
 **پنج معاملهٔ مشابه چند موقعیت مکانی را پوشش می‌دهند؟** در [آزمایش ارزش‌گذاری ملک با داده‌های تاریخی تایوان](property/comparables/README.fa.md)، در ۱۱۱ مورد از ۱۵۷ آزمون دست‌کم دو معامله مختصات یکسان داشتند. [معامله‌های پشت هر برآورد را آفلاین بررسی کنید](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/comparable-sales-v1.0.0/Samadi-Comparable-Sales.html).
 
 **کدام خطای برآورد قیمت ملک به چشم کارشناس می‌رسد؟** در [آزمایش اولویت بازبینی](property/review/README.fa.md) با داده‌های تاریخی تایوان، از ۱۵۷ پرونده فقط برای ۲۹ مورد ظرفیت داشتیم. با اولویت دادن به فاصله تا پنجمین معاملهٔ نزدیک، ۱۳ خطا از ۳۷ خطای حداقل ۲۰ درصدی به فهرست رسید. با اولویت دادن به دامنهٔ قیمت‌ها این تعداد ۹ بود. دو فهرست فقط ۸ پروندهٔ مشترک داشتند. [ظرفیت را در ابزار آفلاین تغییر بدهید.](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) [آزمون ۱۶ پروندهٔ بعدی در دفترچهٔ ژوپیتر](property/extra-reviews/README.fa.md).
@@ -48,6 +50,7 @@
 | [۹ از ۱۰ با دو برندهٔ متفاوت](references/README.fa.md#pilot) | کدام نتیجهٔ نامعلوم می‌تواند انتخاب تأمین‌کننده را تغییر دهد؟ |
 | [دو امتیاز ۱۰ از ۱۲](references/README.fa.md#upgrade) | پس از ارتقای مدل کدام خطاها از بازبینی عبور می‌کنند؟ |
 | [پوشش ۲۲۹ یا ۴۹۵ پیشنهاد](references/README.fa.md#context) | بازبین باید سابقهٔ کدام سفارش را ببیند؟ |
+| [۱۹۳ جا برای ۱۸۴ درخواست](references/README.fa.md#teams) | چرا با وجود ۹ جای اضافه در مجموع، هشت درخواست در صف ماند؟ |
 | [۱۷۹ یا ۱۸۲ بازبینی](references/README.fa.md#stress) | آیا با دیدن حداکثر ۱۷۹ درخواست می‌توان ظرفیت را ۱۸۰ در نظر گرفت؟ |
 | [۷ مورد از ۶۰ کار](references/README.fa.md#repeats) | اگر مدل هر چهار بار قبول شود، باز هم تعداد بازبینی‌ها تغییر می‌کند؟ |
 | [۴۰۳ گفت‌وگو یا ۶۹۶ درخواست؟](references/README.fa.md#workload) | برای بازبینی تغییر سفارش چه چیزی را یک مورد بشماریم؟ |
@@ -63,7 +66,7 @@
 | [۵۹٬۸۲۶ از ۶۴٬۶۲۰](references/README.fa.md#previews) | جابه‌جایی‌های شبیه‌سازی‌شده که پیش‌نمایش صفحه را تغییر دادند |
 | [از رتبهٔ ۱ به ۷۶۲ یا ۵۰۶](references/README.fa.md#digits) | رتبهٔ آگهی ۳۵۷ در جست‌وجوی متنی عربی یا فارسی |
 
-[جست‌وجوی آفلاین منبع با یک عدد (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [۲۲ اثر و پنج منبع اصلی](references/README.fa.md) · [فایل‌های منبع و نسخه‌های دقیق](references/evidence.csv)
+[جست‌وجوی آفلاین منبع با یک عدد (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [۲۳ اثر و پنج منبع اصلی](references/README.fa.md) · [فایل‌های منبع و نسخه‌های دقیق](references/evidence.csv)
 
 ## کدام تصمیم کسب‌وکار را می‌آزمایید؟
 
