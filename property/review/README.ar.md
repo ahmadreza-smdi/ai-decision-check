@@ -4,6 +4,8 @@
 
 **إذا اتسعت قائمة المراجعة لـ٢٩ ملفًا فقط، فإن ترتيبها حسب المسافة إلى خامس أقرب صفقة يضع ١٣ من أصل ٣٧ خطأً كبيرًا أمام الخبير. ويبقى ٢٤ خطأً خارج القائمة.** بهذا المعيار وحده تفوت الفريق غالبية الأخطاء الكبيرة في هذه العينة.
 
+ماذا لو تعذّر تغيير الملفات الـ٢٩ الأولى؟ [قارن طريقتين لاختيار ١٦ ملفًا إضافيًا باستخدام بايثون](../extra-reviews/README.ar.md).
+
 [تنزيل الأداة للعمل دون اتصال](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) · [الحزمة الكاملة](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review-1.0.zip) · [جميع النتائج](results.csv) · [قائمة الملفات](trace.csv)
 
 ## ما الذي يراه الخبير؟

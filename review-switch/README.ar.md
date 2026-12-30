@@ -4,6 +4,8 @@
 
 **ابدأ بالملفات التي تدخل القائمة عند تغيير قاعدة الاختيار.** لدى فريق التقييم العقاري وقت لمراجعة ٤٥ تقديرًا. تضمّ كل قائمة ١٥ خطأً كبيرًا، لكن سبعة أخطاء فقط تظهر في القائمتين معًا.
 
+ماذا لو تعذّر تغيير الملفات الـ٢٩ الأولى؟ [قارن طريقتين لاختيار ١٦ ملفًا إضافيًا باستخدام بايثون](../property/extra-reviews/README.ar.md).
+
 [تنزيل الحاسبة للعمل دون اتصال](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch.html) · [الحزمة الكاملة](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch-1.0.zip) · [جدول المقارنات الـ٤٨](examples.csv)
 
 ## ماذا يحدث إذا استخدمنا نطاق الأسعار بدل المسافة؟

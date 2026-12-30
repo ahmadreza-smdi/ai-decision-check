@@ -4,6 +4,8 @@
 
 **اول پرونده‌هایی را بررسی کنید که با عوض شدن روش وارد فهرست می‌شوند.** یک تیم ارزیابی ملک برای بازبینی ۴۵ برآورد وقت دارد. دو روش هر کدام ۱۵ خطای بزرگ را به کارشناس می‌رسانند، اما فقط ۷ خطا مشترک است.
 
+اگر انتخاب ۲۹ پروندهٔ اول قطعی باشد، تکلیف ۱۶ جای بعدی چیست؟ [دو روش را با پایتون مقایسه کنید](../property/extra-reviews/README.fa.md).
+
 [دانلود ابزار آفلاین](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch.html) · [بستهٔ کامل](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch-1.0.zip) · [جدول ۴۸ حالت](examples.csv)
 
 ## اگر به‌جای فاصله، دامنهٔ قیمت را ملاک قرار بدهیم چه می‌شود؟

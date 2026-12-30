@@ -4,6 +4,8 @@
 
 **اگر فقط برای بازبینی ۲۹ پرونده فرصت داشتیم، با اولویت دادن به فاصله تا پنجمین معاملهٔ نزدیک، ۱۳ خطا از ۳۷ خطای بزرگ به کارشناس می‌رسید. ۲۴ خطای دیگر بیرون فهرست می‌ماند.** پس در این نمونه حتی با این روش هم بیشتر خطاهای بزرگ از چشم تیم دور می‌ماند.
 
+اگر انتخاب ۲۹ پروندهٔ اول قطعی باشد، تکلیف ۱۶ جای بعدی چیست؟ [دو روش را با پایتون مقایسه کنید](../extra-reviews/README.fa.md).
+
 [دانلود ابزار آفلاین](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) · [بستهٔ کامل](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review-1.0.zip) · [همهٔ نتایج](results.csv) · [فهرست پرونده‌ها](trace.csv)
 
 ## کارشناس کدام پرونده‌ها را می‌بیند؟

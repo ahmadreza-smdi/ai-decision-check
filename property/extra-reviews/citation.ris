@@ -1,0 +1,10 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Which property estimates should get the next 16 human reviews?
+PY  - 2026
+DA  - 2026/12/30
+ET  - 1.0.0
+PB  - GitHub
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/property/extra-reviews
+N1  - Additional review selections after freezing the first 29 files. Adapted from I-Cheng Yeh's Real Estate Valuation data, DOI 10.24432/C5J30W.
+ER  -

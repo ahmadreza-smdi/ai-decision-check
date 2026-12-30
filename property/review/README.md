@@ -4,6 +4,8 @@
 
 **Given 29 reviews, ranking by distance to the fifth nearest sale put 13 of 37 large errors in front of a person. The other 24 would have passed through unchecked.** If the aim is to catch most large errors, the distance rule on its own falls short here.
 
+What if the first 29 choices cannot change? [Compare two ways to fill 16 more review slots in Python](../extra-reviews/README.md).
+
 [Download the offline reader](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) · [All files](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review-1.0.zip) · [Full results](results.csv) · [Case list](trace.csv)
 
 ## What would the team actually see?

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite this study for the analysis and I-Cheng Yeh for the original data."
+title: "Which property estimates should get the next 16 human reviews?"
+type: software
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+version: 1.0.0
+date-released: 2026-12-30
+url: https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/property/extra-reviews
+references:
+  - type: data
+    authors:
+      - family-names: Yeh
+        given-names: I-Cheng
+    title: Real Estate Valuation
+    year: 2018
+    doi: 10.24432/C5J30W

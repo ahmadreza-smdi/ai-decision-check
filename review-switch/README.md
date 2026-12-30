@@ -4,6 +4,8 @@
 
 **Check the files that change hands.** A property team has time to review 45 estimates. Two rules each put 15 large errors in front of the reviewer. Only seven of those errors appear on both lists.
 
+What if the first 29 choices cannot change? [Compare two ways to fill 16 more review slots in Python](../property/extra-reviews/README.md).
+
 [Download the offline calculator](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch.html) · [Full study ZIP](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch-1.0.zip) · [All 48 comparisons](examples.csv)
 
 ## Would you switch from distance to price range?
