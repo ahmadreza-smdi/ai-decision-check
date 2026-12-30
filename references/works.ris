@@ -254,3 +254,14 @@ PB  - GitHub
 UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/context
 N1  - Matches require the order and all requested original items. Record coverage in a simulation does not establish authorization.
 ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - How many human reviews can an AI pilot miss? A stress test with four repeated retail trials
+PY  - 2026
+DA  - 2026/12/30
+ET  - 1.0.0
+PB  - GitHub
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/stress
+N1  - Rearranging observed counts creates hypothetical peaks. It cannot measure the likelihood of an overload.
+ER  -

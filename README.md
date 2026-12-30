@@ -53,6 +53,7 @@ GitHub’s citation button covers the original checker. The other results have s
 | [9/10 with opposite winners](references/README.md#pilot) | Which missing supplier result can change the decision? |
 | [Two scores of 10/12](references/README.md#upgrade) | Which mistakes get past review after a model upgrade? |
 | [229 or 495 proposals covered](references/README.md#context) | Which order record should the reviewer see? |
+| [179 or 182 checks](references/README.md#stress) | Can a pilot peak of 179 justify a limit of 180? |
 | [7 of 60 tasks](references/README.md#repeats) | Can the agent pass four times and still need different numbers of checks? |
 | [403 conversations or 696 requests?](references/README.md#workload) | What counts as one human review of an AI order change? |
 | [131 of 236 still passed](references/README.md#tools) | Which tool errors would a failed-task audit miss? |
@@ -67,7 +68,7 @@ GitHub’s citation button covers the original checker. The other results have s
 | [59,826 of 64,620](references/README.md#previews) | Simulated swaps that changed page previews |
 | [1st to 762nd or 506th](references/README.md#digits) | Rank of listing 357 in Arabic or Persian text search |
 
-[Find a source by number offline (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [21 works and five original sources](references/README.md) · [Source files and exact versions](references/evidence.csv)
+[Find a source by number offline (ZIP)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/Samadi-Source-Finder.zip) · [22 works and five original sources](references/README.md) · [Source files and exact versions](references/evidence.csv)
 
 ## Which business decision are you testing?
 
@@ -88,6 +89,8 @@ Two extra checks give you 28 ways to choose from eight agreements. Only seven pa
 **Does spending predict a repeat purchase?** In [this RFM analysis of UCI Online Retail](retail/README.md), a model picked 345 cases with a later purchase in 400 places. Sorting by purchase days and recency picked 343 or 344. Compare three list sizes before buying a model.
 
 **[How much human review does an AI agent create?](approvals/README.md)** In a replay of the τ²-bench retail simulation, 403 conversations contained 696 requests to change an order. A report showing only successful runs would omit 197 requests. [Estimate human review time offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/approval-workload-v1.0.0/Samadi-Approval-Workload.html).
+
+**[Can a pilot peak of 179 justify a limit of 180?](approvals/stress/README.md)** GPT-4.1 made 696 order change requests across four trials of 114 simulated tasks. Trial 2 had 179 requests. Swap just the second and fourth counts for task T096 and it has 182. The total stays at 696. This is a hypothetical peak. Its probability is unknown.
 
 **[Can an AI agent pass four times and still need different amounts of human review?](approvals/repeats/README.md)** In a retail simulation, GPT-4.1 passed 60 tasks four times each. The number of requests varied on 7 of them. A separate Claude 3.7 Sonnet example shows how an unchanged total can hide a shortfall.
 

@@ -6,9 +6,9 @@
 
 زر الاستشهاد في صفحة المستودع يخص أداة التحقق الأصلية ذات السجلات الثمانية. للنتائج الأخرى اتبع عنوان العمل المناسب أدناه. عند الاستشهاد بتحليل تكرار الشراء اذكر التحليل والبيانات الأصلية معًا.
 
-يضمّ الفهرس ٢١ عملًا لأحمدرضا صمدي و٥ مصادر أصلية. استخدم رابط RIS بجوار النتيجة للحصول على العمل ومصادره فقط. للمجموعة الكاملة اختر إحدى الصيغ الثلاث أدناه. عناوين المراجع بالإنجليزية.
+يضمّ الفهرس ٢٢ عملًا لأحمدرضا صمدي و٥ مصادر أصلية. استخدم رابط RIS بجوار النتيجة للحصول على العمل ومصادره فقط. للمجموعة الكاملة اختر إحدى الصيغ الثلاث أدناه. عناوين المراجع بالإنجليزية.
 
-هل لديك المراجع الـ٢٣ كلها؟ [أضف المراجع الثلاثة فقط (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-23.ris). إذا بدأت بتسعة، [استورد المراجع من ١٠ إلى ٢٣ (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris) أولًا. إذا أخذت بعض الأعمال منفردة أو من الموقع، فقارن العناوين والروابط قبل الإضافة.
+هل لديك المراجع الـ٢٣ كلها؟ [أضف المراجع الثلاثة فقط (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-23.ris). إذا بدأت بتسعة، [استورد المراجع من ١٠ إلى ٢٣ (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-nine.ris) أولًا. إذا أخذت بعض الأعمال منفردة أو من الموقع، فقارن العناوين والروابط قبل الإضافة. بعد استيراد ٢٦ مرجعًا [أضف اختبار السعة (RIS)](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/after-26.ris).
 
 [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.ris) · [BibTeX](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.bib) · [CSL JSON](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/works.csl.json) · [الملفات المصدرية وإصداراتها المحددة](evidence.csv)
 
@@ -20,11 +20,23 @@
 
 فك الضغط وافتح ملف HTML. اكتب ٤٥ لمقارنة دراستي العقارات أو ٤٩٥ لمحاكاة الطلبات. يقتصر البحث على أرقام الملخصات التي جرى التحقق منها. يمكنك تنزيل ملف الاستشهاد لكل نتيجة. تحتاج إلى الاتصال بالإنترنت لفتح رابط الدراسة.
 
-[تغطية ٢٢٩ أو ٤٩٥ مقترحًا](#context) · [٧ من ٦٠ مهمة](#repeats) · [خطآن أو خمسة أخطاء إضافية في ١٦ ملفًا](#extra)
+[١٧٩ أم ١٨٢ مراجعة](#stress) · [تغطية ٢٢٩ أو ٤٩٥ مقترحًا](#context) · [٧ من ٦٠ مهمة](#repeats) · [خطآن أو خمسة أخطاء إضافية في ١٦ ملفًا](#extra)
 
 [١٣ خطأً من ٣٧ مع ٢٩ مراجعة](#valuation) · [١٥ خطأً لكل قائمة وسبعة مشتركة](#queues) · [١١١ تقديرًا من أصل ١٥٧](#sales) · [خطآن بين ١٢ حالة اتفاق](#match) · [٣١ من ٧٢ بالدرجة الكاملة](#scores) · [٤٧ من ٧٢ عند حدّ ٩٥٪](#fallback) · [٩ من ١٠ وفائزان مختلفان](#pilot) · [نتيجتان من ١٠ من أصل ١٢](#upgrade) · [٤٠٣ محادثات أم ٦٩٦ طلبًا؟](#workload) · [نجاح ١٣١ من ٢٣٦ محاولة تخلّلها ردّ خطأ](#tools)
 
 [ماذا تخبرك ثلاث رسائل؟](#handoff) · [قراران صحيحان من أربعة بشأن الإعلانات](#listing) · [هل تكشف الجولة الثالثة الاختصار؟](#retest) · [ملفان مطابقان من أصل أربعة](#delivery) · [ماذا يفوتنا عندما نعدّ الملفات؟](#previews) · [أي أرقام غيّرت ترتيب الإعلان ٣٥٧؟](#digits) · [ماذا تخفي نتيجتان من تسع إجابات صحيحة من اثنتي عشرة؟](#vendors) · [٣٤٥ من أصل ٤٠٠ موضع في القوائم](#retail)
+
+<a name="stress"></a>
+
+## هل تكفي سعة ١٨٠ إذا كانت أعلى قيمة مسجّلة ١٧٩؟
+
+في محاكاة المتجر سجّل GPT-4.1 ما مجموعه ٦٩٦ طلب تعديل عبر أربع تجارب شملت ١١٤ مهمة. سجّلت التجربة الثانية ١٧٩ طلبًا. إذا بدّلنا عددي التجربتين الثانية والرابعة للمهمة T096 فقط، يصل العدد في الثانية إلى ١٨٢. يبقى المجموع ٦٩٦. هذا سيناريو افتراضي واحتمال حدوثه مجهول.
+
+Samadi, Ahmadreza (2026). [How many human reviews can an AI pilot miss? A stress test with four repeated retail trials](https://github.com/ahmadreza-smdi/ai-decision-check/tree/main/approvals/stress) (v1.0.0).
+
+اذكر المصدر الأصلي أيضًا · [Barres et al. (2025)](https://arxiv.org/abs/2506.07982v1) · [محاكاة المتجر الأصلية](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/results/final)
+
+[جرّب الحاسبة](../approvals/stress/README.ar.md) · [RIS](https://raw.githubusercontent.com/ahmadreza-smdi/ai-decision-check/main/references/by-result/stress.ris) · [groups.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/9d852dfb3e6b1787bb430f4947d77924a8a29fb0/approvals/stress/groups.csv) · [peaks.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/9d852dfb3e6b1787bb430f4947d77924a8a29fb0/approvals/stress/peaks.csv) · [limits.csv](https://github.com/ahmadreza-smdi/ai-decision-check/blob/9d852dfb3e6b1787bb430f4947d77924a8a29fb0/approvals/stress/limits.csv)
 
 <a name="context"></a>
 
@@ -268,6 +280,7 @@ Samadi, Ahmadreza (2026). [Does customer spending improve repeat purchase predic
 
 ```sh
 python3 references/verify.py
+python3 references/verify.py --number 182
 python3 references/verify.py --number 45
 python3 references/verify.py --number 45 --only extra --format ris
 python3 references/verify.py --only retail --format ris
@@ -278,6 +291,6 @@ python3 references/verify.py --only queues --example property --format bib
 
 إذا ظهر أكثر من عمل فاقرأ الملخصات وحدّد العمل باستخدام `--only` قبل التصدير. لإعادة إنشاء أداة البحث شغّل `python3 references/finder.py` من مجلد المستودع الرئيسي.
 
-معرّفات الأعمال للأمر · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools) · [`context`](#context) · [`repeats`](#repeats) · [`extra`](#extra)
+معرّفات الأعمال للأمر · [`handoff`](#handoff) · [`listing`](#listing) · [`retest`](#retest) · [`delivery`](#delivery) · [`previews`](#previews) · [`digits`](#digits) · [`vendors`](#vendors) · [`retail`](#retail) · [`valuation`](#valuation) · [`queues`](#queues) · [`sales`](#sales) · [`match`](#match) · [`scores`](#scores) · [`fallback`](#fallback) · [`pilot`](#pilot) · [`upgrade`](#upgrade) · [`workload`](#workload) · [`tools`](#tools) · [`stress`](#stress) · [`context`](#context) · [`repeats`](#repeats) · [`extra`](#extra)
 
 استُخدم الذكاء الاصطناعي للمساعدة في إعداد الدليل والفحوص. تقرأ الفحوص الجداول المنشورة. لم تُشغّل النماذج من جديد ولم تجر مراجعة مستقلة.

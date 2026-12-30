@@ -56,12 +56,19 @@ class Sources(unittest.TestCase):
             refs = json.loads(self.command("--number", value, "--format", "json"))
             self.assertEqual({r["id"] for r in refs}, {verify.KEYS[key], verify.KEYS[source]})
 
+    def test_review_peak_and_request_total(self):
+        for number in ("۱۸۲", "١٨٠", "179"):
+            data = self.command("--number", number, "--format", "ris")
+            self.assertEqual(data, (verify.HERE / "by-result/stress.ris").read_text(encoding="utf-8"))
+        self.assertIn("Several findings", self.command("--number", "696", "--format", "ris", error=True))
+
     def test_import_history(self):
         read = lambda n: (verify.HERE / n).read_text(encoding="utf-8").strip().split("\n\n")
         full = read("works.ris")
-        self.assertEqual(len(full), 26)
+        self.assertEqual(len(full), 27)
         self.assertEqual(read("after-nine.ris"), full[9:23])
-        self.assertEqual(read("after-23.ris"), full[23:])
+        self.assertEqual(read("after-23.ris"), full[23:26])
+        self.assertEqual(read("after-26.ris"), full[26:])
 
     def test_guard_inputs(self):
         fake = verify.table("references/evidence.csv")
@@ -75,7 +82,7 @@ class Sources(unittest.TestCase):
             self.assertEqual(archive.namelist(), [finder.NAME + ".html"])
             content = archive.read(finder.NAME + ".html").decode("utf-8")
         self.assertEqual(content, finder.build())
-        self.assertEqual(content.count("<article "), 66)
+        self.assertEqual(content.count("<article "), 69)
         self.assertNotIn("<script src", content)
         self.assertNotIn("fetch(", content)
 

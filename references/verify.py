@@ -413,10 +413,34 @@ def numbers(finding):
 
 
 
+def stress():
+    data = table("approvals/stress/groups.csv")
+    trials = [r for r in data if r["agent"] == "gpt-4.1-2025-04-14"]
+    counts = {r["case"]: [int(r["requests_" + str(n)]) for n in range(1, 5)] for r in trials}
+    require(len(counts) == len(trials) == 114 and counts["T096"] == [2, 0, 2, 3], "Check T096")
+    before = list(map(sum, zip(*counts.values())))
+    one_swap = max(before[t] + max(max(v) - v[t] for v in counts.values()) for t in range(4))
+    counts["T096"][1], counts["T096"][3] = counts["T096"][3], counts["T096"][1]
+    after = list(map(sum, zip(*counts.values())))
+    require(before == [171, 179, 175, 171] and after == [171, 182, 175, 168] and
+            sum(before) == sum(after) == 696 and max(after) == one_swap == 182, "Check trial peaks")
+
+    def primary(path):
+        return [r for r in table("approvals/stress/" + path)
+                if r["agent"] == "gpt-4.1-2025-04-14" and r["subset"] == "all"]
+
+    event, = [r for r in primary("peaks.csv") if r["allowed"] == "1"]
+    limit, = [r for r in primary("limits.csv") if r["capacity"] == "180"]
+    require(event["swaps"] == "T096:4>2" and limit["min_tasks"] == "1" and
+            event["peak"] == limit["scenario_peak"] == "182", "Check scenario and budget")
+    return ("Across 114 simulated GPT-4.1 tasks, one task swap raises the peak from 179 "
+            "to a hypothetical 182, above a limit of 180. Total requests stay at 696.")
+
+
 CHECKS = {fn.__name__: fn for fn in (
     handoff, listing, retest, delivery, previews, digits, vendors, retail,
     scores, fallback, pilot, workload, tools, match, upgrade, sales, valuation, queues,
-    repeats, extra, context)}
+    repeats, extra, context, stress)}
 KEYS = {'handoff': 'Samadi2026DecisionCheck',
  'listing': 'Samadi2026PhotoScorecard',
  'retest': 'Samadi2026PhotoRetest',
@@ -442,7 +466,8 @@ KEYS = {'handoff': 'Samadi2026DecisionCheck',
  'banking': 'casanueva2020banking',
  'repeats': 'Samadi2026RepeatReview',
  'extra': 'Samadi2026ExtraReviews',
- 'context': 'Samadi2026OrderContext'}
+ 'context': 'Samadi2026OrderContext',
+ 'stress': 'Samadi2026ReviewStress'}
 CREDITS = {'retail': ['Chen2015OnlineRetail'],
  'scores': ['DocuBench2026'],
  'fallback': ['DocuBench2026'],
@@ -453,16 +478,17 @@ CREDITS = {'retail': ['Chen2015OnlineRetail'],
  'queues': ['yeh2018realestate', 'casanueva2020banking'],
  'repeats': ['Barres2025Tau'],
  'extra': ['yeh2018realestate'],
- 'context': ['Barres2025Tau']}
-HASHES = {'works.csl.json': '5ae1bb1643443e7665dbc3afb08a5763700be0e3ebf24153b6474519c2e1262d',
- 'works.bib': '513daf1d7bf8f2611533af87986ba067f98224959f777ec4249e5ca59ba4d44c',
- 'works.ris': '217f75593c204b4c6125c954ca4f539c4af52c09078acb2bc71aae9860f59c21',
- 'evidence.csv': '8cbb7f250f60d9df555d4fc7192145bf27dc6f5c1a008e2c641bbfd35eae943a'}
+ 'context': ['Barres2025Tau'],
+ 'stress': ['Barres2025Tau']}
+HASHES = {'works.csl.json': '885098188061102acae3431fba69c04140389f1ef64dd5657f4583a939d4eea8',
+ 'works.bib': '85276a809607637fd11de83a0ff15f9598dd14cba6c08c493567aedf40557184',
+ 'works.ris': 'a7559f44548787b86469ba1fc20a790dcc39b80a892e884c583c585f8fc46231',
+ 'evidence.csv': '2f0a208dfa2f1ac73e3b48540fabefc0c4177a48b0fa7c27d5c7b668d40ef6ed'}
 
 
 def verify_inputs(chosen, refs, example):
     evidence = table("references/evidence.csv")
-    require(len(evidence) == len({row["path"] for row in evidence}) == 36 and
+    require(len(evidence) == len({row["path"] for row in evidence}) == 39 and
             {row["work"] for row in evidence} == set(CHECKS), "Check the evidence index")
     for row in evidence:
         if row["work"] not in chosen:
