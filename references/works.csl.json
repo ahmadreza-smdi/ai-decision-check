@@ -188,5 +188,340 @@
     "DOI": "10.24432/C5BW33",
     "URL": "https://doi.org/10.24432/C5BW33",
     "note": "Original dataset used by the repeat purchase analysis."
+  },
+  {
+    "id": "SamadiDocumentScores2026",
+    "type": "software",
+    "title": "Document AI accuracy vs full credit on 72 files",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/document-scores-v1.0.0",
+    "note": "A mean document score and the number receiving full credit use different units. DocuBench v0.2.0.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "SamadiDocumentFallback2026",
+    "type": "software",
+    "title": "When a document AI fallback misses an extraction error",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/document-fallback-v1.0.0",
+    "note": "A replay of a failure-only fallback on 72 files. The minimum score is 95%.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "samadi2026pilotevidence",
+    "type": "software",
+    "title": "Which missing AI pilot result should I ask for first?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/pilot-evidence-v1.0.0",
+    "note": "Ten fictional shipping checks. A failed mandatory check disqualifies a supplier.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Samadi2026ApprovalWorkload",
+    "type": "dataset",
+    "title": "How many human reviews would an AI order workflow need? A replay of 1,824 simulated retail runs",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/approval-workload-v1.0.0",
+    "note": "Simulated requests and conversations are different review units. No human review times were measured.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Samadi2026ToolErrors",
+    "type": "dataset",
+    "title": "When AI agents pass with tool errors in simulated retail orders",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/tool-errors-v1.0.0",
+    "note": "Counts error replies to order changes in archived simulations. A reply is not necessarily a model mistake.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "samadi2026listingagreement",
+    "type": "software",
+    "title": "When four AI searches agree on the wrong property listing",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/listing-agreement-v1.0.0",
+    "note": "Four text searches per fictional listing. English results before any batch check. One model.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "Samadi2026ReviewOverlap",
+    "type": "software",
+    "title": "Can a higher AI score let more errors past human review?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/review-overlap-v1.0.0/vendors/upgrade",
+    "note": "Two constructed upgrades. Only disagreements with the fixed first system go to review.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "samadi2026comparables",
+    "type": "software",
+    "title": "Do five nearby sales represent five locations?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/comparable-sales-v1.0.0/property/comparables",
+    "note": "Repeated coordinates in historical sales do not identify duplicate transactions.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "samadi2026valuationreview",
+    "type": "software",
+    "title": "Which automated property valuations should a person check first?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/valuation-review-v1.0.0/property/review",
+    "note": "Twenty percent review capacity per period, rounded down. A large error is at least 20% of observed unit price.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "samadi2026reviewswitch",
+    "type": "software",
+    "title": "Can you compare two review queues when only one has labels?",
+    "author": [
+      {
+        "family": "Samadi",
+        "given": "Ahmadreza"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/ahmadreza-smdi/ai-decision-check/tree/review-switch-v1.0.0/review-switch",
+    "note": "The property example uses 30% capacity per period. The support example uses a fixed word classifier. Missing outcomes were simulated.",
+    "version": "1.0.0"
+  },
+  {
+    "id": "DocuBench2026",
+    "type": "dataset",
+    "title": "DocuBench",
+    "author": [
+      {
+        "family": "Merhav",
+        "given": "Uri"
+      },
+      {
+        "family": "Dean",
+        "given": "Nitai"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/DocuPipe/DocuBench/tree/62566c81e84089f23bf93b6ba4cccc2ec32d2259",
+    "note": "Source benchmark for both document comparisons. Original results in results/summary.csv.",
+    "version": "0.2.0"
+  },
+  {
+    "id": "Barres2025Tau",
+    "type": "article",
+    "title": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment",
+    "author": [
+      {
+        "family": "Barres",
+        "given": "Victor"
+      },
+      {
+        "family": "Dong",
+        "given": "Honghua"
+      },
+      {
+        "family": "Ray",
+        "given": "Soham"
+      },
+      {
+        "family": "Si",
+        "given": "Xujie"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2506.07982v1",
+    "note": "Benchmark paper. The retail runs used by the two analyses come from the June 2025 archive.",
+    "publisher": "arXiv",
+    "version": "2506.07982v1"
+  },
+  {
+    "id": "yeh2018realestate",
+    "type": "dataset",
+    "title": "Real Estate Valuation",
+    "author": [
+      {
+        "family": "Yeh",
+        "given": "I-Cheng"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.24432/C5J30W",
+    "note": "Historical real estate data used in the property comparisons.",
+    "DOI": "10.24432/C5J30W",
+    "publisher": "UCI Machine Learning Repository"
+  },
+  {
+    "id": "casanueva2020banking",
+    "type": "paper-conference",
+    "title": "Efficient Intent Detection with Dual Sentence Encoders",
+    "author": [
+      {
+        "family": "Casanueva",
+        "given": "Iñigo"
+      },
+      {
+        "family": "Temčinas",
+        "given": "Tadas"
+      },
+      {
+        "family": "Gerz",
+        "given": "Daniela"
+      },
+      {
+        "family": "Henderson",
+        "given": "Matthew"
+      },
+      {
+        "family": "Vulić",
+        "given": "Ivan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "URL": "https://aclanthology.org/2020.nlp4convai-1.5/",
+    "note": "Original paper for the BANKING77 support data.",
+    "DOI": "10.18653/v1/2020.nlp4convai-1.5",
+    "publisher": "Association for Computational Linguistics",
+    "page": "38-45",
+    "container-title": "Proceedings of the 2nd Workshop on Natural Language Processing for Conversational AI"
   }
 ]

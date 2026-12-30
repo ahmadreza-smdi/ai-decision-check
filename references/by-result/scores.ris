@@ -1,0 +1,18 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Document AI accuracy vs full credit on 72 files
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/document-scores-v1.0.0
+N1  - A mean document score and the number receiving full credit use different units. DocuBench v0.2.0.
+ER  -
+
+TY  - DATA
+AU  - Merhav, Uri
+AU  - Dean, Nitai
+TI  - DocuBench
+PY  - 2026
+ET  - 0.2.0
+UR  - https://github.com/DocuPipe/DocuBench/tree/62566c81e84089f23bf93b6ba4cccc2ec32d2259
+N1  - Source benchmark for both document comparisons. Original results in results/summary.csv.
+ER  -

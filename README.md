@@ -12,7 +12,7 @@
 
 **Which property valuation errors reach a reviewer?** My [human review test](property/review/README.md) held the estimates and the 29 review slots fixed. Prioritizing the distance to the fifth of five comparable sales put 13 of 37 large errors in the review queue. Prioritizing the price range put 9 there. Only 8 files overlapped. [Change the capacity offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/valuation-review-v1.0.0/Samadi-Valuation-Review.html) and see where the result flips. Historical Taiwan data, simple median estimates, 20% error threshold.
 
-**What if only the current queue has labels?** In my [model evaluation example with selective labels](review-switch/README.md), two 45-file review queues each contain 15 large errors. Only seven are the same errors. [Compare your lists offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch.html) with case counts, confirmed errors and missing labels for four groups. The underlying decisions must stay fixed.
+**What if only the current queue has labels?** In my [model evaluation example with selective labels](review-switch/README.md), two 45-file review queues each contain 15 large errors. Only seven are the same errors. [Compare your lists offline](https://github.com/ahmadreza-smdi/ai-decision-check/releases/download/review-switch-v1.0.0/Samadi-Review-Switch.html) with case counts, confirmed errors and missing labels for four groups. The underlying decisions must stay fixed. · [Try the three cases online](https://a-samadi.com/tools/compare-review-queues/)
 
 A print shop is waiting for a cover colour. In one history the coordinator approved blue. In the other the coordinator changed the order to red. The assistant sees the same last three messages in both. Even a perfect memory of those three messages cannot tell the orders apart.
 
@@ -45,10 +45,18 @@ GitHub’s citation button covers the original checker. The other results have s
 
 | Find the evidence | What was counted? |
 |---|---|
+| [13 of 37 errors with 29 reviews](references/README.md#valuation) | How many pricing errors reach a list of 29? |
+| [15 errors each, seven in common](references/README.md#queues) | Are the same errors on both review lists? |
+| [111 of 157 estimates](references/README.md#sales) | Do five nearby sales represent five distinct locations? |
+| [2 wrong among 12 agreements](references/README.md#match) | Can four searches agree on the wrong listing? |
+| [9/10 with opposite winners](references/README.md#pilot) | Which missing supplier result can change the decision? |
+| [Two scores of 10/12](references/README.md#upgrade) | Which mistakes get past review after a model upgrade? |
+| [403 conversations or 696 requests?](references/README.md#workload) | What counts as one human review of an AI order change? |
+| [131 of 236 still passed](references/README.md#tools) | Which tool errors would a failed-task audit miss? |
 | [5/8 becomes 7/8](references/README.md#handoff) | Final decisions a fixed rule could match |
 | [9/12 twice](references/README.md#vendors) | Decisions in two fictional supplier trials |
-| [31 out of 72](document-scores/README.md) | Documents with full credit at 97.02% mean accuracy |
-| [47 of 72](document-fallback/README.md) | Passing files with a backup triggered by reported failures |
+| [31 out of 72](document-scores/README.md) | Documents with full credit at 97.02% mean accuracy · [Study and source](references/README.md#scores) |
+| [47 of 72](document-fallback/README.md) | Passing files with a backup triggered by reported failures · [Study and source](references/README.md#fallback) |
 | [345 of 400](references/README.md#retail) | Model selections followed by another purchase |
 | [2/4 decisions](references/README.md#listing) | Photo decisions using one number |
 | [2/4 files](references/README.md#delivery) | Delivered files matching an approved list |
@@ -56,7 +64,7 @@ GitHub’s citation button covers the original checker. The other results have s
 | [59,826 of 64,620](references/README.md#previews) | Simulated swaps that changed page previews |
 | [1st to 762nd or 506th](references/README.md#digits) | Rank of listing 357 in Arabic or Persian text search |
 
-[Eight earlier works and the retail dataset](references/README.md) · [Source files and exact revisions](references/evidence.csv)
+[18 works and five original sources](references/README.md) · [Source files and exact versions](references/evidence.csv)
 
 ## Which business decision are you testing?
 

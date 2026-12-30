@@ -1,0 +1,22 @@
+TY  - DATA
+AU  - Samadi, Ahmadreza
+TI  - How many human reviews would an AI order workflow need? A replay of 1,824 simulated retail runs
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/approval-workload-v1.0.0
+N1  - Simulated requests and conversations are different review units. No human review times were measured.
+ER  -
+
+TY  - RPRT
+AU  - Barres, Victor
+AU  - Dong, Honghua
+AU  - Ray, Soham
+AU  - Si, Xujie
+AU  - Narasimhan, Karthik
+TI  - τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment
+PY  - 2025
+PB  - arXiv
+ET  - 2506.07982v1
+UR  - https://arxiv.org/abs/2506.07982v1
+N1  - Benchmark paper. The retail runs used by the two analyses come from the June 2025 archive.
+ER  -

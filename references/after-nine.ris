@@ -1,0 +1,140 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Document AI accuracy vs full credit on 72 files
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/document-scores-v1.0.0
+N1  - A mean document score and the number receiving full credit use different units. DocuBench v0.2.0.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - When a document AI fallback misses an extraction error
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/document-fallback-v1.0.0
+N1  - A replay of a failure-only fallback on 72 files. The minimum score is 95%.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Which missing AI pilot result should I ask for first?
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/pilot-evidence-v1.0.0
+N1  - Ten fictional shipping checks. A failed mandatory check disqualifies a supplier.
+ER  -
+
+TY  - DATA
+AU  - Samadi, Ahmadreza
+TI  - How many human reviews would an AI order workflow need? A replay of 1,824 simulated retail runs
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/approval-workload-v1.0.0
+N1  - Simulated requests and conversations are different review units. No human review times were measured.
+ER  -
+
+TY  - DATA
+AU  - Samadi, Ahmadreza
+TI  - When AI agents pass with tool errors in simulated retail orders
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/tool-errors-v1.0.0
+N1  - Counts error replies to order changes in archived simulations. A reply is not necessarily a model mistake.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - When four AI searches agree on the wrong property listing
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/listing-agreement-v1.0.0
+N1  - Four text searches per fictional listing. English results before any batch check. One model.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Can a higher AI score let more errors past human review?
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/review-overlap-v1.0.0/vendors/upgrade
+N1  - Two constructed upgrades. Only disagreements with the fixed first system go to review.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Do five nearby sales represent five locations?
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/comparable-sales-v1.0.0/property/comparables
+N1  - Repeated coordinates in historical sales do not identify duplicate transactions.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Which automated property valuations should a person check first?
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/valuation-review-v1.0.0/property/review
+N1  - Twenty percent review capacity per period, rounded down. A large error is at least 20% of observed unit price.
+ER  -
+
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Can you compare two review queues when only one has labels?
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/review-switch-v1.0.0/review-switch
+N1  - The property example uses 30% capacity per period. The support example uses a fixed word classifier. Missing outcomes were simulated.
+ER  -
+
+TY  - DATA
+AU  - Merhav, Uri
+AU  - Dean, Nitai
+TI  - DocuBench
+PY  - 2026
+ET  - 0.2.0
+UR  - https://github.com/DocuPipe/DocuBench/tree/62566c81e84089f23bf93b6ba4cccc2ec32d2259
+N1  - Source benchmark for both document comparisons. Original results in results/summary.csv.
+ER  -
+
+TY  - RPRT
+AU  - Barres, Victor
+AU  - Dong, Honghua
+AU  - Ray, Soham
+AU  - Si, Xujie
+AU  - Narasimhan, Karthik
+TI  - τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment
+PY  - 2025
+PB  - arXiv
+ET  - 2506.07982v1
+UR  - https://arxiv.org/abs/2506.07982v1
+N1  - Benchmark paper. The retail runs used by the two analyses come from the June 2025 archive.
+ER  -
+
+TY  - DATA
+AU  - Yeh, I-Cheng
+TI  - Real Estate Valuation
+PY  - 2018
+PB  - UCI Machine Learning Repository
+DO  - 10.24432/C5J30W
+UR  - https://doi.org/10.24432/C5J30W
+N1  - Historical real estate data used in the property comparisons.
+ER  -
+
+TY  - CONF
+AU  - Casanueva, Iñigo
+AU  - Temčinas, Tadas
+AU  - Gerz, Daniela
+AU  - Henderson, Matthew
+AU  - Vulić, Ivan
+TI  - Efficient Intent Detection with Dual Sentence Encoders
+PY  - 2020
+T2  - Proceedings of the 2nd Workshop on Natural Language Processing for Conversational AI
+PB  - Association for Computational Linguistics
+DO  - 10.18653/v1/2020.nlp4convai-1.5
+UR  - https://aclanthology.org/2020.nlp4convai-1.5/
+N1  - Original paper for the BANKING77 support data.
+SP  - 38
+EP  - 45
+ER  -

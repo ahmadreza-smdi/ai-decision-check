@@ -1,0 +1,8 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - Can a higher AI score let more errors past human review?
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/tree/review-overlap-v1.0.0/vendors/upgrade
+N1  - Two constructed upgrades. Only disagreements with the fixed first system go to review.
+ER  -

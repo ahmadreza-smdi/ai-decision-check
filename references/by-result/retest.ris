@@ -1,0 +1,8 @@
+TY  - COMP
+AU  - Samadi, Ahmadreza
+TI  - How to retest property photo matching when a shortcut can score 8 out of 8
+PY  - 2026
+ET  - 1.0.0
+UR  - https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/photo-retest-v1.0.0
+N1  - Constructed photo orders and a specific family of rules that read one field at each position.
+ER  -
