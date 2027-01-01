@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>AVM · Ahmadreza Samadi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GddISRmSqDe4FKreAWksgWhXgpgX3gGoLPV4UqZti10='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}
+:root{color:#193334;background:#f4f6f1;font:17px/1.53 "Helvetica Neue",Arial,sans-serif;--ink:#143e3b;--green:#006556;--muted:#465e5c;--rule:#d3deda;--brown:#943f20}
+html:lang(fa),html:lang(ar){font-family:Vazirmatn,"Geeza Pro",Tahoma,Arial,sans-serif;line-height:1.88}
+p,h1,h2,h3,body{margin:0}body{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+button,select{background:white;color:var(--ink);font:inherit;font-weight:600;line-height:1.4;border:1px solid #98b3aa;border-radius:8px;cursor:pointer;padding:9px 14px;min-height:44px}
+button:hover,select:hover{background:#e2f5ee}
+:focus-visible{outline:3px solid #c2532d;outline-offset:3px}
+button:active{transform:translateY(1px)}
+.shell{margin:0 auto;width:93%;max-width:1080px}
+.row,.brand,.languages,.options,.step,.markers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.step{justify-content:space-between}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+nav{padding:14px 0}
+.brand{font-size:1.16rem;font-weight:750;flex-wrap:nowrap;white-space:nowrap;letter-spacing:0}
+.brand i{flex:none;height:22px;width:22px;border-radius:5px;border:6px solid var(--green);border-bottom-color:#cf7349;transform:rotate(45deg);margin:0 3px}
+.languages{gap:4px}
+.languages button{font-size:.87rem;background:transparent;border-color:transparent;padding:.42rem .82rem}
+.languages button[aria-pressed=true]{color:white;background:var(--ink)}
+.languages button:hover{border-color:var(--green)}
+.hero{padding:32px 0 25px}
+.eyebrow{letter-spacing:.08em;font-size:.81rem;font-weight:700;color:var(--green);text-transform:uppercase}
+[dir=rtl] .eyebrow{letter-spacing:0}
+h1{font-size:2.24rem;line-height:1.28;margin:7px 0 12px;color:#0f3231}
+h1:lang(en){letter-spacing:-.032em}
+.intro{font-size:1.14rem;max-width:85ch;line-height:1.72;color:#284947}
+.board{border:1px solid var(--rule);background:white;border-radius:21px;padding:24px 28px;margin-bottom:20px}
+h2{font-size:1.42rem;line-height:1.4;color:var(--ink)}
+h3{font-size:1.16rem;margin-top:1.2rem}
+.cap button,.options button,.markers button,.hint button{font-size:.9rem}
+.controls{display:grid;grid-template-columns:1fr 1.65fr 1.1fr;gap:15px;margin:17px 0 20px}
+label{display:block;color:var(--muted);font-size:.86rem;font-weight:600;min-width:0}
+select{display:block;font-size:.98rem;width:100%;margin-top:5px;height:48px;line-height:1.3}
+.summary{background:#163e3c;color:#fff;padding:13px 18px;font-size:.97rem;border-radius:11px;gap:7px}
+.code,#actual,.num{font-variant-numeric:tabular-nums;font-weight:740}
+.code,#actual{color:#a7f2ce;font-size:1.2rem}
+#actual{padding-inline:7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+.panel{padding:17px;border-radius:13px;background:#edf6f1;border:1px solid #c5dfd4;min-width:0}
+.panel.alt{background:#fdf4eb;border-color:#ecd2bb}
+.panel h3{margin:0;font-size:1rem}
+.step{font-size:.85rem;line-height:1.55;gap:6px}
+.step>span,.units,.note,.key,.meta{color:var(--muted)}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:.9rem 0}
+.cell{background:#fff;border:1px solid var(--rule);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.45;min-width:0;min-height:92px;font-size:.91rem;padding:5px 0;white-space:nowrap}
+.cell .num{font-size:1.06rem}
+.meta,.signal{font-size:.78rem}
+.signal{font-weight:bold;min-height:1.5em;color:var(--brown)}
+.alt .signal{color:var(--green)}
+.picked,.alt .picked{background:var(--green);border-color:transparent;color:#fff}
+.alt .picked{background:var(--brown)}
+.picked .meta,.picked .signal{color:#fff}
+.stats{display:grid;grid-template-columns:.87fr 1.28fr;gap:8px;align-items:end}
+.stats span{font-size:.83rem;color:#355451}
+.stats strong{display:block;font-size:1.62rem;line-height:1.4}
+.result{font-size:.85rem;background:white;border-radius:6px;color:var(--green);padding:.38rem .6rem;font-weight:660;margin-top:.58rem}
+.result.high{color:var(--brown)}
+.key,.units,.note{font-size:.91rem}
+.units{margin-top:6px}
+details{margin-top:17px;border-top:1px solid var(--rule);padding-top:14px}
+summary{cursor:pointer;color:var(--green);font-size:.94rem;font-weight:650}
+.options{margin-top:.65rem}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:1rem 0;gap:12px}
+.big{background:#e8f4ee;padding:12px 16px;border-radius:11px;line-height:1.45;font-size:.95rem}
+.big strong{display:block;font-size:1.76rem;color:var(--green)}
+#switches{margin-top:1rem}
+.category{padding:.75rem 0;border-top:1px solid var(--rule)}
+.category b{font-size:.96rem}
+.markers{gap:7px;margin-top:8px}
+.markers button{min-width:54px;padding:7px 11px}
+.markers button[aria-current=true],.hint button{background:var(--ink);color:#fff}
+.hint{background:#fdf4eb;border-radius:12px;padding:15px;margin-top:15px;font-size:.97rem}
+.hint p{flex:1 1 400px}
+.notes p{margin-top:10px;max-width:95ch}
+.ask{font-weight:650;padding:1rem;border-inline-start:4px solid var(--green);background:#edf6f1}
+footer{text-align:center;padding:1.25rem 0 2.4rem;color:var(--muted)}
+@media(max-width:850px){.pair{grid-template-columns:1fr}h1{font-size:1.98rem}.board{padding:20px}}
+@media(max-width:620px){.shell{width:93%}nav.row{flex-direction:column;gap:6px;direction:ltr}html[dir=rtl] nav.shell{direction:ltr}html[dir=rtl] .brand{direction:rtl}.hero{padding:20px 2px}.board{padding:14px}.controls{display:flex;flex-wrap:wrap;gap:10px}.controls label{flex:1 1 36%;align-self:end}.controls label:nth-child(2){flex:1.55 1 54%}.controls label:last-child{flex-basis:100%}.panel{padding:11px}select{font-size:.95rem;padding:5px 8px}h1{font-size:1.62rem;line-height:1.44}h2{font-size:1.2rem}.intro{font-size:1rem}.cap{gap:6px}.cap h2{flex:1 1 165px}.cap button{font-size:.82rem;padding:.4rem .55rem}.summary{padding:11px;font-size:.9rem}.cells{gap:4px}.cell .num{font-size:.97rem}.meta,.signal{font-size:.73rem}.cell{min-height:75px}#metrics{grid-template-columns:1fr;gap:6px}.big{display:flex;gap:.55rem;align-items:center;padding:7px 12px}.big strong{font-size:1.35rem}.step{font-size:.78rem}.panel h3{font-size:.94rem}.stats strong{font-size:1.38rem}.options{gap:6px}}
+@media(max-width:365px){.shell{width:96%}.board,.panel{padding:9px}.cells{gap:2px}.cell .num{font-size:.85rem}.cell .meta,.cell .signal{font-size:.68rem}.languages button{padding:5px 10px}.cap button{padding:5px}}
+@media print{body{background:white}nav,.cap button,select,.options,.hint button,details{display:none}.board,.panel{break-inside:avoid}.panel,.picked,.alt .picked,.summary,.code,#actual,.picked .meta,.picked .signal{color:black;background:white}.picked,.alt .picked{border:2px solid black}#app{width:100%}html{font-size:11pt}.hero{padding:0 0 12px}.controls{display:none}}
+</style>
+</head>
+<body>
+<header><nav class="shell row"><div class="brand"><i aria-hidden="true"></i><strong data-t="author"></strong></div>
+<div class="languages" role="group" aria-label="زبان / Language / اللغة" dir="ltr">
+<button lang="fa" data-lang="fa">فارسی</button><button lang="en" data-lang="en">English</button><button lang="ar" data-lang="ar">العربية</button></div></nav></header>
+<noscript>برای باز کردن آزمایش، جاوااسکریپت را فعال کن. This local file requires JavaScript. يتطلب هذا الملف تفعيل جافاسكربت.</noscript>
+<main class="shell" id="app" hidden>
+<section class="hero"><p class="eyebrow" data-t="tag"></p><h1 data-t="title"></h1><p class="intro" data-t="intro"></p></section>
+<section class="board" aria-labelledby="heading">
+<div class="row cap"><h2 id="heading" data-t="explore" tabindex="-1"></h2><button id="reset" data-t="start"></button></div>
+<div class="controls">
+<label><span data-t="case"></span><select id="sale"></select></label>
+<label><span data-t="lag"></span><select id="lag"><option value="1" data-t="one"></option><option value="2" data-t="two"></option></select></label>
+<label><span data-t="cut"></span><select id="cut"><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option></select></label>
+</div>
+<div class="row summary" role="status" aria-atomic="true"><div><span class="code" id="target" dir="ltr"></span> · <span data-t="group"></span> <b id="period"></b></div><div><span data-t="recorded"></span> <bdi dir="ltr" id="actual"></bdi></div></div>
+<div class="pair" id="pair"></div>
+<p class="key" data-t="key"></p><p class="units" data-t="units"></p>
+<details id="examples" open><summary data-t="featured"></summary>
+<div class="options"><button data-eg="167" data-t="worse"></button><button data-eg="345" data-t="better"></button><button data-eg="65" data-t="same"></button></div></details>
+</section>
+<section class="board results" aria-labelledby="scope"><h2 id="scope" data-t="scope" tabindex="-1"></h2><p class="note" id="settings"></p>
+<div id="metrics"></div>
+<h3 data-t="action"></h3><p class="note" data-t="pick"></p>
+<div id="switches"></div>
+<div class="row hint"><p data-t="check"></p><button id="try" data-t="try"></button></div></section>
+<section class="board notes"><h2 data-t="why"></h2><p data-t="limit"></p><p class="ask" data-t="guide"></p>
+<h3 data-t="method"></h3><p data-t="calc"></p>
+<h3 data-t="source"></h3><p data-t="byline"></p>
+<p lang="en" dir="ltr"><a href="https://doi.org/10.24432/C5J30W" target="_blank" rel="noopener noreferrer">I-Cheng Yeh · Real Estate Valuation · UCI (2018)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+<p><a href="https://github.com/ahmadreza-smdi/ai-decision-check/tree/comparable-sales-v1.0.0/property/comparables" target="_blank" rel="noopener noreferrer" data-t="study"></a> · <a href="https://github.com/ahmadreza-smdi/business-ai-decisions/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer" data-t="quiz"></a></p>
+</section><footer dir="ltr">Ahmadreza Samadi · 2027</footer>
+</main><script>"use strict";
+const {cases,prices,words}={"cases":[[12,[214,287,253,343,411],[214,287,253,343,411],[214,287,253,343,411]],[65,[249,136,260,270,376],[249,136,260,270,169],[249,136,260,270,169]],[108,[38,145,23,209,80],[38,145,23,209,80],[145,23,209,80,205]],[114,[82,161,121,54,351],[82,161,121,54,351],[82,161,54,351,13]],[142,[245,186,206,261,329],[245,186,206,329,26],[245,186,206,329,26]],[153,[38,145,23,209,80],[38,145,23,209,80],[145,23,209,80,205]],[171,[181,177,50,233,190],[181,177,50,233,190],[181,177,50,233,190]],[196,[277,288,320,28,104],[277,288,104,279,406],[277,288,104,279,406]],[213,[337,316,89,92,224],[337,316,89,139,238],[337,316,89,239,26]],[216,[148,46,326,298,315],[148,46,326,298,39],[148,46,326,298,39]],[221,[178,107,189,34,17],[178,107,189,106,218],[178,107,189,106,218]],[222,[92,224,89,32,394],[89,32,394,322,335],[89,32,394,322,335]],[225,[218,34,375,159,5],[218,159,5,137,178],[218,159,5,137,178]],[234,[2,228,393,412,384],[2,228,393,384,300],[2,228,393,384,115]],[248,[376,249,136,260,270],[249,136,260,270,169],[249,136,260,270,169]],[271,[212,374,91,357,323],[212,374,91,357,323],[212,374,91,357,323]],[282,[220,131,2,228,344],[220,2,228,344,237],[220,2,228,344,393]],[290,[141,40,55,306,263],[40,55,306,263,371],[55,306,263,371,204]],[299,[74,156,41,227,410],[74,156,41,227,410],[41,227,410,232,190]],[314,[111,413,96,334,350],[111,413,96,334,350],[111,413,96,334,350]],[319,[207,75,237,404,344],[75,237,404,344,361],[75,404,344,361,1]],[332,[181,177,50,233,190],[181,177,50,233,190],[181,177,50,233,190]],[340,[255,141,40,55,306],[255,40,55,306,263],[255,55,306,263,371]],[341,[11,302,33,165,387],[11,302,33,165,387],[11,302,33,165,387]],[378,[161,58,292,406,104],[161,58,292,406,104],[161,58,292,406,104]],[379,[298,148,46,326,315],[298,148,46,326,39],[298,148,46,326,39]],[380,[17,106,189,107,349],[106,189,107,349,178],[106,189,107,349,178]],[381,[141,40,55,306,263],[40,55,306,263,371],[55,306,263,371,204]],[405,[141,40,55,306,263],[40,55,306,263,371],[55,306,263,371,204]],[8,[375,159,5,137,115],[375,159,5,137,115],[159,5,137,115,172]],[10,[267,368,254,329,37],[267,368,254,329,37],[368,254,329,37,241]],[19,[85,285,294,86,339],[85,285,294,86,339],[85,285,294,86,339]],[21,[187,78,370,352,296],[187,78,370,352,296],[187,78,370,352,296]],[22,[24,125,349,30,146],[24,125,349,30,146],[24,125,349,30,146]],[43,[114,121,54,351,13],[121,54,351,13,273],[121,54,351,13,273]],[47,[148,46,326,265,272],[148,46,326,265,272],[148,46,326,265,272]],[49,[171,332,177,181,50],[177,181,50,233,190],[177,181,50,233,190]],[51,[396,312,401,133,268],[396,312,401,133,268],[396,312,133,268,25]],[57,[407,275,362,25,150],[407,275,362,25,150],[407,275,362,25,150]],[61,[37,368,243,254,241],[37,368,243,254,241],[37,368,243,254,241]],[66,[189,107,178,221,380],[189,107,178,17,106],[189,107,178,106,349]],[69,[393,234,384,2,7],[393,384,2,7,412],[393,384,2,7,228]],[97,[12,214,287,253,343],[214,287,253,343,411],[214,287,253,343,411]],[99,[290,381,405,141,40],[141,40,55,306,263],[40,55,306,263,371]],[100,[12,214,287,253,343],[214,287,253,343,411],[214,287,253,343,411]],[109,[291,217,302,33,11],[291,217,302,33,11],[291,302,33,11,286]],[113,[388,235,262,366,296],[388,235,262,366,296],[262,366,296,63,402]],[124,[165,387,147,346,341],[165,387,147,346,302],[165,387,147,346,302]],[130,[115,300,228,375,159],[115,300,228,375,159],[115,300,228,159,5]],[143,[379,298,265,148,46],[298,265,148,46,326],[298,265,148,46,326]],[162,[384,72,203,393,208],[384,72,203,393,208],[384,72,203,393,208]],[167,[380,17,106,189,107],[17,106,189,107,349],[106,189,107,349,178]],[168,[251,362,275,407,25],[251,362,275,407,25],[251,362,275,407,25]],[170,[52,367,408,80,205],[52,367,408,80,205],[52,367,408,80,205]],[175,[282,131,220,234,393],[131,220,393,2,7],[220,393,2,7,228]],[194,[123,340,255,174,290],[123,255,174,141,40],[255,174,40,55,306]],[200,[272,265,46,326,148],[272,265,46,326,148],[272,265,46,326,148]],[201,[65,249,136,248,260],[249,136,260,270,376],[249,136,260,270,169]],[202,[70,44,134,35,182],[70,44,134,35,182],[70,44,134,35,182]],[219,[121,54,351,13,273],[121,54,351,13,273],[121,54,351,13,273]],[229,[213,337,89,222,92],[337,89,92,224,297],[337,89,297,316,335]],[244,[361,1,386,404,300],[361,1,386,404,300],[361,1,386,404,300]],[246,[315,39,192,342,397],[315,39,192,342,397],[39,192,342,397,30]],[247,[105,169,317,236,135],[105,169,317,236,135],[105,169,236,135,199]],[256,[117,177,50,233,332],[117,177,50,233,250],[117,177,50,233,250]],[259,[380,17,106,189,107],[17,106,189,107,349],[106,189,107,349,178]],[264,[63,402,6,296,352],[63,402,6,296,352],[63,402,6,296,352]],[269,[375,159,5,137,34],[375,159,5,137,34],[159,5,137,218,172]],[274,[400,102,323,403,357],[400,102,323,403,357],[400,102,323,403,357]],[278,[187,78,370,352,402],[187,78,370,352,402],[187,78,370,352,402]],[280,[329,261,142,245,186],[329,261,245,186,206],[329,245,186,206,26]],[284,[213,337,316,89,222],[337,316,89,92,224],[337,316,89,139,26]],[305,[254,267,368,241,325],[254,267,368,241,325],[254,368,241,325,37]],[309,[290,381,405,141,40],[141,40,55,306,263],[40,55,306,263,371]],[324,[349,380,17,106,189],[349,17,106,189,107],[349,106,189,107,24]],[328,[192,342,30,146,397],[192,342,30,146,397],[192,342,30,146,397]],[347,[241,325,254,368,37],[241,325,254,368,37],[241,325,254,368,37]],[355,[108,153,38,145,23],[38,145,23,209,80],[38,145,23,209,80]],[358,[86,339,272,85,285],[86,339,272,85,285],[86,339,272,85,285]],[363,[394,322,335,297,32],[394,322,335,297,32],[394,322,335,297,32]],[365,[7,131,158,266,160],[7,131,158,266,160],[7,266,160,127,393]],[369,[18,257,212,374,91],[18,257,212,374,91],[18,257,212,374,91]],[377,[254,241,325,368,37],[254,241,325,368,37],[254,241,325,368,37]],[382,[361,1,386,404,300],[361,1,386,404,300],[361,1,386,404,300]],[398,[297,335,394,322,134],[297,335,394,322,134],[297,335,394,322,134]],[399,[254,241,325,368,37],[254,241,325,368,37],[254,241,325,368,37]],[409,[352,187,78,370,402],[352,187,78,370,402],[352,187,78,370,402]],[4,[202,70,44,134,35],[70,44,134,35,182],[70,44,134,35,182]],[9,[256,117,177,50,233],[117,177,50,233,332],[117,177,50,233,250]],[15,[398,297,335,363,394],[297,335,394,322,134],[297,335,394,322,134]],[29,[312,51,396,401,133],[312,396,401,133,268],[312,396,401,133,268]],[31,[332,181,177,171,50],[332,181,177,171,50],[181,177,50,233,190]],[36,[229,398,297,284,213],[297,213,335,394,322],[297,335,394,322,89]],[42,[190,163,385,232,299],[190,163,385,232,299],[190,163,385,232,74]],[59,[50,177,181,332,233],[50,177,181,332,233],[50,177,181,233,190]],[62,[349,22,24,125,324],[349,24,125,30,146],[349,24,125,30,146]],[68,[314,111,413,96,334],[314,111,413,96,334],[111,413,96,334,350]],[76,[355,108,153,38,145],[108,153,38,145,23],[38,145,23,209,80]],[81,[30,146,192,342,246],[30,146,192,342,24],[30,146,192,342,24]],[90,[190,163,385,232,171],[190,163,385,232,171],[190,163,385,232,181]],[101,[322,363,394,335,398],[322,394,335,297,32],[322,394,335,297,32]],[119,[305,254,377,399,347],[254,241,325,368,267],[254,241,325,368,267]],[120,[99,309,290,381,405],[290,381,405,141,40],[141,40,55,306,263]],[122,[219,121,54,351,13],[121,54,351,13,273],[121,54,351,13,273]],[132,[264,63,402,6,296],[63,402,6,296,352],[63,402,6,296,352]],[138,[247,105,317,236,135],[105,317,236,135,199],[105,317,236,135,199]],[144,[219,121,54,351,13],[121,54,351,13,273],[121,54,351,13,273]],[149,[383,118,330,321,299],[383,118,330,321,299],[383,118,330,321,74]],[152,[282,175,220,131,69],[282,220,131,234,2],[220,131,2,228,344]],[155,[190,163,385,232,299],[190,163,385,232,299],[190,163,385,232,74]],[164,[314,111,413,96,334],[314,111,413,96,334],[111,413,96,334,350]],[179,[297,398,335,322,363],[297,335,322,394,134],[297,335,322,394,134]],[183,[264,63,402,6,296],[63,402,6,296,352],[63,402,6,296,352]],[184,[299,74,156,41,227],[299,74,156,41,227],[74,156,41,227,410]],[191,[7,365,131,69,220],[7,131,220,158,266],[7,131,220,158,266]],[195,[383,118,330,321,299],[383,118,330,321,299],[383,118,330,321,74]],[211,[269,375,159,5,137],[375,159,5,137,34],[375,159,5,137,34]],[231,[264,63,402,6,296],[63,402,6,296,352],[63,402,6,296,352]],[240,[260,270,201,65,249],[260,270,65,249,136],[260,270,249,136,376]],[242,[317,236,135,199,373],[317,236,135,199,373],[317,236,135,199,373]],[295,[269,375,159,5,137],[375,159,5,137,218],[375,159,5,137,218]],[303,[262,235,388,113,366],[262,235,388,366,93],[262,235,388,366,93]],[304,[302,291,217,109,341],[302,291,217,341,33],[302,291,217,33,11]],[307,[274,400,102,323,403],[400,102,323,403,357],[400,102,323,403,357]],[327,[58,292,406,378,161],[58,292,406,378,161],[58,292,406,161,104]],[345,[229,284,213,337,316],[213,337,316,89,222],[337,316,89,92,224]],[354,[264,63,402,6,296],[63,402,6,296,352],[63,402,6,296,352]],[360,[408,185,170,188,308],[408,185,188,308,52],[408,185,188,308,52]],[364,[300,115,130,1,386],[300,115,1,386,361],[300,115,1,386,361]],[372,[28,320,104,279,196],[28,320,104,279,196],[28,320,104,279,277]],[389,[235,262,388,113,366],[235,262,388,366,93],[235,262,388,366,93]],[391,[216,47,148,46,326],[216,148,46,326,210],[148,46,326,210,150]],[395,[233,50,181,177,332],[233,50,181,177,332],[233,50,181,177,84]],[414,[97,100,12,214,287],[12,214,287,253,343],[214,287,253,343,411]],[3,[4,202,70,44,134],[202,70,44,134,35],[70,44,134,35,182]],[16,[194,123,197,174,116],[194,123,197,174,116],[123,197,174,116,340]],[45,[81,30,146,192,342],[30,146,192,342,246],[30,146,192,342,24]],[48,[72,203,208,286,29],[72,203,208,286,312],[72,203,208,286,312]],[53,[26,206,186,142,245],[26,206,186,142,245],[26,206,186,142,245]],[64,[81,30,146,192,342],[30,146,192,342,246],[30,146,192,342,24]],[71,[414,97,100,12,214],[97,100,12,214,287],[12,214,287,253,343]],[73,[251,401,133,268,72],[251,401,133,268,72],[251,401,133,268,72]],[77,[162,384,72,203,365],[162,384,72,203,365],[384,72,203,393,208]],[88,[42,155,190,163,385],[190,163,385,232,299],[190,163,385,232,299]],[110,[132,183,231,354,264],[264,63,402,6,296],[63,402,6,296,352]],[112,[178,221,107,189,66],[178,221,107,189,66],[178,221,107,189,225]],[157,[310,252,331,56,94],[310,252,331,56,94],[310,252,331,56,94]],[173,[414,97,100,12,214],[97,100,12,214,287],[12,214,287,253,343]],[215,[10,267,305,119,368],[10,267,305,368,254],[267,368,254,329,37]],[223,[152,282,175,220,131],[282,175,220,131,344],[282,220,131,344,237]],[230,[94,331,252,56,310],[94,331,252,56,310],[94,331,252,56,310]],[289,[34,211,269,375,159],[34,269,375,159,5],[34,375,159,5,137]],[311,[52,367,170,80,205],[52,367,170,80,205],[52,367,80,205,108]],[313,[57,198,407,275,391],[57,198,407,275,362],[198,407,275,362,176]],[336,[82,226,126,359,103],[82,226,126,359,103],[82,226,126,359,103]],[348,[250,9,256,117,395],[250,256,117,177,50],[250,117,177,50,233]],[392,[367,52,170,283,87],[367,52,170,283,87],[367,52,283,87,80]]],"prices":{"1":[379,4],"2":[422,4],"3":[473,12],"4":[548,11],"5":[431,3],"6":[321,1],"7":[403,1],"8":[467,10],"9":[188,11],"10":[221,10],"11":[414,6],"12":[581,9],"13":[393,4],"15":[343,11],"16":[505,12],"17":[701,8],"18":[374,2],"19":[423,10],"21":[293,10],"22":[516,10],"23":[246,4],"24":[479,6],"25":[388,5],"26":[270,6],"28":[336,8],"29":[470,11],"30":[571,6],"31":[221,11],"32":[250,2],"33":[342,2],"34":[493,8],"35":[551,2],"36":[273,11],"37":[229,4],"38":[253,7],"39":[477,1],"40":[462,7],"41":[159,5],"42":[182,11],"43":[347,10],"44":[341,2],"45":[539,12],"46":[383,6],"47":[420,10],"48":[615,12],"49":[134,10],"50":[132,1],"51":[442,10],"52":[207,6],"53":[270,12],"54":[389,6],"55":[517,6],"56":[137,3],"57":[419,10],"58":[535,4],"59":[226,11],"61":[213,10],"62":[632,11],"63":[277,4],"64":[550,12],"65":[253,9],"66":[443,10],"68":[568,11],"69":[362,10],"70":[420,3],"71":[590,12],"72":[408,6],"73":[363,12],"74":[200,7],"75":[544,4],"76":[295,11],"77":[368,12],"78":[256,3],"80":[265,5],"81":[403,11],"82":[368,5],"84":[177,4],"85":[437,6],"86":[508,2],"87":[270,3],"88":[183,12],"89":[480,4],"90":[253,11],"91":[454,3],"92":[432,8],"93":[218,4],"94":[161,4],"96":[518,4],"97":[595,10],"99":[510,10],"100":[622,10],"101":[382,11],"102":[329,3],"103":[544,6],"104":[457,2],"105":[305,1],"106":[710,3],"107":[471,6],"108":[266,9],"109":[341,10],"110":[284,12],"111":[516,6],"112":[394,12],"113":[231,10],"114":[76,9],"115":[533,1],"116":[464,6],"117":[122,5],"118":[130,5],"119":[306,11],"120":[596,11],"121":[313,7],"122":[480,11],"123":[325,8],"124":[455,10],"125":[574,4],"126":[486,7],"127":[629,6],"130":[410,10],"131":[375,8],"132":[307,11],"133":[375,7],"134":[395,3],"135":[422,1],"136":[208,4],"137":[468,2],"138":[474,11],"139":[435,7],"141":[514,8],"142":[289,9],"143":[375,10],"144":[401,11],"145":[284,6],"146":[455,4],"147":[522,2],"148":[432,2],"149":[451,11],"150":[397,1],"152":[447,11],"153":[289,9],"155":[207,11],"156":[156,7],"157":[183,12],"158":[356,8],"159":[394,5],"160":[374,1],"161":[578,4],"162":[396,10],"163":[116,2],"164":[555,11],"165":[552,3],"167":[736,10],"168":[434,10],"169":[374,6],"170":[235,10],"171":[144,9],"172":[588,6],"173":[581,12],"174":[351,6],"175":[452,10],"176":[365,6],"177":[192,3],"178":[420,6],"179":[367,11],"181":[155,1],"182":[559,7],"183":[236,11],"184":[188,11],"185":[218,2],"186":[215,2],"187":[257,7],"188":[220,5],"189":[443,4],"190":[205,4],"191":[423,11],"192":[378,7],"194":[493,10],"195":[293,11],"196":[346,9],"197":[366,5],"198":[482,8],"199":[391,6],"200":[316,10],"201":[255,10],"202":[459,10],"203":[315,4],"204":[461,1],"205":[266,5],"206":[214,6],"207":[440,8],"208":[342,6],"209":[262,2],"210":[409,3],"211":[522,11],"212":[435,6],"213":[311,9],"214":[580,6],"215":[209,12],"216":[481,9],"217":[397,8],"218":[408,4],"219":[438,10],"220":[402,2],"221":[783,9],"222":[385,9],"223":[485,12],"224":[423,8],"225":[460,9],"226":[490,8],"227":[128,5],"228":[402,4],"229":[466,10],"230":[190,12],"231":[334,11],"232":[147,3],"233":[174,4],"234":[324,9],"235":[239,8],"236":[393,2],"237":[619,7],"238":[390,7],"239":[406,6],"240":[297,11],"241":[288,6],"242":[414,11],"243":[334,3],"244":[482,10],"245":[217,6],"246":[408,10],"247":[406,10],"248":[231,9],"249":[223,5],"250":[150,3],"251":[300,7],"252":[138,4],"253":[527,3],"254":[259,1],"255":[518,1],"256":[174,10],"257":[265,1],"259":[633,10],"260":[288,6],"261":[307,8],"262":[244,7],"263":[530,4],"264":[317,10],"265":[406,7],"266":[381,3],"267":[237,8],"268":[411,3],"269":[401,10],"270":[230,5],"271":[1175,9],"272":[265,4],"273":[405,2],"274":[293,10],"275":[410,7],"277":[340,5],"278":[277,10],"279":[440,2],"280":[311,10],"282":[448,9],"283":[256,4],"284":[235,10],"285":[344,4],"286":[553,7],"287":[563,4],"288":[329,5],"289":[510,12],"290":[445,9],"291":[370,6],"292":[544,3],"294":[425,1],"295":[381,11],"296":[218,7],"297":[341,2],"298":[285,3],"299":[167,9],"300":[461,7],"302":[357,2],"303":[232,11],"304":[384,11],"305":[294,10],"306":[550,6],"307":[502,11],"308":[247,3],"309":[530,10],"310":[191,8],"311":[247,12],"312":[422,7],"313":[780,12],"314":[428,9],"315":[416,8],"316":[273,6],"317":[420,8],"319":[498,9],"320":[269,8],"321":[186,2],"322":[377,4],"323":[331,5],"324":[425,10],"325":[313,1],"326":[381,6],"327":[621,11],"328":[367,10],"329":[236,3],"330":[192,5],"331":[128,6],"332":[156,9],"334":[384,2],"335":[228,4],"336":[365,12],"337":[356,3],"339":[363,4],"340":[504,9],"341":[429,9],"342":[370,5],"343":[535,1],"344":[466,5],"345":[412,11],"346":[379,1],"347":[308,10],"348":[112,12],"349":[537,3],"350":[470,2],"351":[423,5],"352":[286,3],"354":[313,11],"355":[301,10],"357":[453,3],"358":[449,10],"359":[451,7],"360":[247,11],"361":[471,1],"362":[633,6],"363":[400,10],"364":[480,11],"365":[331,10],"366":[295,4],"367":[248,2],"368":[209,3],"369":[431,10],"370":[228,1],"371":[421,2],"372":[517,11],"373":[415,5],"374":[522,6],"375":[495,8],"376":[238,8],"377":[305,10],"378":[568,9],"379":[374,9],"380":[697,9],"381":[533,9],"382":[473,10],"383":[293,5],"384":[403,1],"385":[129,2],"386":[466,5],"387":[553,3],"388":[256,8],"389":[273,11],"391":[386,11],"392":[313,12],"393":[353,6],"394":[403,5],"395":[247,11],"396":[425,4],"397":[319,1],"398":[322,10],"399":[230,10],"400":[373,4],"401":[355,8],"402":[277,6],"403":[285,3],"404":[397,1],"405":[412,9],"406":[372,1],"407":[405,7],"408":[223,5],"409":[281,10],"410":[154,5],"411":[500,1],"412":[406,8],"413":[525,5],"414":[639,11]},"words":{"author":["Ahmadreza Samadi","احمدرضا صمدی","أحمدرضا صمدي"],"tag":["Business AI  /  Model evaluation","هوش مصنوعی در کسب‌وکار  /  ارزیابی مدل","الذكاء الاصطناعي في الأعمال  /  تقييم النماذج"],"title":["Could the model have known that sale price?","آیا مدل آن موقع قیمت این معامله را می‌دانست؟","هل كان سعر البيع متاحًا للنموذج حينها؟"],"intro":["Ahmadreza Samadi tested a simple automated valuation model (AVM) on 157 historical sales in Taiwan. Withholding the latest group of earlier sales changed 57 estimates.","احمدرضا صمدی یک مدل سادهٔ برآورد خودکار قیمت ملک (AVM) را روی ۱۵۷ معاملهٔ تاریخی تایوان آزمود. با حذف آخرین گروه معاملات قبلی، ۵۷ برآورد تغییر کرد.","اختبر أحمدرضا صمدي نموذجًا بسيطًا للتقييم الآلي للعقارات (AVM) على ١٥٧ عملية بيع سابقة في تايوان. تغيّر ٥٧ تقديرًا عند حجب أحدث مجموعة من المبيعات السابقة."],"guide":["Ask the vendor when each price first reached the model. A sale can happen before a prediction and enter the database afterwards.","از فروشنده بپرس هر قیمت چه زمانی به مدل رسید. ممکن است معامله پیش از برآورد انجام شده باشد و قیمتش بعداً وارد پایگاه داده شود.","اسأل المورّد متى وصل كل سعر إلى النموذج. قد تتم الصفقة قبل التقدير ويدخل سعرها إلى قاعدة البيانات بعده."],"case":["Sale ID","شمارهٔ معامله","رقم البيع"],"lag":["Recent groups withheld","تعداد گروه‌های اخیرِ حذف‌شده","عدد المجموعات الأخيرة المحجوبة"],"cut":["Large error starts at","آستانهٔ خطای بزرگ","عتبة الخطأ الكبير"],"start":["Reset","بازنشانی","إعادة الضبط"],"one":["One group","یک گروه","مجموعة واحدة"],"two":["Two groups","دو گروه","مجموعتان"],"featured":["Examples with one group withheld and a 20% cutoff","نمونه‌ها با حذف یک گروه و آستانهٔ ۲۰٪","أمثلة بحجب مجموعة واحدة وعتبة ٢٠٪"],"worse":["One sale drops out","حذف یک معامله","استبعاد عملية بيع واحدة"],"better":["The error shrinks","کاهش خطا","يتراجع الخطأ"],"same":["Same estimate","برآورد یکسان","التقدير نفسه"],"explore":["Compare the five reference sales","مقایسهٔ پنج معاملهٔ مرجع","قارن عمليات البيع المرجعية الخمس"],"recorded":["Recorded unit price","قیمت ثبت‌شدهٔ هر واحد مساحت","السعر المسجّل لوحدة المساحة"],"group":["Date group","گروه زمانی","الفترة"],"base":["All earlier groups","همهٔ گروه‌های قبلی","جميع الفترات السابقة"],"late":["With a simulated delay","با تأخیر فرضی","مع تأخير افتراضي"],"upto":["Through group {n}","تا گروه {n}","حتى الفترة {n}"],"median":["Estimate","برآورد","التقدير"],"error":["Absolute percentage error","درصد خطای مطلق","نسبة الخطأ المطلق"],"down":["Below cutoff","زیر آستانه","دون العتبة"],"up":["At or above cutoff","برابر یا بالاتر از آستانه","عند العتبة أو فوقها"],"drop":["Out","حذف","خرجت"],"gain":["In","ورود","دخلت"],"key":["Read unit price, sale ID (#) and date group (T) in each cell. The five nearest eligible sales are sorted by price. The middle price is the estimate.","هر خانه قیمت واحد، شمارهٔ معامله (#) و گروه زمانی (T) را نشان می‌دهد. پنج معاملهٔ مجازِ نزدیک‌تر را به‌ترتیب قیمت چیدیم. قیمت وسط همان برآورد است.","تجد في كل خانة سعر الوحدة ورقم البيع (#) والفترة (T). نختار أقرب خمس مبيعات مؤهلة ثم نرتّبها حسب السعر. السعر الأوسط هو التقدير."],"units":["Prices in 10,000 New Taiwan dollars per ping (about 3.3 m²). The target sale price is used only for scoring. Error is the absolute gap divided by the recorded price. Percentages are rounded for display.","قیمت‌ها بر حسب ده هزار دلار تایوان به ازای یک پینگ (حدود ۳٫۳ متر مربع) هستند. قیمت ثبت‌شدهٔ معاملهٔ هدف فقط برای سنجش خطا به کار می‌رود. خطا برابر قدر مطلق اختلاف تقسیم بر قیمت ثبت‌شده است. درصدها فقط برای نمایش گرد شده‌اند.","الوحدة عشرة آلاف دولار تايواني جديد لكل بينغ (نحو ٣٫٣ م²). نستخدم سعر الصفقة المستهدفة للقياس فقط. الخطأ هو مقدار الفرق المطلق مقسومًا على السعر المسجّل. نقرّب النسب للعرض فقط."],"noFlip":["No cases crossed this cutoff.","هیچ پرونده‌ای از این آستانه عبور نکرد.","لم تتجاوز أي حالة هذه العتبة."],"scope":["All 157 sales","نتیجهٔ کل ۱۵۷ معامله","المبيعات الـ١٥٧ جميعها"],"pool":["Sets of five changed","تغییر در پنج معاملهٔ مرجع","تغيّرت مجموعة المبيعات الخمس"],"change":["Estimates changed","تغییر در برآورد","تغيّر التقدير"],"cross":["Cases switched sides","تغییر وضعیت نسبت به آستانه","تغيّرت الحالة بالنسبة إلى العتبة"],"flags":["Large errors","خطاهای بزرگ","الأخطاء الكبيرة"],"before":["Before","پیش از تأخیر","قبل التأخير"],"after":["After","پس از تأخیر","بعد التأخير"],"new":["Newly above or at cutoff","رسیدن به آستانه یا بالاتر","بلغت العتبة أو تجاوزتها"],"left":["Back below cutoff","بازگشت به زیر آستانه","عادت إلى ما دون العتبة"],"both":["Large in both","خطای بزرگ در هر دو حالت","خطأ كبير في الحالتين"],"neither":["Below in both","زیر آستانه در هر دو حالت","دون العتبة في الحالتين"],"none":["None","هیچ","لا شيء"],"why":["AVM vs appraisal. What can this test tell us?","برآورد خودکار یا نظر کارشناس؟ این آزمون چه می‌گوید؟","التقييم الآلي أم تقييم الخبير؟ ماذا يبيّن الاختبار؟"],"limit":["Only the sensitivity of one automated estimate to the available sales. There are no human appraisals or actual arrival times here. Neither a vendor comparison nor a current market value follows from this exercise.","این آزمون حساسیت یک روش خودکار به معاملات در دسترس را نشان می‌دهد. داده‌ها نظر کارشناس و زمان واقعی ورود هر قیمت را ندارند. با این آزمون نمی‌توان دربارهٔ برتری فروشنده یا قیمت امروز ملک نتیجه گرفت.","نقيس حساسية تقدير آلي واحد للمبيعات المتاحة. لا تتضمن البيانات تقييمات خبراء أو أوقات وصول الأسعار فعليًا. لا تسمح المقارنة بتفضيل مورّد أو تحديد قيمة عقار اليوم."],"method":["How to check it","روش بررسی","طريقة التحقق"],"calc":["Sort the 12 distinct date codes. Test every sale in groups 9–12. Rank earlier sales by distance, then latest period and lowest ID. Exclude one or two entire preceding groups for the delayed estimate. A group has no assumed duration. The error can be measured only once the sale price is known.","۱۲ کد زمانی متمایز را مرتب کردیم. همهٔ معاملات گروه‌های ۹ تا ۱۲ را آزمودیم. ترتیب انتخاب بر اساس فاصله، سپس گروه جدیدتر و سپس شمارهٔ کوچک‌تر است. در حالت تأخیر، یک یا دو گروه بلافاصله قبل را کنار گذاشتیم. مدت هر گروه را فرض نکردیم. خطای هر پرونده فقط پس از مشاهدهٔ قیمت فروش قابل محاسبه است.","رتّبنا رموز التاريخ الاثني عشر واختبرنا كل المبيعات من الفترة التاسعة حتى الثانية عشرة. الأولوية للمسافة الأقصر ثم الفترة الأحدث ثم الرقم الأصغر. في سيناريو التأخير نحجب فترة أو فترتين تسبقان الهدف مباشرة. لم نفترض مدة ثابتة للفترة. لا نعرف مقدار الخطأ إلا بعد ظهور سعر البيع."],"check":["Try the 30% cutoff with one group withheld. Both counts are 17. Open the four IDs that changed sides to see what the totals hide.","با حذف یک گروه، آستانه را به ۳۰٪ برسان. هر دو بار ۱۷ خطای بزرگ می‌بینی. چهار پرونده‌ای را که جابه‌جا شده‌اند باز کن تا تفاوت را ببینی.","احجب فترة واحدة واختر عتبة ٣٠٪. في الحالتين ١٧ خطأ كبيرًا. افتح الحالات الأربع التي تغيّر تصنيفها لتعرف ما يخفيه المجموع."],"try":["Show the 30% example","نمایش نمونهٔ ۳۰٪","عرض مثال ٣٠٪"],"source":["Data and credit","داده و پدیدآورندگان","البيانات والإسناد"],"byline":["Exploratory analysis with AI assistance. Independent review is pending. Data have been filtered and estimates recalculated. This file works offline. Opening source links uses the internet.","تحلیل اکتشافی با کمک هوش مصنوعی انجام شده و بازبینی مستقل نشده است. داده‌ها گزینش و برآوردها دوباره محاسبه شده‌اند. این فایل آفلاین کار می‌کند. باز کردن پیوندهای منبع اینترنت می‌خواهد.","تحليل استكشافي بمساعدة الذكاء الاصطناعي لم يخضع لمراجعة مستقلة. انتُقيت البيانات وأُعيد حساب التقديرات. يعمل الملف دون اتصال. يتطلب فتح روابط المصادر اتصالًا بالإنترنت."],"study":["Earlier five-sale study","مطالعهٔ اولیهٔ پنج معامله","دراسة المبيعات الخمس الأصلية"],"quiz":["Eight Business AI Decisions","هشت تصمیم کاری با هوش مصنوعی","ثمانية قرارات عمل بالذكاء الاصطناعي"],"action":["Which files crossed the line?","کدام پرونده‌ها از مرز عبور کردند؟","ما الحالات التي عبرت العتبة؟"],"pick":["Choose a number to inspect that sale.","با انتخاب هر شماره، جزئیات همان معامله را ببین.","اختر رقمًا لمراجعة تفاصيل البيع."],"groupShort":["Group","گروه","الفترة"]}};
+const $=id=>document.getElementById(id);
+const locales=['en','fa','ar'];
+const labels=['en-US','fa-IR','ar-EG'];
+const app=$('app');
+const c=document.createElement.bind(document);
+let lang=1,selected=167,delay=1,cut=20;
+const formats=labels.map(locale=>[0,1,2].map(n=>new Intl.NumberFormat(locale,{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false})));
+const num=(n,p=0)=>formats[lang][p].format(n);
+const pct=(n,p=0)=>num(n,p)+(lang?'٪':'%');
+const tr=k=>words[k][lang];
+const saleLabel=id=>'#'+num(id);
+const item=(tag,cls,txt,ltr=false)=>{
+  const e=c(tag);
+  if(cls)e.className=cls;
+  if(txt!==undefined)e.textContent=txt;
+  if(ltr)e.dir='ltr';
+  return e;
+};
+const ordered=a=>a.slice().sort((x,y)=>prices[x][0]-prices[y][0]||x-y);
+const result=(ids,t)=>{
+  const price=prices[ordered(ids)[2]][0];
+  const gap=Math.abs(price-t);
+  return {price,gap,large:100*gap>=t*cut};
+};
+function compare(d){
+  const [id,base]=d,after=d[delay+1], [t,g]=prices[id];
+  return {id,g,t,base,after,a:result(base,t),b:result(after,t),changed:base.some(n=>!after.includes(n))};
+}
+function panel(p,second){
+  const elem=item('section',second?'panel alt':'panel');
+  const current=second?p.after:p.base,other=second?p.base:p.after;
+  const r=second?p.b:p.a;
+  const head=item('div','step');
+  head.append(item('h3','',tr(second?'late':'base')),
+    item('span','',tr('upto').replace('{n}',num(p.g-1-(second?delay:0)))));
+  const cells=item('div','cells',undefined,true);
+  ordered(current).forEach((id,j)=>{
+    const cell=item('div',j===2?'cell picked':'cell');
+    cell.dataset.sale=id;
+    const signal=item('span','signal',other.includes(id)?'':tr(second?'gain':'drop'));
+    signal.dir=lang?'rtl':'ltr';
+    cell.append(item('span','num',num(prices[id][0]/10,1)), item('span','meta',saleLabel(id)), item('span','meta','T'+num(prices[id][1])),signal);
+    cell.setAttribute('title',tr('case')+' '+num(id)+' · '+tr('groupShort')+' '+num(prices[id][1]));
+    cells.append(cell);
+  });
+  const stats=item('div','stats');
+  for(const [key,value] of [['median',num(r.price/10,1)],['error',pct(100*r.gap/p.t,2)]]){
+    const block=c('div');
+    block.append(item('span','',tr(key)),item('strong',key,value,true));stats.append(block);
+  }
+  const note=item('div',r.large?'result high':'result',tr(r.large?'up':'down'));
+  elem.append(head,cells,stats,note);
+  return elem;
+}
+function countBox(name,n){
+  const x=item('div','big');
+  x.dataset.key=name;
+  x.append(item('strong','',num(n)),item('span','',tr(name)));
+  return x;
+}
+function show(){
+  const data=cases.map(compare);
+  const p=data.find(a=>a.id===selected);
+  const fresh=data.filter(m=>!m.a.large&&m.b.large);
+  const back=data.filter(m=>m.a.large&&!m.b.large);
+  const both=data.filter(m=>m.a.large&&m.b.large).length;
+  $('sale').value=selected;$('lag').value=delay;$('cut').value=cut;
+  $('actual').textContent=num(p.t/10,1);
+  $('period').textContent=num(p.g);
+  $('target').textContent=saleLabel(p.id);
+  $('pair').replaceChildren(panel(p,false),panel(p,true));
+  $('metrics').replaceChildren(countBox('pool',data.filter(v=>v.changed).length),
+    countBox('change',data.filter(v=>v.a.price!==v.b.price).length),countBox('cross',back.length+fresh.length));
+  $('settings').textContent=tr('lag')+' · '+num(delay)+'   /   '+tr('cut')+' '+pct(cut);
+  const totals=item('div','step category');
+  totals.append(item('b','',tr('flags')),item('b','',tr('before')+' '+num(back.length+both)+'  ·  '+tr('after')+' '+num(fresh.length+both)));
+  $('switches').replaceChildren(totals);
+  for(const [key,ls]of [['new',fresh],['left',back]]){
+    const block=item('div','category');
+    block.id=key;
+    block.append(item('b','',tr(key)+' · '+num(ls.length)));
+    const markers=item('div','markers');
+    for(const entry of ls){
+      const btn=item('button','',saleLabel(entry.id),true);
+      btn.dataset.id=entry.id;
+      if(entry.id===selected)btn.setAttribute('aria-current','true');
+      btn.addEventListener('click',()=>{selected=entry.id;show();$('heading').focus();});
+      markers.append(btn);
+    }
+    block.append(markers);$('switches').append(block);
+  }
+  $('switches').append(item('div','note',tr('both')+' '+num(both)+'  ·  '+tr('neither')+' '+num(data.length-both-back.length-fresh.length)));
+}
+function localize(){
+  const locale=locales[lang];
+  document.documentElement.lang=locale;
+  document.documentElement.dir=lang?'rtl':'ltr';
+  document.title=tr('title')+' | '+tr('author');
+  document.querySelectorAll('[data-t]').forEach(x=>{x.textContent=tr(x.dataset.t);});
+  document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lang===locale)));
+  $('sale').replaceChildren();
+  for(const id of cases.map(r=>r[0]).sort((a,b)=>a-b)){
+    const o=item('option','',num(id));o.value=id;$('sale').append(o);
+  }
+  for(const o of $('cut').options)o.textContent=pct(+o.value);
+  show();app.hidden=false;
+}
+function route(){
+  const [l,v,d,k]=location.hash.slice(1).split('/');
+  lang=locales.includes(l)?locales.indexOf(l):1;
+  selected=cases.some(r=>r[0]===+v)?+v:167;
+  delay=+d===2?2:1;
+  cut=[10,20,30].includes(+k)?+k:20;
+  localize();
+}
+for(const btn of document.querySelectorAll('[data-lang]'))btn.addEventListener('click',()=>{lang=locales.indexOf(btn.dataset.lang);localize();});
+for(const btn of document.querySelectorAll('[data-eg]'))btn.addEventListener('click',()=>{
+  selected=+btn.dataset.eg;delay=1;cut=20;show();$('heading').focus();
+});
+for(const k of ['sale','cut','lag'])$(k).addEventListener('change',()=>{
+  selected=+$('sale').value;delay=+$('lag').value;cut=+$('cut').value;show();
+});
+$('reset').addEventListener('click',()=>{selected=167;delay=1;cut=20;show();});
+$('try').addEventListener('click',()=>{selected=380;delay=1;cut=30;show();$('scope').focus();});
+window.addEventListener('hashchange',route);
+route();
+</script></body></html>

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "AVM study and offline tools. Cite the comparison separately from I-Cheng Yeh’s source data."
+title: "AVM accuracy when recent sale prices arrive late"
+type: software
+version: 1.0.0
+date-released: "2027-01-01"
+url: https://github.com/ahmadreza-smdi/ai-decision-check/releases/tag/avm-data-delay-v1.0.0
+authors:
+  - family-names: Samadi
+    given-names: Ahmadreza
+abstract: >-
+  Ahmadreza Samadi examined how withholding recent comparable sales changes
+  a five-neighbour property valuation baseline across 157 historical sales in
+  Taiwan. Availability delays are hypothetical. Human appraisals were absent.
+  Exploratory analysis prepared with AI assistance, pending independent review.
+keywords:
+  - automated valuation model
+  - point-in-time evaluation
+  - data availability
+  - model validation
+  - business AI
+references:
+  - type: data
+    authors:
+      - family-names: Yeh
+        given-names: I-Cheng
+    title: Real Estate Valuation
+    year: 2018
+    doi: 10.24432/C5J30W
+  - type: software
+    authors:
+      - family-names: Samadi
+        given-names: Ahmadreza
+    title: Do five nearby sales represent five locations?
+    version: 1.0.0
+    year: 2026
+    url: https://github.com/ahmadreza-smdi/ai-decision-check/tree/comparable-sales-v1.0.0/property/comparables
